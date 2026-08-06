@@ -1,5 +1,11 @@
 import { usePathname, useRouter, type Href } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { useEffect } from 'react';
 
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
@@ -30,6 +36,38 @@ const TABS: { key: string; label: string; href: Href; isActive: (path: string) =
   },
 ];
 
+function TabButton({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
+  const scale = useSharedValue(active ? 1 : 0.98);
+
+  useEffect(() => {
+    scale.value = withSpring(active ? 1 : 0.98, { damping: 16, stiffness: 220 });
+  }, [active, scale]);
+
+  const anim = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  return (
+    <Pressable
+      accessibilityRole="tab"
+      accessibilityState={{ selected: active }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.tabHit, pressed && !active && styles.pressed]}>
+      <Animated.View style={[styles.tab, active && styles.tabActive, anim]}>
+        <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+
 export function SegmentNav() {
   const pathname = usePathname();
   const router = useRouter();
@@ -37,23 +75,14 @@ export function SegmentNav() {
   return (
     <View style={styles.wrap}>
       <View style={styles.track}>
-        {TABS.map((tab) => {
-          const active = tab.isActive(pathname);
-          return (
-            <Pressable
-              key={tab.key}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              onPress={() => router.replace(tab.href)}
-              style={({ pressed }) => [
-                styles.tab,
-                active && styles.tabActive,
-                pressed && !active && styles.pressed,
-              ]}>
-              <Text style={[styles.label, active && styles.labelActive]}>{tab.label}</Text>
-            </Pressable>
-          );
-        })}
+        {TABS.map((tab) => (
+          <TabButton
+            key={tab.key}
+            label={tab.label}
+            active={tab.isActive(pathname)}
+            onPress={() => router.replace(tab.href)}
+          />
+        ))}
       </View>
     </View>
   );
@@ -72,8 +101,10 @@ const styles = StyleSheet.create({
     padding: 4,
     gap: 2,
   },
-  tab: {
+  tabHit: {
     flex: 1,
+  },
+  tab: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,

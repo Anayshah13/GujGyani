@@ -14,7 +14,7 @@ export default function SpeakScreen() {
 
       <View style={styles.promptCard}>
         <View style={styles.promptTop}>
-          <Mascot size="sm" />
+          <Mascot size="sm" variant="face" animated={false} />
           <Text style={Typography.label}>TRY THIS PHRASE</Text>
         </View>
 

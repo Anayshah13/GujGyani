@@ -45,7 +45,7 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}>
-        <Mascot size="lg" />
+        <Mascot size="hero" variant="hero" />
 
         <Text style={styles.eyebrow}>
           {completion.leveledUp ? 'Level Complete' : 'Session Complete'}

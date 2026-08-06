@@ -1,8 +1,20 @@
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { Icon } from '@/components/Icon';
 import type { LevelStatus } from '@/data/progressStore';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 type LevelDisplay = {
   level: number;
@@ -22,20 +34,55 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
   const isLocked = level.status === 'locked';
   const isCompleted = level.status === 'completed';
 
+  const press = useSharedValue(0);
+  const pulse = useSharedValue(1);
+  const enter = useSharedValue(0);
+
+  useEffect(() => {
+    enter.value = withTiming(1, { duration: 420, easing: Easing.out(Easing.cubic) });
+    if (isCurrent) {
+      pulse.value = withRepeat(
+        withSequence(
+          withTiming(1.06, { duration: 900, easing: Easing.inOut(Easing.quad) }),
+          withTiming(1, { duration: 900, easing: Easing.inOut(Easing.quad) })
+        ),
+        -1,
+        false
+      );
+    }
+  }, [enter, isCurrent, pulse]);
+
+  const rowStyle = useAnimatedStyle(() => ({
+    opacity: enter.value,
+    transform: [
+      { translateY: (1 - enter.value) * 10 },
+      { scale: 1 - press.value * 0.02 },
+    ],
+  }));
+
+  const chipStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: pulse.value }],
+  }));
+
   return (
-    <View style={[styles.row, !isLast && styles.rowSpaced]}>
-      <Pressable
+    <Animated.View style={[styles.row, !isLast && styles.rowSpaced, rowStyle]}>
+      <AnimatedPressable
         disabled={isLocked}
         onPress={onPress}
+        onPressIn={() => {
+          if (!isLocked) press.value = withSpring(1, { damping: 16, stiffness: 280 });
+        }}
+        onPressOut={() => {
+          press.value = withSpring(0, { damping: 14, stiffness: 240 });
+        }}
         accessibilityRole="button"
         accessibilityLabel={`Level ${level.level}: ${level.title}`}
         accessibilityState={{ disabled: isLocked }}
-        style={({ pressed }) => [
+        style={[
           styles.node,
           isCurrent && styles.nodeCurrent,
           isLocked && styles.nodeLocked,
           isCompleted && styles.nodeCompleted,
-          pressed && !isLocked && styles.pressed,
         ]}>
         <View
           style={[
@@ -63,12 +110,12 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
         </View>
 
         {isCurrent ? (
-          <View style={styles.currentChip}>
+          <Animated.View style={[styles.currentChip, chipStyle]}>
             <Text style={styles.currentText}>NOW</Text>
-          </View>
+          </Animated.View>
         ) : null}
-      </Pressable>
-    </View>
+      </AnimatedPressable>
+    </Animated.View>
   );
 }
 
@@ -104,9 +151,6 @@ const styles = StyleSheet.create({
   nodeLocked: {
     backgroundColor: Colors.cardMuted,
     borderColor: Colors.border,
-    opacity: 0.92,
-  },
-  pressed: {
     opacity: 0.92,
   },
   badge: {

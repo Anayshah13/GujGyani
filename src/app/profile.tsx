@@ -40,7 +40,7 @@ export default function ProfileScreen() {
   return (
     <Screen tabBarSpacing={false}>
       <View style={styles.hero}>
-        <Mascot size="lg" />
+        <Mascot size="lg" variant="face" />
         <Text style={styles.name}>{MOCK_USER.name}</Text>
         <Text style={styles.level}>{xpTitle.label}</Text>
         <Text style={styles.meta}>

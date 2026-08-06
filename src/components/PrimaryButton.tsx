@@ -7,9 +7,16 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { Icon } from '@/components/Icon';
-import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 type PrimaryButtonProps = PressableProps & {
   label: string;
@@ -24,40 +31,67 @@ export function PrimaryButton({
   showStar = false,
   style,
   disabled,
+  onPressIn,
+  onPressOut,
   ...rest
 }: PrimaryButtonProps) {
+  const press = useSharedValue(0);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: press.value * 3 },
+      { scale: 1 - press.value * 0.015 },
+    ],
+    // Hard 3D lip shrinks when pressed
+    marginBottom: variant === 'primary' ? 4 - press.value * 3 : 0,
+  }));
+
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      style={({ pressed }) => [
-        styles.base,
-        variant === 'primary' && styles.primary,
-        variant === 'secondary' && styles.secondary,
-        variant === 'ghost' && styles.ghost,
-        pressed && styles.pressed,
-        disabled && styles.disabled,
-        style,
-      ]}
-      {...rest}>
-      <View style={styles.inner}>
-        {showStar && variant === 'primary' ? (
-          <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.white} />
-        ) : null}
-        <Text
-          style={[
-            styles.label,
-            variant === 'secondary' && styles.secondaryLabel,
-            variant === 'ghost' && styles.ghostLabel,
-          ]}>
-          {label}
-        </Text>
-      </View>
-    </Pressable>
+    <View style={[variant === 'primary' && styles.shadowLip, style]}>
+      <AnimatedPressable
+        accessibilityRole="button"
+        disabled={disabled}
+        onPressIn={(e) => {
+          press.value = withSpring(1, { damping: 18, stiffness: 320 });
+          onPressIn?.(e);
+        }}
+        onPressOut={(e) => {
+          press.value = withSpring(0, { damping: 14, stiffness: 260 });
+          onPressOut?.(e);
+        }}
+        style={[
+          styles.base,
+          variant === 'primary' && styles.primary,
+          variant === 'secondary' && styles.secondary,
+          variant === 'ghost' && styles.ghost,
+          disabled && styles.disabled,
+          animatedStyle,
+        ]}
+        {...rest}>
+        <View style={styles.inner}>
+          {showStar && variant === 'primary' ? (
+            <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.white} />
+          ) : null}
+          <Text
+            style={[
+              styles.label,
+              variant === 'secondary' && styles.secondaryLabel,
+              variant === 'ghost' && styles.ghostLabel,
+            ]}>
+            {label}
+          </Text>
+        </View>
+      </AnimatedPressable>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  shadowLip: {
+    borderRadius: Radii.xl,
+    backgroundColor: Colors.accentDeep,
+    paddingBottom: 4,
+  },
   base: {
     minHeight: TouchTarget + 12,
     borderRadius: Radii.xl,
@@ -67,7 +101,6 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: Colors.accent,
-    ...Shadows.button,
   },
   secondary: {
     backgroundColor: Colors.card,
@@ -76,10 +109,6 @@ const styles = StyleSheet.create({
   },
   ghost: {
     backgroundColor: 'transparent',
-  },
-  pressed: {
-    opacity: 0.92,
-    transform: [{ translateY: 2 }],
   },
   disabled: {
     opacity: 0.45,

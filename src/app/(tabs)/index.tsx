@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
+import Animated, {
+  Easing,
+  FadeInDown,
+  FadeInUp,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { AppHeader } from '@/components/AppHeader';
 import { LessonNode } from '@/components/LessonNode';
@@ -26,10 +35,23 @@ import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 export default function LearnScreen() {
   const router = useRouter();
   const [, forceUpdate] = useState(0);
+  const cardEnter = useSharedValue(0);
 
   useEffect(() => {
     return subscribe(() => forceUpdate((n) => n + 1));
   }, []);
+
+  useEffect(() => {
+    cardEnter.value = withDelay(
+      80,
+      withTiming(1, { duration: 520, easing: Easing.out(Easing.cubic) })
+    );
+  }, [cardEnter]);
+
+  const cardStyle = useAnimatedStyle(() => ({
+    opacity: cardEnter.value,
+    transform: [{ translateY: (1 - cardEnter.value) * 18 }, { scale: 0.97 + cardEnter.value * 0.03 }],
+  }));
 
   const pretestDone = hasCompletedPretest();
   const currentLevel = getCurrentLevel();
@@ -58,9 +80,14 @@ export default function LearnScreen() {
   if (!pretestDone) {
     return (
       <Screen>
-        <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Welcome to GujGyani" />
-        <View style={styles.welcomeCard}>
-          <Mascot size="lg" />
+        <Animated.View entering={FadeInDown.duration(420).springify()}>
+          <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Welcome to GujGyani" />
+        </Animated.View>
+
+        <Animated.View style={[styles.welcomeCard, cardStyle]}>
+          <View style={styles.heroGlow}>
+            <Mascot size="hero" variant="hero" />
+          </View>
           <Text style={styles.welcomeTitle}>Find your starting point</Text>
           <Text style={styles.welcomeBody}>
             We will find the right starting point for your Gujarati with a quick placement test.
@@ -72,22 +99,24 @@ export default function LearnScreen() {
             style={styles.welcomeCta}
           />
           <Text style={styles.welcomeMeta}>About 3 minutes · 8 questions</Text>
-        </View>
+        </Animated.View>
       </Screen>
     );
   }
 
   return (
     <Screen>
-      <AppHeader
-        greeting={`નમસ્તે, ${MOCK_USER.name}!`}
-        title="Your learning path"
-        showStats
-        streak={streak}
-        xp={totalXP}
-      />
+      <Animated.View entering={FadeInDown.duration(400)}>
+        <AppHeader
+          greeting={`નમસ્તે, ${MOCK_USER.name}!`}
+          title="Your learning path"
+          showStats
+          streak={streak}
+          xp={totalXP}
+        />
+      </Animated.View>
 
-      <View style={styles.levelCard}>
+      <Animated.View style={[styles.levelCard, cardStyle]}>
         <View style={styles.levelTop}>
           <View style={styles.levelCopy}>
             <Text style={styles.bandLabel}>{band.label}</Text>
@@ -99,25 +128,30 @@ export default function LearnScreen() {
               {completedCount} levels completed · {xpTitle.label}
             </Text>
           </View>
-          <Mascot size="md" />
+          <Mascot size="md" variant="face" />
         </View>
         <ProgressBar
           progress={xpTitle.progress / 100}
           label={`${totalXP} XP · next title at ${xpTitle.nextAt}`}
           showPercent
         />
-      </View>
+      </Animated.View>
 
-      <PrimaryButton
-        label={`Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`}
-        style={styles.cta}
-        onPress={handleContinue}
-      />
+      <Animated.View entering={FadeInUp.delay(180).duration(420)}>
+        <PrimaryButton
+          label={`Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`}
+          style={styles.cta}
+          onPress={handleContinue}
+        />
+      </Animated.View>
 
-      {COURSE_SECTIONS.map((section) => {
+      {COURSE_SECTIONS.map((section, sectionIndex) => {
         const sectionLevels = LEVELS.filter((l) => l.sectionId === section.id);
         return (
-          <View key={section.id} style={styles.unitSection}>
+          <Animated.View
+            key={section.id}
+            entering={FadeInUp.delay(220 + sectionIndex * 80).duration(450)}
+            style={styles.unitSection}>
             <View style={styles.sectionHeader}>
               <View style={styles.rail}>
                 <View style={[styles.sectionDot, { backgroundColor: Colors.accent }]} />
@@ -154,7 +188,7 @@ export default function LearnScreen() {
                 })}
               </View>
             </View>
-          </View>
+          </Animated.View>
         );
       })}
     </Screen>
@@ -172,6 +206,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     alignItems: 'center',
     ...Shadows.card,
+  },
+  heroGlow: {
+    marginBottom: Spacing.sm,
   },
   welcomeTitle: {
     ...Typography.title,

@@ -16,7 +16,7 @@ export function BrandBar({ showStats = true }: BrandBarProps) {
   return (
     <View style={styles.row}>
       <View style={styles.brand}>
-        <Mascot size="sm" />
+          <Mascot size="sm" variant="face" animated={false} />
         <Text style={styles.brandName}>GujGyani</Text>
       </View>
 
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   brandName: {
     ...Typography.title,
     fontSize: 20,
-    color: Colors.text,
+    color: Colors.accentDeep,
   },
   right: {
     flexDirection: 'row',

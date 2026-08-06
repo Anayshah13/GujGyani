@@ -139,7 +139,7 @@ export default function PretestScreen() {
           styles.resultContainer,
           { paddingTop: insets.top + Spacing.huge, paddingBottom: insets.bottom + Spacing.xl },
         ]}>
-        <Mascot size="lg" />
+        <Mascot size="hero" variant="hero" />
         <Text style={styles.eyebrow}>Your starting level</Text>
         <Text style={styles.resultLevel}>Level {placedLevel}</Text>
         <Text style={styles.resultBand}>

@@ -1,4 +1,11 @@
+import { useEffect } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
 
@@ -22,6 +29,18 @@ export function ProgressBar({
   style,
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(1, progress));
+  const width = useSharedValue(0);
+
+  useEffect(() => {
+    width.value = withTiming(clamped, {
+      duration: 700,
+      easing: Easing.out(Easing.cubic),
+    });
+  }, [clamped, width]);
+
+  const fillStyle = useAnimatedStyle(() => ({
+    width: `${width.value * 100}%`,
+  }));
 
   return (
     <View style={style}>
@@ -34,14 +53,14 @@ export function ProgressBar({
         </View>
       )}
       <View style={[styles.track, { height, backgroundColor: trackColor }]}>
-        <View
+        <Animated.View
           style={[
             styles.fill,
             {
-              width: `${clamped * 100}%`,
               backgroundColor: color,
               height,
             },
+            fillStyle,
           ]}
         />
       </View>

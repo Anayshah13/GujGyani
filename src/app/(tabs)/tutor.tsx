@@ -28,7 +28,7 @@ export default function TutorScreen() {
         <AppHeader title="AI Tutor" greeting="Ask anything about Gujarati" />
 
         <View style={styles.intro}>
-          <Mascot size="sm" />
+          <Mascot size="sm" variant="face" animated={false} />
           <Text style={styles.introText}>
             Friendly explanations grounded in your level — Gemini coming soon.
           </Text>
@@ -41,7 +41,7 @@ export default function TutorScreen() {
               <View
                 key={message.id}
                 style={[styles.bubbleRow, isUser ? styles.userRow : styles.tutorRow]}>
-                {!isUser ? <Mascot size="sm" /> : null}
+                {!isUser ? <Mascot size="sm" variant="face" animated={false} /> : null}
                 <View style={[styles.bubble, isUser ? styles.userBubble : styles.tutorBubble]}>
                   <Text style={[styles.bubbleText, isUser && styles.userBubbleText]}>
                     {message.text}

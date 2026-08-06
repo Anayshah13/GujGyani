@@ -1,8 +1,15 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 
 import { Icon } from '@/components/Icon';
 import type { PracticeItem } from '@/constants/mockData';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 type PracticeCardProps = {
   item: PracticeItem;
@@ -26,12 +33,23 @@ const ICONS = {
 
 export function PracticeCard({ item, onPress }: PracticeCardProps) {
   const icon = ICONS[item.icon];
+  const press = useSharedValue(0);
+
+  const anim = useAnimatedStyle(() => ({
+    transform: [{ scale: 1 - press.value * 0.02 }, { translateY: press.value * -2 }],
+  }));
 
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+      onPressIn={() => {
+        press.value = withSpring(1, { damping: 16, stiffness: 280 });
+      }}
+      onPressOut={() => {
+        press.value = withSpring(0, { damping: 14, stiffness: 240 });
+      }}
+      style={[styles.card, anim]}>
       <View style={[styles.iconWrap, { backgroundColor: `${item.accent}22` }]}>
         <Icon ios={icon.ios} android={icon.android} size={22} color={item.accent} />
       </View>
@@ -41,7 +59,7 @@ export function PracticeCard({ item, onPress }: PracticeCardProps) {
         <Text style={styles.meta}>{item.meta}</Text>
       </View>
       <Icon ios="chevron.right" android="chevron_right" size={18} color={Colors.muted} />
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -56,10 +74,6 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     padding: Spacing.lg,
     ...Shadows.card,
-  },
-  pressed: {
-    opacity: 0.92,
-    transform: [{ scale: 0.99 }],
   },
   iconWrap: {
     width: 48,
