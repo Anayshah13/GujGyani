@@ -30,8 +30,20 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# env & secrets — never commit real keys
+.env
+.env.*
+!.env.example
+secrets.txt
+
+# local tooling / agent skills (not part of the app)
+.agents/
+skills-lock.json
+
+# large local binaries
+*.apk
+*.aab
+*.ipa
 
 # typescript
 *.tsbuildinfo

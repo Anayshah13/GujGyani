@@ -1,0 +1,261 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import type { TranslationPair, TranslationQuestion } from '@/data/types';
+import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+
+type Props = {
+  question: TranslationQuestion;
+  revealed: boolean;
+  onComplete: (allCorrect: boolean) => void;
+};
+
+type Side = 'english' | 'gujarati';
+
+function seededShuffle<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  let s = seed;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 16807 + 7) % 2147483647;
+    const j = s % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
+  const seed = useMemo(
+    () => question.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0),
+    [question.id]
+  );
+
+  const englishList = useMemo(
+    () => seededShuffle(question.pairs.map((p) => p.english), seed),
+    [question.pairs, seed]
+  );
+  const gujaratiList = useMemo(
+    () => seededShuffle(question.pairs.map((p) => p.gujarati), seed + 17),
+    [question.pairs, seed]
+  );
+
+  const correctMap = useMemo(() => {
+    const map = new Map<string, string>();
+    question.pairs.forEach((p: TranslationPair) => map.set(p.english, p.gujarati));
+    return map;
+  }, [question.pairs]);
+
+  const [selectedEnglish, setSelectedEnglish] = useState<string | null>(null);
+  const [selectedGujarati, setSelectedGujarati] = useState<string | null>(null);
+  const [matched, setMatched] = useState<Set<string>>(new Set());
+  const [wrongPair, setWrongPair] = useState<{ en: string; gu: string } | null>(null);
+  const completedRef = useRef(false);
+  const wrongTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (wrongTimer.current) clearTimeout(wrongTimer.current);
+    };
+  }, []);
+
+  const tryMatch = useCallback(
+    (en: string, gu: string) => {
+      if (revealed || matched.has(en)) return;
+      const expected = correctMap.get(en);
+      if (expected === gu) {
+        const next = new Set(matched);
+        next.add(en);
+        setMatched(next);
+        setSelectedEnglish(null);
+        setSelectedGujarati(null);
+        if (next.size === question.pairs.length && !completedRef.current) {
+          completedRef.current = true;
+          onComplete(true);
+        }
+      } else {
+        setWrongPair({ en, gu });
+        if (wrongTimer.current) clearTimeout(wrongTimer.current);
+        wrongTimer.current = setTimeout(() => {
+          setWrongPair(null);
+          setSelectedEnglish(null);
+          setSelectedGujarati(null);
+        }, 550);
+      }
+    },
+    [correctMap, matched, onComplete, question.pairs.length, revealed]
+  );
+
+  const selectEnglish = useCallback(
+    (en: string) => {
+      if (revealed || matched.has(en) || wrongPair) return;
+      if (selectedGujarati) {
+        tryMatch(en, selectedGujarati);
+      } else {
+        setSelectedEnglish(en);
+      }
+    },
+    [matched, revealed, selectedGujarati, tryMatch, wrongPair]
+  );
+
+  const selectGujarati = useCallback(
+    (gu: string) => {
+      if (revealed || wrongPair) return;
+      const alreadyMatched = [...matched].some((en) => correctMap.get(en) === gu);
+      if (alreadyMatched) return;
+      if (selectedEnglish) {
+        tryMatch(selectedEnglish, gu);
+      } else {
+        setSelectedGujarati(gu);
+      }
+    },
+    [correctMap, matched, revealed, selectedEnglish, tryMatch, wrongPair]
+  );
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.question}</Text>
+      <Text style={styles.hint}>Tap a word on each side to match</Text>
+
+      <View style={styles.columns}>
+        <View style={styles.column}>
+          <Text style={styles.columnLabel}>English</Text>
+          {englishList.map((en) => {
+            const isMatched = matched.has(en);
+            const isSelected = selectedEnglish === en;
+            const isWrong = wrongPair?.en === en;
+            return (
+              <Pressable
+                key={`en-${en}`}
+                disabled={revealed || isMatched}
+                onPress={() => selectEnglish(en)}
+                style={({ pressed }) => [
+                  styles.chip,
+                  isMatched && styles.chipMatched,
+                  isSelected && styles.chipSelected,
+                  isWrong && styles.chipWrong,
+                  pressed && !isMatched && styles.chipPressed,
+                ]}>
+                <Text
+                  style={[
+                    styles.chipText,
+                    isMatched && styles.chipTextMatched,
+                    isWrong && styles.chipTextWrong,
+                  ]}>
+                  {en}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <View style={styles.column}>
+          <Text style={styles.columnLabel}>Gujarati</Text>
+          {gujaratiList.map((gu) => {
+            const isMatched = [...matched].some((en) => correctMap.get(en) === gu);
+            const isSelected = selectedGujarati === gu;
+            const isWrong = wrongPair?.gu === gu;
+            return (
+              <Pressable
+                key={`gu-${gu}`}
+                disabled={revealed || isMatched}
+                onPress={() => selectGujarati(gu)}
+                style={({ pressed }) => [
+                  styles.chip,
+                  isMatched && styles.chipMatched,
+                  isSelected && styles.chipSelected,
+                  isWrong && styles.chipWrong,
+                  pressed && !isMatched && styles.chipPressed,
+                ]}>
+                <Text
+                  style={[
+                    styles.chipTextGu,
+                    isMatched && styles.chipTextMatched,
+                    isWrong && styles.chipTextWrong,
+                  ]}>
+                  {gu}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <Text style={styles.progress}>
+        {matched.size} / {question.pairs.length} matched
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    gap: Spacing.lg,
+  },
+  prompt: {
+    ...Typography.subtitle,
+    fontSize: 18,
+    lineHeight: 26,
+  },
+  hint: {
+    ...Typography.caption,
+  },
+  columns: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  column: {
+    flex: 1,
+    gap: Spacing.sm,
+  },
+  columnLabel: {
+    ...Typography.label,
+    marginBottom: Spacing.xs,
+  },
+  chip: {
+    minHeight: TouchTarget,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.md,
+    borderRadius: Radii.lg,
+    backgroundColor: Colors.card,
+    borderWidth: 2,
+    borderColor: Colors.border,
+    justifyContent: 'center',
+  },
+  chipSelected: {
+    borderColor: Colors.accent,
+    backgroundColor: Colors.accentSoft,
+  },
+  chipMatched: {
+    borderColor: Colors.success,
+    backgroundColor: Colors.successSoft,
+    opacity: 0.85,
+  },
+  chipWrong: {
+    borderColor: Colors.error,
+    backgroundColor: Colors.errorSoft,
+  },
+  chipPressed: {
+    opacity: 0.9,
+    transform: [{ scale: 0.98 }],
+  },
+  chipText: {
+    ...Typography.body,
+    fontWeight: '700',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  chipTextGu: {
+    ...Typography.gujarati,
+    fontSize: 18,
+    textAlign: 'center',
+  },
+  chipTextMatched: {
+    color: Colors.success,
+  },
+  chipTextWrong: {
+    color: Colors.error,
+  },
+  progress: {
+    ...Typography.caption,
+    textAlign: 'center',
+  },
+});

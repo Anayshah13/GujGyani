@@ -1,56 +1,55 @@
-# Welcome to your Expo app 👋
+# GujGyani
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Learn Gujarati. The smart way.**
 
-## Get started
+Adaptive Gujarati learning app built with Expo / React Native. Curriculum, skills model, adaptive engine, pretest, and alphabet data come from the original web prototype; the mobile UI is new.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Placement pretest** — Easy / Medium / Hard / Skip
+- **40 levels** — Beginner → Advanced learning path
+- **200 questions** — theory, pronunciation, sentence, match-pairs translation, fill-blanks
+- **Adaptive skills** — Theory, Pronunciation, Sentence, Translation, Fill Blanks
+- **Alphabet browser** — Kakko layout from the original data
 
-2. Start the app
+## Stack
 
-   ```bash
-   npx expo start
-   ```
+- Expo ~57 + Expo Router
+- React Native / React 19
+- TypeScript
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env   # optional; AI keys not required for the prototype
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open with Expo Go, an emulator, or press `w` for web.
 
-### Other setup steps
+### Environment
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Copy `.env.example` → `.env` for future Gemini / Sarvam integration.  
+Do **not** commit `.env` or `secrets.txt`. Keys are unused by the current offline curriculum prototype.
 
-## Learn more
+## Project layout
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/           # Expo Router screens (tabs, lesson, pretest, alphabet, profile)
+src/components/    # UI + quiz renderers
+src/data/          # Canonical curriculum, adaptive engine, progress (in-memory)
+old_website/       # Original web prototype (reference; do not treat as runtime)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Scripts
 
-## Join the community
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Expo dev server |
+| `npm run web` | Web preview |
+| `npx tsc --noEmit` | Typecheck |
 
-Join our community of developers creating universal apps.
+## License
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See [LICENSE](./LICENSE).

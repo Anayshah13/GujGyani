@@ -1,0 +1,234 @@
+/**
+ * Level quiz session engine — wires original Question types + adaptiveEngine.
+ */
+
+import {
+  type LevelState,
+  type SkillKey,
+  getNextQuestionType,
+  processAnswer,
+} from './adaptiveEngine';
+import { awardXP } from './gamification';
+import {
+  getQuestionByLevelAndType,
+  getRandomFallbackQuestion,
+} from './questions';
+import { isPronunciationAlmost, isPronunciationCorrect, scorePronunciation } from './speech';
+import type { Question } from './types';
+
+export type AnswerResult = {
+  correct: boolean;
+  xpEarned: number;
+  correctAnswer: string;
+  explanation: string;
+  /** Similarity 0–1 for pronunciation; undefined otherwise */
+  pronunciationScore?: number;
+  almost?: boolean;
+};
+
+export type LevelSessionState = {
+  level: number;
+  levelState: LevelState;
+  askedTypes: SkillKey[];
+  askedIds: string[];
+  currentQuestion: Question | null;
+  answers: AnswerResult[];
+  totalXP: number;
+  correctCount: number;
+  incorrectCount: number;
+  skillsAtStart: LevelState['skills'];
+  /** True when current Q was chosen because of rescue / weak skill */
+  isAdaptivePractice: boolean;
+  rescueMessage: string | null;
+  phase: 'answering' | 'feedback' | 'complete';
+  combo: number;
+};
+
+function pickQuestion(
+  level: number,
+  type: SkillKey,
+  excludeIds: string[]
+): Question | undefined {
+  return (
+    getQuestionByLevelAndType(level, type) ??
+    getRandomFallbackQuestion(level, type, excludeIds)
+  );
+}
+
+function rescueLabel(skill: SkillKey): string {
+  const labels: Record<SkillKey, string> = {
+    theory: 'Theory',
+    pronunciation: 'Pronunciation',
+    sentence: 'Sentence Building',
+    translation: 'Translation',
+    blanks: 'Fill Blanks',
+  };
+  return `Extra practice: ${labels[skill]}`;
+}
+
+export function createLevelSession(levelState: LevelState): LevelSessionState {
+  const askedTypes: SkillKey[] = [];
+  const type = getNextQuestionType(levelState, askedTypes);
+  const question = pickQuestion(levelState.currentLevel, type, []);
+  const isRescue = Boolean(levelState.skillRescueMode && levelState.rescueSkill);
+
+  return {
+    level: levelState.currentLevel,
+    levelState: {
+      ...levelState,
+      skills: { ...levelState.skills },
+      questionsAnsweredThisLevel: 0,
+      hardcodedDone: false,
+    },
+    askedTypes,
+    askedIds: question ? [question.id] : [],
+    currentQuestion: question ?? null,
+    answers: [],
+    totalXP: 0,
+    correctCount: 0,
+    incorrectCount: 0,
+    skillsAtStart: { ...levelState.skills },
+    isAdaptivePractice: isRescue,
+    rescueMessage: isRescue && levelState.rescueSkill ? rescueLabel(levelState.rescueSkill) : null,
+    phase: 'answering',
+    combo: 0,
+  };
+}
+
+function formatCorrectAnswer(question: Question): string {
+  switch (question.type) {
+    case 'theory':
+      return question.answer;
+    case 'pronunciation':
+      return question.targetRomanized;
+    case 'sentence':
+      return question.correctOrder.join(' ');
+    case 'translation':
+      return question.pairs.map((p) => `${p.english} → ${p.gujarati}`).join(', ');
+    case 'blanks':
+      return question.answer;
+  }
+}
+
+export type UserAnswer =
+  | { kind: 'option'; value: string }
+  | { kind: 'words'; value: string[] }
+  | { kind: 'text'; value: string }
+  | { kind: 'pairs-complete'; allCorrect: boolean };
+
+export function checkQuestionAnswer(question: Question, answer: UserAnswer): AnswerResult {
+  const explanation = question.explanation;
+
+  switch (question.type) {
+    case 'theory': {
+      const value = answer.kind === 'option' ? answer.value : '';
+      const correct = value === question.answer;
+      return {
+        correct,
+        xpEarned: 0, // filled by submit with combo
+        correctAnswer: question.answer,
+        explanation,
+      };
+    }
+    case 'blanks': {
+      const value = answer.kind === 'option' ? answer.value : '';
+      const correct = value.trim() === question.answer.trim();
+      return {
+        correct,
+        xpEarned: 0,
+        correctAnswer: question.answer,
+        explanation,
+      };
+    }
+    case 'sentence': {
+      const words = answer.kind === 'words' ? answer.value : [];
+      const correct =
+        words.length === question.correctOrder.length &&
+        words.every((w, i) => w === question.correctOrder[i]);
+      return {
+        correct,
+        xpEarned: 0,
+        correctAnswer: question.correctOrder.join(' '),
+        explanation,
+      };
+    }
+    case 'translation': {
+      // Match-pairs: only completes when all pairs are correct
+      const correct = answer.kind === 'pairs-complete' ? answer.allCorrect : false;
+      return {
+        correct,
+        xpEarned: 0,
+        correctAnswer: formatCorrectAnswer(question),
+        explanation,
+      };
+    }
+    case 'pronunciation': {
+      const value = answer.kind === 'text' ? answer.value : '';
+      const score = scorePronunciation(question.targetRomanized, value);
+      const correct = isPronunciationCorrect(question.targetRomanized, value);
+      const almost = isPronunciationAlmost(question.targetRomanized, value);
+      return {
+        correct,
+        xpEarned: 0,
+        correctAnswer: question.targetRomanized,
+        explanation,
+        pronunciationScore: score,
+        almost,
+      };
+    }
+  }
+}
+
+export function submitAnswer(
+  session: LevelSessionState,
+  result: AnswerResult,
+  questionType: SkillKey
+): LevelSessionState {
+  const nextCombo = result.correct ? session.combo + 1 : 0;
+  const xpEarned = awardXP(result.correct, nextCombo);
+  const scored: AnswerResult = { ...result, xpEarned };
+
+  const nextLevelState = processAnswer(session.levelState, questionType, result.correct);
+  const askedTypes = [...session.askedTypes, questionType];
+
+  return {
+    ...session,
+    levelState: nextLevelState,
+    askedTypes,
+    answers: [...session.answers, scored],
+    totalXP: session.totalXP + xpEarned,
+    correctCount: session.correctCount + (result.correct ? 1 : 0),
+    incorrectCount: session.incorrectCount + (result.correct ? 0 : 1),
+    combo: nextCombo,
+    phase: 'feedback',
+    isAdaptivePractice: nextLevelState.skillRescueMode,
+    rescueMessage:
+      nextLevelState.skillRescueMode && nextLevelState.rescueSkill
+        ? rescueLabel(nextLevelState.rescueSkill)
+        : session.rescueMessage,
+  };
+}
+
+export function advanceToNextQuestion(session: LevelSessionState): LevelSessionState {
+  if (session.levelState.questionsAnsweredThisLevel >= 5) {
+    return { ...session, phase: 'complete', currentQuestion: null };
+  }
+
+  const type = getNextQuestionType(session.levelState, session.askedTypes);
+  const question = pickQuestion(session.level, type, session.askedIds);
+  const isRescue = Boolean(
+    session.levelState.skillRescueMode && session.levelState.rescueSkill === type
+  );
+
+  return {
+    ...session,
+    currentQuestion: question ?? null,
+    askedIds: question ? [...session.askedIds, question.id] : session.askedIds,
+    phase: 'answering',
+    isAdaptivePractice: isRescue,
+    rescueMessage:
+      isRescue && session.levelState.rescueSkill
+        ? rescueLabel(session.levelState.rescueSkill)
+        : null,
+  };
+}

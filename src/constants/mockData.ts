@@ -1,0 +1,111 @@
+/** UI-only mock constants. Curriculum/skills live in src/data. */
+
+export type PracticeItem = {
+  id: string;
+  title: string;
+  description: string;
+  meta: string;
+  icon: 'weak' | 'revision' | 'alphabet';
+  accent: string;
+};
+
+export type Achievement = {
+  id: string;
+  title: string;
+  description: string;
+  earned: boolean;
+};
+
+export type ChatMessage = {
+  id: string;
+  role: 'user' | 'tutor';
+  text: string;
+};
+
+export const MOCK_USER = {
+  name: 'Anay',
+} as const;
+
+export const PRACTICE_ITEMS: PracticeItem[] = [
+  {
+    id: 'weak',
+    title: 'Review Weak Skills',
+    description: 'Practice your lowest skill scores',
+    meta: 'Coming soon',
+    icon: 'weak',
+    accent: '#C62828',
+  },
+  {
+    id: 'revision',
+    title: 'Daily Revision',
+    description: 'Short spaced review drills',
+    meta: 'Coming soon',
+    icon: 'revision',
+    accent: '#FF6B00',
+  },
+  {
+    id: 'alphabet',
+    title: 'Gujarati Alphabet',
+    description: 'Browse ક ખ ગ ઘ and more',
+    meta: 'Kakko · tap to explore',
+    icon: 'alphabet',
+    accent: '#FFB300',
+  },
+];
+
+export const SPEAK_PROMPT = {
+  gujarati: 'કેમ છો?',
+  romanization: 'Kem cho?',
+  meaning: 'How are you?',
+  tip: 'Hold the mic and speak clearly. Feedback will appear below.',
+} as const;
+
+export const TUTOR_MESSAGES: ChatMessage[] = [
+  {
+    id: '1',
+    role: 'user',
+    text: 'Why do we say "મારી બહેન"?',
+  },
+  {
+    id: '2',
+    role: 'tutor',
+    text: 'Because "બહેન" (sister) is feminine, so the possessive form changes to "મારી" instead of "મારો".',
+  },
+  {
+    id: '3',
+    role: 'user',
+    text: 'What about "મારો ભાઈ"?',
+  },
+  {
+    id: '4',
+    role: 'tutor',
+    text: 'Exactly — "ભાઈ" is masculine, so we use "મારો". Gender agreement is one of the core building blocks of Gujarati.',
+  },
+];
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 'first-lesson',
+    title: 'First Level',
+    description: 'Completed your first level',
+    earned: true,
+  },
+  {
+    id: 'streak-3',
+    title: '3 Day Streak',
+    description: 'Learned three days in a row',
+    earned: true,
+  },
+  {
+    id: 'first-sentence',
+    title: 'First Gujarati Sentence',
+    description: 'Built your first full sentence',
+    earned: true,
+  },
+  {
+    id: 'speak-10',
+    title: 'Voice Explorer',
+    description: 'Complete 10 speaking exercises',
+    earned: false,
+  },
+];
