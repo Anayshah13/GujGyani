@@ -1,6 +1,6 @@
 /**
- * GujGyani mobile design system.
- * Brand colors aligned with the existing web app (tailwind.config.ts).
+ * GujGyani design system — warm cream / terracotta palette
+ * matched to the product UI screenshots.
  */
 
 import '@/global.css';
@@ -8,26 +8,34 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 export const Colors = {
-  bg: '#FFF8F0',
-  bg2: '#FFF3E0',
+  bg: '#FFFBF0',
+  bg2: '#F7EBD3',
+  bgSoft: '#FEF9ED',
   card: '#FFFFFF',
-  border: '#F5E6D0',
-  accent: '#FF6B00',
-  accentSoft: '#FFE5C9',
-  gold: '#FFB300',
-  burnt: '#E65100',
-  amber: '#FF8F00',
+  cardMuted: '#F7F0E4',
+  border: '#EDE0D0',
+  borderStrong: '#E5D5C0',
+  accent: '#D87D4A',
+  accentDeep: '#C86F35',
+  accentSoft: '#F5E6D4',
+  gold: '#E8A04A',
+  burnt: '#C86F35',
+  amber: '#D97706',
   success: '#2E7D32',
   successSoft: '#E8F5E9',
   error: '#C62828',
-  errorSoft: '#FFEBEE',
-  text: '#1A0A00',
-  textSecondary: '#5D3A1A',
-  muted: '#8D6E63',
-  locked: '#D7CCC8',
+  errorSoft: '#FDECEA',
+  text: '#4A2C2A',
+  textSecondary: '#7D6E6A',
+  muted: '#9A8B84',
+  locked: '#D4C8BE',
   white: '#FFFFFF',
-  overlay: 'rgba(26, 10, 0, 0.04)',
-  pathLine: '#FFCC80',
+  overlay: 'rgba(74, 44, 42, 0.04)',
+  pathLine: '#E8C9A8',
+  navTrack: '#F5EFE6',
+  streak: '#E85D04',
+  gem: '#3B82F6',
+  heart: '#E11D48',
 } as const;
 
 export const Spacing = {
@@ -47,6 +55,7 @@ export const Radii = {
   lg: 16,
   xl: 20,
   xxl: 28,
+  pill: 40,
   full: 999,
 } as const;
 
@@ -54,7 +63,7 @@ export const Typography = {
   hero: {
     fontSize: 28,
     fontWeight: '800' as const,
-    letterSpacing: -0.5,
+    letterSpacing: -0.4,
     color: Colors.text,
   },
   title: {
@@ -77,7 +86,7 @@ export const Typography = {
   label: {
     fontSize: 12,
     fontWeight: '700' as const,
-    letterSpacing: 0.6,
+    letterSpacing: 0.8,
     textTransform: 'uppercase' as const,
     color: Colors.muted,
   },
@@ -92,28 +101,30 @@ export const Typography = {
     color: Colors.text,
   },
   gujaratiLg: {
-    fontSize: 36,
-    fontWeight: '700' as const,
-    color: Colors.text,
+    fontSize: 40,
+    fontWeight: '800' as const,
+    color: Colors.accent,
   },
 };
 
 export const Shadows = {
   soft: Platform.select({
     ios: {
-      shadowColor: Colors.accent,
+      shadowColor: Colors.accentDeep,
       shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: 0.14,
+      shadowOpacity: 0.18,
       shadowRadius: 16,
     },
     android: {
       elevation: 3,
     },
-    default: {},
+    default: {
+      boxShadow: '0 8px 24px rgba(200, 111, 53, 0.18)',
+    },
   }),
   card: Platform.select({
     ios: {
-      shadowColor: '#1A0A00',
+      shadowColor: '#4A2C2A',
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.06,
       shadowRadius: 12,
@@ -121,10 +132,26 @@ export const Shadows = {
     android: {
       elevation: 2,
     },
-    default: {},
+    default: {
+      boxShadow: '0 4px 16px rgba(74, 44, 42, 0.06)',
+    },
+  }),
+  button: Platform.select({
+    ios: {
+      shadowColor: Colors.accentDeep,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.35,
+      shadowRadius: 0,
+    },
+    android: {
+      elevation: 4,
+    },
+    default: {
+      boxShadow: `0 4px 0 ${Colors.accentDeep}`,
+    },
   }),
 };
 
-export const BottomTabInset = Platform.select({ ios: 88, android: 72 }) ?? 72;
-export const MaxContentWidth = 520;
+export const BottomTabInset = 0;
+export const MaxContentWidth = 720;
 export const TouchTarget = 44;

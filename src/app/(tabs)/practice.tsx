@@ -15,7 +15,7 @@ export default function PracticeScreen() {
       <AppHeader title="Practice" greeting="Sharpen what you've learned" />
 
       <View style={styles.banner}>
-        <Text style={styles.bannerEyebrow}>Today's focus</Text>
+        <Text style={styles.bannerEyebrow}>TODAY'S FOCUS</Text>
         <Text style={styles.bannerTitle}>Build retention with short drills</Text>
         <Text style={styles.bannerBody}>
           Weak skills and spaced revision keep Gujarati sticky — pick a card to start.
@@ -28,9 +28,7 @@ export default function PracticeScreen() {
             key={item.id}
             item={item}
             onPress={
-              item.id === 'alphabet'
-                ? () => router.push('/alphabet' as Href)
-                : undefined
+              item.id === 'alphabet' ? () => router.push('/alphabet' as Href) : undefined
             }
           />
         ))}
@@ -43,22 +41,22 @@ const styles = StyleSheet.create({
   banner: {
     backgroundColor: Colors.bg2,
     borderRadius: Radii.xxl,
-    borderWidth: 1,
-    borderColor: Colors.border,
     padding: Spacing.xl,
     gap: Spacing.xs,
     marginBottom: Spacing.xl,
   },
   bannerEyebrow: {
     ...Typography.label,
-    color: Colors.accent,
+    color: Colors.amber,
   },
   bannerTitle: {
     ...Typography.subtitle,
-    fontSize: 18,
+    fontSize: 20,
+    color: Colors.text,
   },
   bannerBody: {
     ...Typography.body,
+    marginTop: 2,
   },
   list: {
     gap: Spacing.md,

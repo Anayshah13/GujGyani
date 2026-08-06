@@ -1,8 +1,7 @@
 import { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { BottomTabInset, Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
 
 type ScreenProps = {
   children: ReactNode;
@@ -21,7 +20,7 @@ export function Screen({
   contentStyle,
   style,
 }: ScreenProps) {
-  const bottomPad = (tabBarSpacing ? BottomTabInset : Spacing.xxl) + Spacing.lg;
+  const bottomPad = (tabBarSpacing ? Spacing.xxxl : Spacing.xxl) + Spacing.lg;
 
   const body = (
     <View
@@ -36,7 +35,7 @@ export function Screen({
   );
 
   return (
-    <SafeAreaView style={[styles.safe, style]} edges={['top', 'left', 'right']}>
+    <View style={[styles.safe, style]}>
       {scroll ? (
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -47,7 +46,7 @@ export function Screen({
       ) : (
         body
       )}
-    </SafeAreaView>
+    </View>
   );
 }
 

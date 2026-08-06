@@ -2,22 +2,26 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  View,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 
+import { Icon } from '@/components/Icon';
 import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type PrimaryButtonProps = PressableProps & {
   label: string;
   variant?: 'primary' | 'secondary' | 'ghost';
+  showStar?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
 export function PrimaryButton({
   label,
   variant = 'primary',
+  showStar = false,
   style,
   disabled,
   ...rest
@@ -36,21 +40,26 @@ export function PrimaryButton({
         style,
       ]}
       {...rest}>
-      <Text
-        style={[
-          styles.label,
-          variant === 'secondary' && styles.secondaryLabel,
-          variant === 'ghost' && styles.ghostLabel,
-        ]}>
-        {label}
-      </Text>
+      <View style={styles.inner}>
+        {showStar && variant === 'primary' ? (
+          <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.white} />
+        ) : null}
+        <Text
+          style={[
+            styles.label,
+            variant === 'secondary' && styles.secondaryLabel,
+            variant === 'ghost' && styles.ghostLabel,
+          ]}>
+          {label}
+        </Text>
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: TouchTarget + 8,
+    minHeight: TouchTarget + 12,
     borderRadius: Radii.xl,
     paddingHorizontal: Spacing.xxl,
     alignItems: 'center',
@@ -58,7 +67,7 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: Colors.accent,
-    ...Shadows.soft,
+    ...Shadows.button,
   },
   secondary: {
     backgroundColor: Colors.card,
@@ -69,21 +78,32 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   pressed: {
-    opacity: 0.88,
-    transform: [{ scale: 0.98 }],
+    opacity: 0.92,
+    transform: [{ translateY: 2 }],
   },
   disabled: {
     opacity: 0.45,
   },
+  inner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
   label: {
     ...Typography.subtitle,
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 15,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   secondaryLabel: {
     color: Colors.accent,
+    textTransform: 'none',
+    letterSpacing: 0,
   },
   ghostLabel: {
     color: Colors.accent,
+    textTransform: 'none',
+    letterSpacing: 0,
   },
 });

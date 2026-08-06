@@ -15,37 +15,35 @@ export default function SpeakScreen() {
       <View style={styles.promptCard}>
         <View style={styles.promptTop}>
           <Mascot size="sm" />
-          <Text style={Typography.label}>Try this phrase</Text>
+          <Text style={Typography.label}>TRY THIS PHRASE</Text>
         </View>
 
         <Text style={styles.gujarati}>{SPEAK_PROMPT.gujarati}</Text>
         <Text style={styles.roman}>{SPEAK_PROMPT.romanization}</Text>
         <Text style={styles.meaning}>{SPEAK_PROMPT.meaning}</Text>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Listen to phrase"
+          style={({ pressed }) => [styles.listenBtn, pressed && styles.pressed]}>
+          <Icon ios="speaker.wave.2.fill" android="volume_up" size={20} color={Colors.accent} />
+          <Text style={styles.listenLabel}>Listen</Text>
+        </Pressable>
       </View>
 
       <View style={styles.controls}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Listen to phrase"
-          style={({ pressed }) => [styles.listenBtn, pressed && styles.pressed]}>
-          <Icon ios="speaker.wave.2.fill" android="volume_up" size={22} color={Colors.accent} />
-          <Text style={styles.listenLabel}>Listen</Text>
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
           accessibilityLabel="Hold to speak"
           style={({ pressed }) => [styles.micBtn, pressed && styles.micPressed]}>
-          <Icon ios="mic.fill" android="mic" size={32} color={Colors.white} />
+          <Icon ios="mic.fill" android="mic" size={36} color={Colors.white} />
           <Text style={styles.micLabel}>Hold to Speak</Text>
         </Pressable>
+        <Text style={styles.scoreHint}>{SPEAK_PROMPT.scoreHint}</Text>
       </View>
 
-      <View style={styles.feedback}>
-        <Text style={Typography.label}>Pronunciation feedback</Text>
-        <Text style={styles.feedbackPlaceholder}>
-          Your score and tips will appear here after you speak.
-        </Text>
+      <View style={styles.tipCard}>
+        <Text style={styles.tipLabel}>PRONUNCIATION TIP</Text>
         <Text style={styles.tip}>{SPEAK_PROMPT.tip}</Text>
       </View>
     </Screen>
@@ -56,7 +54,7 @@ const styles = StyleSheet.create({
   promptCard: {
     backgroundColor: Colors.card,
     borderRadius: Radii.xxl,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: Colors.border,
     padding: Spacing.xxl,
     alignItems: 'center',
@@ -68,25 +66,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.md,
   },
   gujarati: {
     ...Typography.gujaratiLg,
-    color: Colors.burnt,
     textAlign: 'center',
   },
   roman: {
     ...Typography.subtitle,
-    color: Colors.accent,
+    color: Colors.text,
+    fontSize: 20,
   },
   meaning: {
     ...Typography.body,
     textAlign: 'center',
-  },
-  controls: {
-    alignItems: 'center',
-    gap: Spacing.lg,
-    marginBottom: Spacing.xxl,
+    fontSize: 16,
+    marginBottom: Spacing.md,
   },
   listenBtn: {
     flexDirection: 'row',
@@ -97,13 +92,17 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
     borderRadius: Radii.full,
     backgroundColor: Colors.accentSoft,
-    borderWidth: 1,
-    borderColor: '#FFCC80',
+    marginTop: Spacing.sm,
   },
   listenLabel: {
     ...Typography.subtitle,
     color: Colors.accent,
     fontSize: 15,
+  },
+  controls: {
+    alignItems: 'center',
+    gap: Spacing.md,
+    marginBottom: Spacing.xxl,
   },
   micBtn: {
     width: 148,
@@ -116,33 +115,35 @@ const styles = StyleSheet.create({
     ...Shadows.soft,
   },
   micPressed: {
-    backgroundColor: Colors.burnt,
+    backgroundColor: Colors.accentDeep,
     transform: [{ scale: 0.97 }],
   },
   micLabel: {
     ...Typography.caption,
     color: Colors.white,
     fontWeight: '700',
+    fontSize: 13,
+  },
+  scoreHint: {
+    ...Typography.caption,
+    color: Colors.textSecondary,
+    textAlign: 'center',
   },
   pressed: {
     opacity: 0.88,
   },
-  feedback: {
+  tipCard: {
     backgroundColor: Colors.bg2,
     borderRadius: Radii.xl,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: Colors.border,
     padding: Spacing.xl,
     gap: Spacing.sm,
-    minHeight: 120,
   },
-  feedbackPlaceholder: {
-    ...Typography.body,
-    color: Colors.muted,
+  tipLabel: {
+    ...Typography.label,
+    color: Colors.amber,
   },
   tip: {
-    ...Typography.caption,
-    marginTop: Spacing.xs,
+    ...Typography.body,
+    color: Colors.text,
   },
 });

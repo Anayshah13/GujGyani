@@ -23,11 +23,7 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
   const isCompleted = level.status === 'completed';
 
   return (
-    <View style={styles.row}>
-      {!isLast ? (
-        <View style={[styles.connector, isCompleted && styles.connectorDone]} />
-      ) : null}
-
+    <View style={[styles.row, !isLast && styles.rowSpaced]}>
       <Pressable
         disabled={isLocked}
         onPress={onPress}
@@ -53,7 +49,7 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
           ) : isLocked ? (
             <Icon ios="lock.fill" android="lock" size={14} color={Colors.muted} />
           ) : (
-            <Text style={styles.badgeText}>{level.level}</Text>
+            <Icon ios="play.fill" android="play_arrow" size={16} color={Colors.white} />
           )}
         </View>
 
@@ -68,7 +64,7 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
 
         {isCurrent ? (
           <View style={styles.currentChip}>
-            <Text style={styles.currentText}>Now</Text>
+            <Text style={styles.currentText}>NOW</Text>
           </View>
         ) : null}
       </Pressable>
@@ -78,57 +74,46 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
 
 const styles = StyleSheet.create({
   row: {
-    position: 'relative',
-    paddingLeft: 22,
+    paddingLeft: 0,
+  },
+  rowSpaced: {
     marginBottom: Spacing.sm,
-  },
-  connector: {
-    position: 'absolute',
-    left: 15,
-    top: 40,
-    width: 2,
-    height: 36,
-    backgroundColor: Colors.pathLine,
-    borderRadius: Radii.full,
-  },
-  connectorDone: {
-    backgroundColor: Colors.accent,
   },
   node: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
-    backgroundColor: Colors.card,
-    borderRadius: Radii.xl,
+    backgroundColor: Colors.cardMuted,
+    borderRadius: Radii.pill,
     borderWidth: 1.5,
     borderColor: Colors.border,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.lg,
-    minHeight: 56,
-    ...Shadows.card,
+    minHeight: 64,
   },
   nodeCurrent: {
     borderColor: Colors.accent,
-    borderWidth: 2,
+    borderWidth: 2.5,
     backgroundColor: Colors.white,
-    ...Shadows.soft,
+    ...Shadows.card,
   },
   nodeCompleted: {
     borderColor: '#C8E6C9',
     backgroundColor: Colors.successSoft,
   },
   nodeLocked: {
-    backgroundColor: Colors.bg2,
-    borderColor: Colors.locked,
+    backgroundColor: Colors.cardMuted,
+    borderColor: Colors.border,
+    opacity: 0.92,
   },
   pressed: {
     opacity: 0.92,
   },
   badge: {
-    width: 32,
-    height: 32,
+    width: 36,
+    height: 36,
     borderRadius: Radii.full,
-    backgroundColor: Colors.amber,
+    backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -139,12 +124,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.success,
   },
   badgeLocked: {
-    backgroundColor: Colors.locked,
-  },
-  badgeText: {
-    color: Colors.white,
-    fontWeight: '800',
-    fontSize: 13,
+    backgroundColor: '#E8E0D6',
   },
   copy: {
     flex: 1,
@@ -152,7 +132,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Typography.subtitle,
-    fontSize: 15,
+    fontSize: 16,
   },
   titleLocked: {
     color: Colors.muted,
@@ -160,18 +140,19 @@ const styles = StyleSheet.create({
   gujarati: {
     fontSize: 14,
     fontWeight: '600',
-    color: Colors.burnt,
+    color: Colors.textSecondary,
   },
   currentChip: {
     backgroundColor: Colors.accentSoft,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 3,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 4,
     borderRadius: Radii.full,
   },
   currentText: {
     ...Typography.caption,
-    color: Colors.burnt,
+    color: Colors.accent,
     fontWeight: '800',
     fontSize: 11,
+    letterSpacing: 0.6,
   },
 });

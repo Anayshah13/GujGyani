@@ -13,7 +13,7 @@ import { AppHeader } from '@/components/AppHeader';
 import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { Screen } from '@/components/Screen';
-import { TUTOR_MESSAGES } from '@/constants/mockData';
+import { TUTOR_MESSAGES, TUTOR_SUGGESTIONS } from '@/constants/mockData';
 import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 export default function TutorScreen() {
@@ -52,11 +52,23 @@ export default function TutorScreen() {
           })}
         </View>
 
+        <View style={styles.suggestions}>
+          {TUTOR_SUGGESTIONS.map((prompt) => (
+            <Pressable
+              key={prompt}
+              accessibilityRole="button"
+              onPress={() => setDraft(prompt)}
+              style={({ pressed }) => [styles.suggestion, pressed && styles.pressed]}>
+              <Text style={styles.suggestionText}>{prompt}</Text>
+            </Pressable>
+          ))}
+        </View>
+
         <View style={styles.composer}>
           <TextInput
             value={draft}
             onChangeText={setDraft}
-            placeholder="Ask about grammar, words, or phrases…"
+            placeholder="Ask about grammar, words, or phrases..."
             placeholderTextColor={Colors.muted}
             style={styles.input}
             multiline
@@ -66,7 +78,7 @@ export default function TutorScreen() {
             accessibilityRole="button"
             accessibilityLabel="Send message"
             style={({ pressed }) => [styles.sendBtn, pressed && styles.pressed]}>
-            <Icon ios="paperplane.fill" android="send" size={20} color={Colors.white} />
+            <Icon ios="paperplane.fill" android="send" size={18} color={Colors.white} />
           </Pressable>
         </View>
       </Screen>
@@ -86,16 +98,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
-    backgroundColor: Colors.bg2,
+    backgroundColor: Colors.accentSoft,
     borderRadius: Radii.xl,
-    borderWidth: 1,
-    borderColor: Colors.border,
     padding: Spacing.md,
     marginBottom: Spacing.lg,
   },
   introText: {
     ...Typography.body,
     flex: 1,
+    color: Colors.text,
   },
   thread: {
     gap: Spacing.md,
@@ -119,16 +130,16 @@ const styles = StyleSheet.create({
     borderRadius: Radii.xl,
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.md,
-    ...Shadows.card,
   },
   tutorBubble: {
     backgroundColor: Colors.card,
     borderWidth: 1,
     borderColor: Colors.border,
     borderBottomLeftRadius: Radii.sm,
+    ...Shadows.card,
   },
   userBubble: {
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.accentDeep,
     borderBottomRightRadius: Radii.sm,
   },
   bubbleText: {
@@ -138,17 +149,37 @@ const styles = StyleSheet.create({
   userBubbleText: {
     color: Colors.white,
   },
+  suggestions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
+    marginBottom: Spacing.md,
+  },
+  suggestion: {
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: Radii.full,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+  },
+  suggestionText: {
+    ...Typography.caption,
+    color: Colors.textSecondary,
+    fontWeight: '600',
+  },
   composer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     gap: Spacing.sm,
     backgroundColor: Colors.card,
-    borderRadius: Radii.xxl,
+    borderRadius: Radii.full,
     borderWidth: 1,
     borderColor: Colors.border,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
     marginTop: 'auto',
+    ...Shadows.card,
   },
   input: {
     flex: 1,

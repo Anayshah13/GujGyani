@@ -12,7 +12,7 @@ export const COURSE_SECTIONS: CourseSection[] = [
     subtitle: 'Gujarati Foundations',
     levelStart: 1,
     levelEnd: 10,
-    color: '#FFB300',
+    color: '#E8A04A',
   },
   {
     id: 'elementary',
@@ -20,7 +20,7 @@ export const COURSE_SECTIONS: CourseSection[] = [
     subtitle: 'Building Blocks',
     levelStart: 11,
     levelEnd: 20,
-    color: '#FF8F00',
+    color: '#D97706',
   },
   {
     id: 'intermediate',
@@ -28,7 +28,7 @@ export const COURSE_SECTIONS: CourseSection[] = [
     subtitle: 'Grammar in Action',
     levelStart: 21,
     levelEnd: 30,
-    color: '#FF6B00',
+    color: '#D87D4A',
   },
   {
     id: 'advanced',
@@ -36,7 +36,7 @@ export const COURSE_SECTIONS: CourseSection[] = [
     subtitle: 'Fluent Expression',
     levelStart: 31,
     levelEnd: 40,
-    color: '#E65100',
+    color: '#C86F35',
   },
 ];
 

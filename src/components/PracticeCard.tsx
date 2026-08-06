@@ -11,15 +11,15 @@ type PracticeCardProps = {
 
 const ICONS = {
   weak: {
-    ios: 'exclamationmark.triangle.fill' as const,
-    android: 'priority_high' as const,
+    ios: 'exclamationmark.circle.fill' as const,
+    android: 'error' as const,
   },
   revision: {
     ios: 'arrow.clockwise.circle.fill' as const,
     android: 'autorenew' as const,
   },
   alphabet: {
-    ios: 'textformat.abc' as const,
+    ios: 'character.book.closed.fill' as const,
     android: 'translate' as const,
   },
 };
@@ -33,14 +33,14 @@ export function PracticeCard({ item, onPress }: PracticeCardProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <View style={[styles.iconWrap, { backgroundColor: `${item.accent}22` }]}>
-        <Icon ios={icon.ios} android={icon.android} size={24} color={item.accent} />
+        <Icon ios={icon.ios} android={icon.android} size={22} color={item.accent} />
       </View>
       <View style={styles.content}>
         <Text style={styles.title}>{item.title}</Text>
         <Text style={styles.description}>{item.description}</Text>
         <Text style={styles.meta}>{item.meta}</Text>
       </View>
-      <Icon ios="chevron.right" android="chevron_right" size={20} color={Colors.muted} />
+      <Icon ios="chevron.right" android="chevron_right" size={18} color={Colors.muted} />
     </Pressable>
   );
 }
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.md,
     backgroundColor: Colors.card,
-    borderRadius: Radii.xl,
+    borderRadius: Radii.xxl,
     borderWidth: 1,
     borderColor: Colors.border,
     padding: Spacing.lg,
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   iconWrap: {
     width: 48,
     height: 48,
-    borderRadius: Radii.lg,
+    borderRadius: Radii.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -74,15 +74,17 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Typography.subtitle,
-    fontSize: 16,
+    fontSize: 17,
   },
   description: {
     ...Typography.body,
-    color: Colors.text,
-    fontWeight: '600',
+    color: Colors.textSecondary,
   },
   meta: {
     ...Typography.caption,
-    marginTop: 2,
+    marginTop: 4,
+    fontWeight: '700',
+    color: Colors.text,
+    letterSpacing: 0.4,
   },
 });

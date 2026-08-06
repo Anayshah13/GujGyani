@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     left: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.bg2,
+    backgroundColor: '#FFF3E0',
   },
   emoji: {
     ...Typography.title,
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
     backgroundColor: Colors.gold,
     borderWidth: 2,
-    borderColor: Colors.burnt,
+    borderColor: Colors.accentDeep,
   },
   earRight: {
     position: 'absolute',
@@ -85,6 +85,6 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
     backgroundColor: Colors.gold,
     borderWidth: 2,
-    borderColor: Colors.burnt,
+    borderColor: Colors.accentDeep,
   },
 });

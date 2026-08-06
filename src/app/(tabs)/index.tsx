@@ -63,10 +63,15 @@ export default function LearnScreen() {
           <Mascot size="lg" />
           <Text style={styles.welcomeTitle}>Find your starting point</Text>
           <Text style={styles.welcomeBody}>
-            We will find the right starting point for your Gujarati with a quick placement
-            test.
+            We will find the right starting point for your Gujarati with a quick placement test.
           </Text>
-          <PrimaryButton label="Take Placement Test" onPress={handlePretest} />
+          <PrimaryButton
+            label="Take Placement Test"
+            showStar
+            onPress={handlePretest}
+            style={styles.welcomeCta}
+          />
+          <Text style={styles.welcomeMeta}>About 3 minutes · 8 questions</Text>
         </View>
       </Screen>
     );
@@ -85,7 +90,7 @@ export default function LearnScreen() {
       <View style={styles.levelCard}>
         <View style={styles.levelTop}>
           <View style={styles.levelCopy}>
-            <Text style={Typography.label}>{band.label}</Text>
+            <Text style={styles.bandLabel}>{band.label}</Text>
             <Text style={styles.levelName}>
               Level {currentLevel}
               {currentMeta ? ` — ${currentMeta.title}` : ''}
@@ -114,7 +119,10 @@ export default function LearnScreen() {
         return (
           <View key={section.id} style={styles.unitSection}>
             <View style={styles.sectionHeader}>
-              <View style={[styles.sectionDot, { backgroundColor: section.color }]} />
+              <View style={styles.rail}>
+                <View style={[styles.sectionDot, { backgroundColor: Colors.accent }]} />
+                <View style={styles.railLine} />
+              </View>
               <View style={styles.sectionCopy}>
                 <Text style={styles.unitTitle}>{section.title.toUpperCase()}</Text>
                 <Text style={styles.unitDesc}>{section.subtitle}</Text>
@@ -122,24 +130,29 @@ export default function LearnScreen() {
             </View>
 
             <View style={styles.path}>
-              {sectionLevels.map((level, idx) => {
-                const status = getLevelStatus(level.level);
-                return (
-                  <LessonNode
-                    key={level.level}
-                    level={{
-                      level: level.level,
-                      title: level.title,
-                      gujarati: level.gujarati,
-                      status,
-                    }}
-                    isLast={idx === sectionLevels.length - 1}
-                    onPress={() => {
-                      if (status !== 'locked') handleLevelPress(level.level);
-                    }}
-                  />
-                );
-              })}
+              <View style={styles.pathRail}>
+                <View style={styles.pathLine} />
+              </View>
+              <View style={styles.pathNodes}>
+                {sectionLevels.map((level, idx) => {
+                  const status = getLevelStatus(level.level);
+                  return (
+                    <LessonNode
+                      key={level.level}
+                      level={{
+                        level: level.level,
+                        title: level.title,
+                        gujarati: level.gujarati,
+                        status,
+                      }}
+                      isLast={idx === sectionLevels.length - 1}
+                      onPress={() => {
+                        if (status !== 'locked') handleLevelPress(level.level);
+                      }}
+                    />
+                  );
+                })}
+              </View>
             </View>
           </View>
         );
@@ -154,20 +167,32 @@ const styles = StyleSheet.create({
     borderRadius: Radii.xxl,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: Spacing.xxl,
-    gap: Spacing.lg,
+    paddingVertical: Spacing.huge,
+    paddingHorizontal: Spacing.xxl,
+    gap: Spacing.md,
     alignItems: 'center',
     ...Shadows.card,
   },
   welcomeTitle: {
     ...Typography.title,
     textAlign: 'center',
-    color: Colors.burnt,
+    color: Colors.accent,
+    fontSize: 24,
+    marginTop: Spacing.sm,
   },
   welcomeBody: {
     ...Typography.body,
     textAlign: 'center',
     marginBottom: Spacing.sm,
+    maxWidth: 360,
+  },
+  welcomeCta: {
+    alignSelf: 'stretch',
+    marginTop: Spacing.sm,
+  },
+  welcomeMeta: {
+    ...Typography.caption,
+    marginTop: Spacing.xs,
   },
   levelCard: {
     backgroundColor: Colors.card,
@@ -187,15 +212,20 @@ const styles = StyleSheet.create({
   },
   levelCopy: {
     flex: 1,
-    gap: 2,
+    gap: 3,
+  },
+  bandLabel: {
+    ...Typography.label,
+    color: Colors.muted,
   },
   levelName: {
     ...Typography.title,
-    color: Colors.burnt,
-    fontSize: 20,
+    color: Colors.accent,
+    fontSize: 22,
   },
   levelMeta: {
     ...Typography.caption,
+    color: Colors.textSecondary,
   },
   cta: {
     marginBottom: Spacing.xxl,
@@ -205,14 +235,25 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: Spacing.md,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
+  },
+  rail: {
+    width: 14,
+    alignItems: 'center',
+    paddingTop: 6,
   },
   sectionDot: {
     width: 10,
     height: 10,
     borderRadius: 5,
+  },
+  railLine: {
+    width: 2,
+    flex: 1,
+    minHeight: 8,
+    backgroundColor: 'transparent',
   },
   sectionCopy: {
     flex: 1,
@@ -224,10 +265,26 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   unitDesc: {
-    ...Typography.body,
-    fontSize: 14,
+    ...Typography.subtitle,
+    fontSize: 20,
   },
   path: {
-    paddingBottom: Spacing.md,
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  pathRail: {
+    width: 14,
+    alignItems: 'center',
+  },
+  pathLine: {
+    width: 2,
+    flex: 1,
+    backgroundColor: Colors.pathLine,
+    borderRadius: 1,
+    marginTop: -Spacing.sm,
+    marginBottom: Spacing.sm,
+  },
+  pathNodes: {
+    flex: 1,
   },
 });

@@ -26,30 +26,37 @@ export const MOCK_USER = {
   name: 'Anay',
 } as const;
 
+/** Decorative header counters matching product UI. */
+export const HEADER_STATS = {
+  streak: 5,
+  gems: 320,
+  hearts: 5,
+} as const;
+
 export const PRACTICE_ITEMS: PracticeItem[] = [
   {
     id: 'weak',
-    title: 'Review Weak Skills',
+    title: 'Review weak skills',
     description: 'Practice your lowest skill scores',
-    meta: 'Coming soon',
+    meta: 'COMING SOON',
     icon: 'weak',
     accent: '#C62828',
   },
   {
     id: 'revision',
-    title: 'Daily Revision',
+    title: 'Daily revision',
     description: 'Short spaced review drills',
-    meta: 'Coming soon',
+    meta: 'COMING SOON',
     icon: 'revision',
-    accent: '#FF6B00',
+    accent: '#D87D4A',
   },
   {
     id: 'alphabet',
-    title: 'Gujarati Alphabet',
+    title: 'Gujarati alphabet',
     description: 'Browse ક ખ ગ ઘ and more',
-    meta: 'Kakko · tap to explore',
+    meta: 'KAKKO · TAP TO EXPLORE',
     icon: 'alphabet',
-    accent: '#FFB300',
+    accent: '#C4A35A',
   },
 ];
 
@@ -57,8 +64,15 @@ export const SPEAK_PROMPT = {
   gujarati: 'કેમ છો?',
   romanization: 'Kem cho?',
   meaning: 'How are you?',
-  tip: 'Hold the mic and speak clearly. Feedback will appear below.',
+  tip: "In છો the 'chh' is aspirated — push a little breath out after the 'ch'.",
+  scoreHint: "Speak clearly — we'll score your pronunciation",
 } as const;
+
+export const TUTOR_SUGGESTIONS = [
+  'How do I count to ten?',
+  'Explain the કાકા vs કાકી difference',
+  'Common polite phrases',
+] as const;
 
 export const TUTOR_MESSAGES: ChatMessage[] = [
   {
