@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,6 +12,7 @@ import { getLevelMeta } from '@/data/course';
 import { easyPretest, hardPretest, mediumPretest } from '@/data/pretest';
 import { completePretest, skipPretest } from '@/data/progressStore';
 import type { TheoryQuestion } from '@/data/types';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 type Phase = 'intro' | 'quiz' | 'result';
@@ -47,6 +48,7 @@ function questionsForMode(mode: Mode): TheoryQuestion[] {
 export default function PretestScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { screenPad, isCompact } = useLayout();
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [mode, setMode] = useState<Mode | null>(null);
@@ -102,9 +104,21 @@ export default function PretestScreen() {
 
   if (phase === 'intro') {
     return (
-      <View style={[styles.container, { paddingTop: insets.top + Spacing.xl }]}>
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={[
+          styles.container,
+          {
+            paddingTop: insets.top + Spacing.xl,
+            paddingBottom: insets.bottom + Spacing.xl,
+            paddingHorizontal: screenPad,
+            flexGrow: 1,
+          },
+        ]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
         <Text style={styles.eyebrow}>Quick Placement Test</Text>
-        <Text style={styles.title}>Welcome to GujGyani</Text>
+        <Text style={[styles.title, isCompact && styles.titleCompact]}>Welcome to GujGyani</Text>
         <Text style={styles.body}>
           We will find the right starting point for your Gujarati.
         </Text>
@@ -122,10 +136,10 @@ export default function PretestScreen() {
           ))}
         </View>
 
-        <Pressable onPress={handleSkip} style={styles.skipBtn}>
+        <Pressable onPress={handleSkip} style={styles.skipBtn} hitSlop={8}>
           <Text style={styles.skipText}>Skip — start at Level 1</Text>
         </Pressable>
-      </View>
+      </ScrollView>
     );
   }
 
@@ -133,15 +147,24 @@ export default function PretestScreen() {
     const band = getBand(placedLevel);
     const meta = getLevelMeta(placedLevel);
     return (
-      <View
-        style={[
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={[
           styles.container,
           styles.resultContainer,
-          { paddingTop: insets.top + Spacing.huge, paddingBottom: insets.bottom + Spacing.xl },
-        ]}>
-        <Mascot size="hero" variant="hero" />
+          {
+            paddingTop: insets.top + Spacing.xxl,
+            paddingBottom: insets.bottom + Spacing.xl,
+            paddingHorizontal: screenPad,
+            flexGrow: 1,
+          },
+        ]}
+        showsVerticalScrollIndicator={false}>
+        <Mascot size={isCompact ? 'lg' : 'hero'} variant="hero" />
         <Text style={styles.eyebrow}>Your starting level</Text>
-        <Text style={styles.resultLevel}>Level {placedLevel}</Text>
+        <Text style={[styles.resultLevel, isCompact && styles.resultLevelCompact]}>
+          Level {placedLevel}
+        </Text>
         <Text style={styles.resultBand}>
           {band.label}
           {meta ? ` · ${meta.title}` : ''}
@@ -150,8 +173,8 @@ export default function PretestScreen() {
         <Text style={styles.scoreMeta}>
           {score} / {questions.length} correct ({mode})
         </Text>
-        <PrimaryButton label="Start Learning" onPress={handleStartLearning} />
-      </View>
+        <PrimaryButton label="Start Learning" onPress={handleStartLearning} style={styles.resultCta} />
+      </ScrollView>
     );
   }
 
@@ -159,7 +182,11 @@ export default function PretestScreen() {
     <View
       style={[
         styles.container,
-        { paddingTop: insets.top + Spacing.sm, paddingBottom: insets.bottom + Spacing.sm },
+        {
+          paddingTop: insets.top + Spacing.sm,
+          paddingBottom: Math.max(insets.bottom, Spacing.sm) + Spacing.sm,
+          paddingHorizontal: screenPad,
+        },
       ]}>
       <QuizProgress
         current={index + 1}
@@ -167,7 +194,11 @@ export default function PretestScreen() {
         onClose={handleSkip}
       />
 
-      <View style={styles.quizBody}>
+      <ScrollView
+        style={styles.quizBody}
+        contentContainerStyle={styles.quizScroll}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
         {current ? (
           <TheoryQuestionRenderer
             question={current}
@@ -178,7 +209,7 @@ export default function PretestScreen() {
             onSelect={setSelectedAnswer}
           />
         ) : null}
-      </View>
+      </ScrollView>
 
       <PrimaryButton
         label={index + 1 >= questions.length ? 'See Results' : 'Next'}
@@ -190,10 +221,13 @@ export default function PretestScreen() {
 }
 
 const styles = StyleSheet.create({
+  flex: {
+    flex: 1,
+    backgroundColor: Colors.bg,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.bg,
-    paddingHorizontal: Spacing.xl,
   },
   resultContainer: {
     justifyContent: 'center',
@@ -209,6 +243,9 @@ const styles = StyleSheet.create({
     ...Typography.hero,
     marginBottom: Spacing.sm,
   },
+  titleCompact: {
+    fontSize: 24,
+  },
   body: {
     ...Typography.body,
     marginBottom: Spacing.xl,
@@ -216,6 +253,7 @@ const styles = StyleSheet.create({
   },
   modes: {
     gap: Spacing.md,
+    width: '100%',
   },
   modeCard: {
     backgroundColor: Colors.card,
@@ -245,6 +283,8 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xxl,
     alignItems: 'center',
     padding: Spacing.md,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   skipText: {
     ...Typography.body,
@@ -255,17 +295,29 @@ const styles = StyleSheet.create({
     flex: 1,
     marginTop: Spacing.lg,
   },
+  quizScroll: {
+    paddingBottom: Spacing.lg,
+    flexGrow: 1,
+  },
   resultLevel: {
     ...Typography.hero,
     fontSize: 48,
     color: Colors.accent,
   },
+  resultLevelCompact: {
+    fontSize: 36,
+  },
   resultBand: {
     ...Typography.subtitle,
     color: Colors.burnt,
+    textAlign: 'center',
   },
   scoreMeta: {
     ...Typography.caption,
     marginBottom: Spacing.xl,
+  },
+  resultCta: {
+    alignSelf: 'stretch',
+    width: '100%',
   },
 });

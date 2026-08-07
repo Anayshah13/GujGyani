@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import Animated, {
   Easing,
@@ -22,18 +22,22 @@ import { COURSE_SECTIONS, LEVELS, getLevelMeta } from '@/data/course';
 import {
   getCurrentLevel,
   getCompletedCount,
+  getDailyGoal,
   getLearnerBand,
   getLevelStatus,
   getStreak,
   getTotalXP,
   getXPTitle,
   hasCompletedPretest,
+  hasHearts,
   subscribe,
 } from '@/data/progressStore';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 export default function LearnScreen() {
   const router = useRouter();
+  const { isCompact } = useLayout();
   const [, forceUpdate] = useState(0);
   const cardEnter = useSharedValue(0);
 
@@ -61,17 +65,25 @@ export default function LearnScreen() {
   const xpTitle = getXPTitle();
   const band = getLearnerBand();
   const currentMeta = getLevelMeta(currentLevel);
+  const dailyGoal = getDailyGoal();
 
-  const handleLevelPress = useCallback(
+  const startLevel = useCallback(
     (level: number) => {
+      if (!hasHearts()) {
+        Alert.alert(
+          'Out of hearts',
+          'Hearts refill tomorrow. You can also refill with gems after earning some.'
+        );
+        return;
+      }
       router.push(`/lesson/${level}` as Href);
     },
     [router]
   );
 
   const handleContinue = useCallback(() => {
-    router.push(`/lesson/${currentLevel}` as Href);
-  }, [router, currentLevel]);
+    startLevel(currentLevel);
+  }, [startLevel, currentLevel]);
 
   const handlePretest = useCallback(() => {
     router.push('/pretest' as Href);
@@ -84,11 +96,13 @@ export default function LearnScreen() {
           <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Welcome to GujGyani" />
         </Animated.View>
 
-        <Animated.View style={[styles.welcomeCard, cardStyle]}>
+        <Animated.View style={[styles.welcomeCard, isCompact && styles.welcomeCardCompact, cardStyle]}>
           <View style={styles.heroGlow}>
-            <Mascot size="hero" variant="hero" />
+            <Mascot size={isCompact ? 'lg' : 'hero'} variant="hero" />
           </View>
-          <Text style={styles.welcomeTitle}>Find your starting point</Text>
+          <Text style={[styles.welcomeTitle, isCompact && styles.welcomeTitleCompact]}>
+            Find your starting point
+          </Text>
           <Text style={styles.welcomeBody}>
             We will find the right starting point for your Gujarati with a quick placement test.
           </Text>
@@ -116,30 +130,51 @@ export default function LearnScreen() {
         />
       </Animated.View>
 
-      <Animated.View style={[styles.levelCard, cardStyle]}>
+      <Animated.View style={[styles.levelCard, isCompact && styles.levelCardCompact, cardStyle]}>
         <View style={styles.levelTop}>
           <View style={styles.levelCopy}>
             <Text style={styles.bandLabel}>{band.label}</Text>
-            <Text style={styles.levelName}>
+            <Text
+              style={[styles.levelName, isCompact && styles.levelNameCompact]}
+              numberOfLines={2}>
               Level {currentLevel}
               {currentMeta ? ` — ${currentMeta.title}` : ''}
             </Text>
-            <Text style={styles.levelMeta}>
+            <Text style={styles.levelMeta} numberOfLines={2}>
               {completedCount} levels completed · {xpTitle.label}
             </Text>
           </View>
-          <Mascot size="md" variant="face" />
+          <Mascot size={isCompact ? 'sm' : 'md'} variant="face" />
         </View>
         <ProgressBar
           progress={xpTitle.progress / 100}
           label={`${totalXP} XP · next title at ${xpTitle.nextAt}`}
           showPercent
         />
+        <View style={styles.dailyBlock}>
+          <Text style={styles.dailyLabel}>
+            {`Today's goal${dailyGoal.done ? ' · done' : ''}`}
+          </Text>
+          <ProgressBar
+            progress={dailyGoal.progress}
+            label={`${dailyGoal.count} / ${dailyGoal.target} questions`}
+            showPercent
+            color={dailyGoal.done ? Colors.success : Colors.accent}
+          />
+        </View>
       </Animated.View>
 
       <Animated.View entering={FadeInUp.delay(180).duration(420)}>
         <PrimaryButton
-          label={`Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`}
+          label={
+            dailyGoal.done
+              ? isCompact
+                ? `Keep going · L${currentLevel}`
+                : `Keep going: Level ${currentLevel}`
+              : isCompact
+                ? `Continue · L${currentLevel}`
+                : `Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`
+          }
           style={styles.cta}
           onPress={handleContinue}
         />
@@ -181,7 +216,7 @@ export default function LearnScreen() {
                       }}
                       isLast={idx === sectionLevels.length - 1}
                       onPress={() => {
-                        if (status !== 'locked') handleLevelPress(level.level);
+                        if (status !== 'locked') startLevel(level.level);
                       }}
                     />
                   );
@@ -207,6 +242,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...Shadows.card,
   },
+  welcomeCardCompact: {
+    paddingVertical: Spacing.xxl,
+    paddingHorizontal: Spacing.lg,
+  },
   heroGlow: {
     marginBottom: Spacing.sm,
   },
@@ -216,6 +255,9 @@ const styles = StyleSheet.create({
     color: Colors.accent,
     fontSize: 24,
     marginTop: Spacing.sm,
+  },
+  welcomeTitleCompact: {
+    fontSize: 20,
   },
   welcomeBody: {
     ...Typography.body,
@@ -241,6 +283,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
     ...Shadows.card,
   },
+  levelCardCompact: {
+    padding: Spacing.lg,
+    gap: Spacing.md,
+  },
   levelTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -250,6 +296,7 @@ const styles = StyleSheet.create({
   levelCopy: {
     flex: 1,
     gap: 3,
+    minWidth: 0,
   },
   bandLabel: {
     ...Typography.label,
@@ -260,12 +307,22 @@ const styles = StyleSheet.create({
     color: Colors.accent,
     fontSize: 22,
   },
+  levelNameCompact: {
+    fontSize: 18,
+  },
   levelMeta: {
     ...Typography.caption,
     color: Colors.textSecondary,
   },
+  dailyBlock: {
+    gap: Spacing.sm,
+  },
+  dailyLabel: {
+    ...Typography.label,
+    color: Colors.amber,
+  },
   cta: {
-    marginBottom: Spacing.xxl,
+    marginBottom: Spacing.xl,
   },
   unitSection: {
     marginBottom: Spacing.xl,
@@ -295,6 +352,7 @@ const styles = StyleSheet.create({
   sectionCopy: {
     flex: 1,
     gap: 2,
+    minWidth: 0,
   },
   unitTitle: {
     ...Typography.label,
@@ -303,14 +361,14 @@ const styles = StyleSheet.create({
   },
   unitDesc: {
     ...Typography.subtitle,
-    fontSize: 20,
+    fontSize: 18,
   },
   path: {
     flexDirection: 'row',
-    gap: Spacing.md,
+    gap: Spacing.sm,
   },
   pathRail: {
-    width: 14,
+    width: 12,
     alignItems: 'center',
   },
   pathLine: {
@@ -323,5 +381,6 @@ const styles = StyleSheet.create({
   },
   pathNodes: {
     flex: 1,
+    minWidth: 0,
   },
 });

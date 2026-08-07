@@ -1,27 +1,34 @@
 /**
- * Level quiz session engine — wires original Question types + adaptiveEngine.
+ * Level + practice quiz session engine.
  */
 
 import {
   type LevelState,
   type SkillKey,
+  ALL_SKILLS,
+  SKILL_LABELS,
   getNextQuestionType,
   processAnswer,
 } from './adaptiveEngine';
 import { awardXP } from './gamification';
 import {
+  getPracticeQuestion,
   getQuestionByLevelAndType,
   getRandomFallbackQuestion,
+  getRevisionQuestion,
 } from './questions';
 import { isPronunciationAlmost, isPronunciationCorrect, scorePronunciation } from './speech';
 import type { Question } from './types';
+
+export const QUESTIONS_PER_SESSION = 5;
+
+export type PracticeMode = 'weak' | 'revision';
 
 export type AnswerResult = {
   correct: boolean;
   xpEarned: number;
   correctAnswer: string;
   explanation: string;
-  /** Similarity 0–1 for pronunciation; undefined otherwise */
   pronunciationScore?: number;
   almost?: boolean;
 };
@@ -37,11 +44,14 @@ export type LevelSessionState = {
   correctCount: number;
   incorrectCount: number;
   skillsAtStart: LevelState['skills'];
-  /** True when current Q was chosen because of rescue / weak skill */
   isAdaptivePractice: boolean;
   rescueMessage: string | null;
   phase: 'answering' | 'feedback' | 'complete';
   combo: number;
+  /** null = path lesson; otherwise a practice drill */
+  practiceMode: PracticeMode | null;
+  focusSkill: SkillKey | null;
+  questionTarget: number;
 };
 
 function pickQuestion(
@@ -56,14 +66,7 @@ function pickQuestion(
 }
 
 function rescueLabel(skill: SkillKey): string {
-  const labels: Record<SkillKey, string> = {
-    theory: 'Theory',
-    pronunciation: 'Pronunciation',
-    sentence: 'Sentence Building',
-    translation: 'Translation',
-    blanks: 'Fill Blanks',
-  };
-  return `Extra practice: ${labels[skill]}`;
+  return `Extra practice: ${SKILL_LABELS[skill]}`;
 }
 
 export function createLevelSession(levelState: LevelState): LevelSessionState {
@@ -92,6 +95,53 @@ export function createLevelSession(levelState: LevelState): LevelSessionState {
     rescueMessage: isRescue && levelState.rescueSkill ? rescueLabel(levelState.rescueSkill) : null,
     phase: 'answering',
     combo: 0,
+    practiceMode: null,
+    focusSkill: null,
+    questionTarget: QUESTIONS_PER_SESSION,
+  };
+}
+
+export function createPracticeSession(
+  levelState: LevelState,
+  mode: PracticeMode,
+  focusSkill: SkillKey
+): LevelSessionState {
+  const maxLevel = levelState.currentLevel;
+  const question =
+    mode === 'weak'
+      ? getPracticeQuestion(maxLevel, focusSkill, [])
+      : getRevisionQuestion(maxLevel, []);
+
+  const banner =
+    mode === 'weak'
+      ? `Weak skill: ${SKILL_LABELS[focusSkill]}`
+      : 'Daily revision mix';
+
+  return {
+    level: maxLevel,
+    levelState: {
+      ...levelState,
+      skills: { ...levelState.skills },
+      questionsAnsweredThisLevel: 0,
+      hardcodedDone: false,
+      skillRescueMode: mode === 'weak',
+      rescueSkill: mode === 'weak' ? focusSkill : null,
+    },
+    askedTypes: question ? [question.type as SkillKey] : [],
+    askedIds: question ? [question.id] : [],
+    currentQuestion: question ?? null,
+    answers: [],
+    totalXP: 0,
+    correctCount: 0,
+    incorrectCount: 0,
+    skillsAtStart: { ...levelState.skills },
+    isAdaptivePractice: true,
+    rescueMessage: banner,
+    phase: 'answering',
+    combo: 0,
+    practiceMode: mode,
+    focusSkill: mode === 'weak' ? focusSkill : null,
+    questionTarget: QUESTIONS_PER_SESSION,
   };
 }
 
@@ -125,7 +175,7 @@ export function checkQuestionAnswer(question: Question, answer: UserAnswer): Ans
       const correct = value === question.answer;
       return {
         correct,
-        xpEarned: 0, // filled by submit with combo
+        xpEarned: 0,
         correctAnswer: question.answer,
         explanation,
       };
@@ -153,7 +203,6 @@ export function checkQuestionAnswer(question: Question, answer: UserAnswer): Ans
       };
     }
     case 'translation': {
-      // Match-pairs: only completes when all pairs are correct
       const correct = answer.kind === 'pairs-complete' ? answer.allCorrect : false;
       return {
         correct,
@@ -201,17 +250,48 @@ export function submitAnswer(
     incorrectCount: session.incorrectCount + (result.correct ? 0 : 1),
     combo: nextCombo,
     phase: 'feedback',
-    isAdaptivePractice: nextLevelState.skillRescueMode,
+    isAdaptivePractice: nextLevelState.skillRescueMode || session.practiceMode != null,
     rescueMessage:
-      nextLevelState.skillRescueMode && nextLevelState.rescueSkill
-        ? rescueLabel(nextLevelState.rescueSkill)
-        : session.rescueMessage,
+      session.practiceMode != null
+        ? session.rescueMessage
+        : nextLevelState.skillRescueMode && nextLevelState.rescueSkill
+          ? rescueLabel(nextLevelState.rescueSkill)
+          : session.rescueMessage,
   };
 }
 
+function nextPracticeQuestion(session: LevelSessionState): Question | undefined {
+  const maxLevel = session.level;
+  if (session.practiceMode === 'weak' && session.focusSkill) {
+    return getPracticeQuestion(maxLevel, session.focusSkill, session.askedIds);
+  }
+  // Rotate through skills for revision variety
+  const nextType =
+    ALL_SKILLS[session.answers.length % ALL_SKILLS.length] ?? ALL_SKILLS[0];
+  return (
+    getRevisionQuestion(maxLevel, session.askedIds, [nextType]) ??
+    getRevisionQuestion(maxLevel, session.askedIds)
+  );
+}
+
 export function advanceToNextQuestion(session: LevelSessionState): LevelSessionState {
-  if (session.levelState.questionsAnsweredThisLevel >= 5) {
+  if (session.levelState.questionsAnsweredThisLevel >= session.questionTarget) {
     return { ...session, phase: 'complete', currentQuestion: null };
+  }
+
+  if (session.practiceMode) {
+    const question = nextPracticeQuestion(session);
+    return {
+      ...session,
+      currentQuestion: question ?? null,
+      askedIds: question ? [...session.askedIds, question.id] : session.askedIds,
+      askedTypes: question
+        ? [...session.askedTypes, question.type as SkillKey]
+        : session.askedTypes,
+      phase: 'answering',
+      isAdaptivePractice: true,
+      rescueMessage: session.rescueMessage,
+    };
   }
 
   const type = getNextQuestionType(session.levelState, session.askedTypes);

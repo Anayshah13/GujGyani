@@ -139,7 +139,10 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
                     styles.chipText,
                     isMatched && styles.chipTextMatched,
                     isWrong && styles.chipTextWrong,
-                  ]}>
+                  ]}
+                  numberOfLines={2}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}>
                   {en}
                 </Text>
               </Pressable>
@@ -170,7 +173,10 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
                     styles.chipTextGu,
                     isMatched && styles.chipTextMatched,
                     isWrong && styles.chipTextWrong,
-                  ]}>
+                  ]}
+                  numberOfLines={2}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.75}>
                   {gu}
                 </Text>
               </Pressable>
@@ -212,7 +218,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     minHeight: TouchTarget,
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: Spacing.sm,
     paddingVertical: Spacing.md,
     borderRadius: Radii.lg,
     backgroundColor: Colors.card,
@@ -245,7 +251,7 @@ const styles = StyleSheet.create({
   },
   chipTextGu: {
     ...Typography.gujarati,
-    fontSize: 18,
+    fontSize: 16,
     textAlign: 'center',
   },
   chipTextMatched: {

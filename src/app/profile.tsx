@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AchievementBadge } from '@/components/AchievementBadge';
 import { Mascot } from '@/components/Mascot';
@@ -12,11 +12,14 @@ import { ALL_SKILLS, SKILL_LABELS, getAverageSkill } from '@/data/adaptiveEngine
 import {
   getCompletedCount,
   getCurrentLevel,
+  getGems,
+  getHearts,
   getLearnerBand,
   getSkills,
   getStreak,
   getTotalXP,
   getXPTitle,
+  resetProgress,
   subscribe,
 } from '@/data/progressStore';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
@@ -36,6 +39,15 @@ export default function ProfileScreen() {
   const xpTitle = getXPTitle();
   const completed = getCompletedCount();
   const avg = getAverageSkill(skills);
+  const hearts = getHearts();
+  const gems = getGems();
+
+  const achievements = ACHIEVEMENTS.map((a) => {
+    if (a.id === 'first-lesson') return { ...a, earned: completed >= 1 };
+    if (a.id === 'streak-3') return { ...a, earned: streak >= 3 };
+    if (a.id === 'first-sentence') return { ...a, earned: skills.sentence > 50 };
+    return a;
+  });
 
   return (
     <Screen tabBarSpacing={false}>
@@ -57,6 +69,10 @@ export default function ProfileScreen() {
           tone="gold"
           style={styles.stat}
         />
+      </View>
+      <View style={styles.stats}>
+        <StatPill icon="❤️" label="Hearts" value={hearts} tone="accent" style={styles.stat} />
+        <StatPill icon="💎" label="Gems" value={gems} tone="gold" style={styles.stat} />
       </View>
 
       <View style={styles.card}>
@@ -80,10 +96,27 @@ export default function ProfileScreen() {
 
       <Text style={styles.sectionTitle}>Achievements</Text>
       <View style={styles.achievements}>
-        {ACHIEVEMENTS.map((achievement) => (
+        {achievements.map((achievement) => (
           <AchievementBadge key={achievement.id} achievement={achievement} />
         ))}
       </View>
+
+      <Pressable
+        style={styles.resetBtn}
+        onPress={() => {
+          Alert.alert('Reset progress?', 'This clears XP, levels, hearts, and placement.', [
+            { text: 'Cancel', style: 'cancel' },
+            {
+              text: 'Reset',
+              style: 'destructive',
+              onPress: () => {
+                void resetProgress();
+              },
+            },
+          ]);
+        }}>
+        <Text style={styles.resetText}>Reset all progress</Text>
+      </Pressable>
     </Screen>
   );
 }
@@ -140,5 +173,16 @@ const styles = StyleSheet.create({
   },
   achievements: {
     gap: Spacing.sm,
+  },
+  resetBtn: {
+    marginTop: Spacing.xxl,
+    marginBottom: Spacing.xl,
+    alignItems: 'center',
+    padding: Spacing.md,
+  },
+  resetText: {
+    ...Typography.body,
+    color: Colors.error,
+    fontWeight: '700',
   },
 });

@@ -2479,3 +2479,38 @@ export const getRandomFallbackQuestion = (
   return candidates[Math.floor(Math.random() * candidates.length)]
 }
 
+/** Practice: pick a random question of a skill type at or below unlocked level. */
+export const getPracticeQuestion = (
+  maxLevel: number,
+  type: QuestionType,
+  excludeIds: string[] = []
+): Question | undefined => {
+  const capped = Math.max(1, Math.min(40, maxLevel))
+  const candidates = questions.filter(
+    (q) => q.level <= capped && q.type === type && !excludeIds.includes(q.id)
+  )
+  if (candidates.length === 0) {
+    return questions.find((q) => q.type === type && !excludeIds.includes(q.id))
+  }
+  return candidates[Math.floor(Math.random() * candidates.length)]
+}
+
+/** Daily revision: mix of any types from unlocked range. */
+export const getRevisionQuestion = (
+  maxLevel: number,
+  excludeIds: string[] = [],
+  preferredTypes?: QuestionType[]
+): Question | undefined => {
+  const capped = Math.max(1, Math.min(40, maxLevel))
+  const pool = questions.filter(
+    (q) =>
+      q.level <= capped &&
+      !excludeIds.includes(q.id) &&
+      (!preferredTypes || preferredTypes.includes(q.type))
+  )
+  if (pool.length === 0) {
+    return questions.find((q) => !excludeIds.includes(q.id))
+  }
+  return pool[Math.floor(Math.random() * pool.length)]
+}
+

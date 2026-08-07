@@ -1,6 +1,6 @@
 /**
  * Pronunciation scoring — ported from old_website/gujarati-tutor2/lib/speech.ts
- * Mic/STT and Gemini TTS are intentionally not ported yet.
+ * Gemini TTS/STT live in src/services/gemini and the useTts / useStt hooks.
  */
 
 /** Character multiset overlap score in [0, 1]. Exact match → 1. */

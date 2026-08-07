@@ -26,10 +26,10 @@ export const MOCK_USER = {
   name: 'Anay',
 } as const;
 
-/** Decorative header counters matching product UI. */
+/** Decorative header counters — live values come from progressStore. */
 export const HEADER_STATS = {
-  streak: 5,
-  gems: 320,
+  streak: 0,
+  gems: 0,
   hearts: 5,
 } as const;
 
@@ -38,7 +38,7 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     id: 'weak',
     title: 'Review weak skills',
     description: 'Practice your lowest skill scores',
-    meta: 'COMING SOON',
+    meta: '5 QUESTIONS',
     icon: 'weak',
     accent: '#C62828',
   },
@@ -46,7 +46,7 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     id: 'revision',
     title: 'Daily revision',
     description: 'Short spaced review drills',
-    meta: 'COMING SOON',
+    meta: '5 QUESTIONS',
     icon: 'revision',
     accent: '#D87D4A',
   },
@@ -102,19 +102,19 @@ export const ACHIEVEMENTS: Achievement[] = [
     id: 'first-lesson',
     title: 'First Level',
     description: 'Completed your first level',
-    earned: true,
+    earned: false,
   },
   {
     id: 'streak-3',
     title: '3 Day Streak',
     description: 'Learned three days in a row',
-    earned: true,
+    earned: false,
   },
   {
     id: 'first-sentence',
     title: 'First Gujarati Sentence',
     description: 'Built your first full sentence',
-    earned: true,
+    earned: false,
   },
   {
     id: 'speak-10',

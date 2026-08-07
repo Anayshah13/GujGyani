@@ -1,205 +1,52 @@
-import { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader } from '@/components/AppHeader';
-import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { Screen } from '@/components/Screen';
-import { TUTOR_MESSAGES, TUTOR_SUGGESTIONS } from '@/constants/mockData';
-import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
+/** Phase 1: Tutor is gated until LLM wiring. */
 export default function TutorScreen() {
-  const [draft, setDraft] = useState('');
-
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}>
-      <Screen contentStyle={styles.screenContent}>
-        <AppHeader title="AI Tutor" greeting="Ask anything about Gujarati" />
+    <Screen>
+      <AppHeader title="AI Tutor" greeting="Coming in a later phase" />
 
-        <View style={styles.intro}>
-          <Mascot size="sm" variant="face" animated={false} />
-          <Text style={styles.introText}>
-            Friendly explanations grounded in your level — Gemini coming soon.
-          </Text>
-        </View>
-
-        <View style={styles.thread}>
-          {TUTOR_MESSAGES.map((message) => {
-            const isUser = message.role === 'user';
-            return (
-              <View
-                key={message.id}
-                style={[styles.bubbleRow, isUser ? styles.userRow : styles.tutorRow]}>
-                {!isUser ? <Mascot size="sm" variant="face" animated={false} /> : null}
-                <View style={[styles.bubble, isUser ? styles.userBubble : styles.tutorBubble]}>
-                  <Text style={[styles.bubbleText, isUser && styles.userBubbleText]}>
-                    {message.text}
-                  </Text>
-                </View>
-              </View>
-            );
-          })}
-        </View>
-
-        <View style={styles.suggestions}>
-          {TUTOR_SUGGESTIONS.map((prompt) => (
-            <Pressable
-              key={prompt}
-              accessibilityRole="button"
-              onPress={() => setDraft(prompt)}
-              style={({ pressed }) => [styles.suggestion, pressed && styles.pressed]}>
-              <Text style={styles.suggestionText}>{prompt}</Text>
-            </Pressable>
-          ))}
-        </View>
-
-        <View style={styles.composer}>
-          <TextInput
-            value={draft}
-            onChangeText={setDraft}
-            placeholder="Ask about grammar, words, or phrases..."
-            placeholderTextColor={Colors.muted}
-            style={styles.input}
-            multiline
-            maxLength={400}
-          />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Send message"
-            style={({ pressed }) => [styles.sendBtn, pressed && styles.pressed]}>
-            <Icon ios="paperplane.fill" android="send" size={18} color={Colors.white} />
-          </Pressable>
-        </View>
-      </Screen>
-    </KeyboardAvoidingView>
+      <View style={styles.card}>
+        <Mascot size="lg" variant="face" animated={false} />
+        <Text style={styles.title}>Tutor is on the way</Text>
+        <Text style={styles.body}>
+          Level-aware explanations and offline LLM tips are planned after the core habit loop is
+          solid. For now, Learn and Practice are the main path.
+        </Text>
+        <Text style={styles.meta}>Phase 4 · Offline + cloud tutor</Text>
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-    backgroundColor: Colors.bg,
-  },
-  screenContent: {
-    paddingBottom: Spacing.lg,
-  },
-  intro: {
-    flexDirection: 'row',
+  card: {
+    backgroundColor: Colors.card,
+    borderRadius: Radii.xxl,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: Spacing.xxl,
     alignItems: 'center',
     gap: Spacing.md,
-    backgroundColor: Colors.accentSoft,
-    borderRadius: Radii.xl,
-    padding: Spacing.md,
-    marginBottom: Spacing.lg,
-  },
-  introText: {
-    ...Typography.body,
-    flex: 1,
-    color: Colors.text,
-  },
-  thread: {
-    gap: Spacing.md,
-    flexGrow: 1,
-    marginBottom: Spacing.lg,
-  },
-  bubbleRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: Spacing.sm,
-    maxWidth: '100%',
-  },
-  userRow: {
-    justifyContent: 'flex-end',
-  },
-  tutorRow: {
-    justifyContent: 'flex-start',
-  },
-  bubble: {
-    maxWidth: '82%',
-    borderRadius: Radii.xl,
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-  },
-  tutorBubble: {
-    backgroundColor: Colors.card,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderBottomLeftRadius: Radii.sm,
     ...Shadows.card,
   },
-  userBubble: {
-    backgroundColor: Colors.accentDeep,
-    borderBottomRightRadius: Radii.sm,
+  title: {
+    ...Typography.title,
+    color: Colors.accent,
+    textAlign: 'center',
   },
-  bubbleText: {
+  body: {
     ...Typography.body,
-    color: Colors.text,
+    textAlign: 'center',
   },
-  userBubbleText: {
-    color: Colors.white,
-  },
-  suggestions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.sm,
-    marginBottom: Spacing.md,
-  },
-  suggestion: {
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: Radii.full,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-  },
-  suggestionText: {
-    ...Typography.caption,
-    color: Colors.textSecondary,
-    fontWeight: '600',
-  },
-  composer: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: Spacing.sm,
-    backgroundColor: Colors.card,
-    borderRadius: Radii.full,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    marginTop: 'auto',
-    ...Shadows.card,
-  },
-  input: {
-    flex: 1,
-    minHeight: TouchTarget,
-    maxHeight: 110,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Platform.OS === 'ios' ? Spacing.md : Spacing.sm,
-    color: Colors.text,
-    fontSize: 15,
-    fontWeight: '500',
-  },
-  sendBtn: {
-    width: TouchTarget,
-    height: TouchTarget,
-    borderRadius: Radii.full,
-    backgroundColor: Colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: {
-    opacity: 0.88,
+  meta: {
+    ...Typography.label,
+    color: Colors.muted,
+    marginTop: Spacing.sm,
   },
 });
