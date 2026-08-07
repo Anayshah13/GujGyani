@@ -16,13 +16,14 @@ export type ConceptMastery = {
   lastPracticed: string | null;
 };
 
-const STORAGE_KEY = 'gujgyani.conceptMastery.v1';
+export const MASTERY_STORAGE_KEY = 'gujgyani.conceptMastery.v1';
 const DELTA_CORRECT = 12;
 const DELTA_WRONG = 10;
 
 type Store = {
   byConcept: Partial<Record<ConceptId, ConceptMastery>>;
   completedCoreLessons: string[];
+  completedSpeakPhrases: string[];
   learnerGoal: 'general' | 'student' | 'public_service';
   onboardingComplete: boolean;
 };
@@ -30,11 +31,17 @@ type Store = {
 const state: Store = {
   byConcept: {},
   completedCoreLessons: [],
+  completedSpeakPhrases: [],
   learnerGoal: 'student',
   onboardingComplete: false,
 };
 
 const listeners: Array<() => void> = [];
+
+/** Bumped on reset so in-flight writes re-flush the latest snapshot. */
+let writeEpoch = 0;
+let writeChain: Promise<void> = Promise.resolve();
+let hydrated = false;
 
 function emit() {
   listeners.forEach((l) => l());
@@ -42,6 +49,43 @@ function emit() {
 
 function clamp(n: number) {
   return Math.max(0, Math.min(100, n));
+}
+
+function snapshot(): Store {
+  return {
+    byConcept: { ...state.byConcept },
+    completedCoreLessons: [...state.completedCoreLessons],
+    completedSpeakPhrases: [...state.completedSpeakPhrases],
+    learnerGoal: state.learnerGoal,
+    onboardingComplete: state.onboardingComplete,
+  };
+}
+
+function applyStore(data: Partial<Store>) {
+  state.byConcept = data.byConcept ?? {};
+  state.completedCoreLessons = data.completedCoreLessons ?? [];
+  state.completedSpeakPhrases = data.completedSpeakPhrases ?? [];
+  state.learnerGoal = data.learnerGoal ?? 'student';
+  state.onboardingComplete = Boolean(data.onboardingComplete);
+}
+
+async function flushToStorage() {
+  const epoch = writeEpoch;
+  const payload = JSON.stringify(snapshot());
+  try {
+    await AsyncStorage.setItem(MASTERY_STORAGE_KEY, payload);
+  } catch {
+    // ignore
+  }
+  // A reset (or another mutation) happened while we were writing — write again.
+  if (epoch !== writeEpoch) {
+    await flushToStorage();
+  }
+}
+
+function persist() {
+  writeChain = writeChain.then(flushToStorage).catch(() => undefined);
+  return writeChain;
 }
 
 function ensure(conceptId: ConceptId): ConceptMastery {
@@ -67,26 +111,18 @@ export function subscribeMastery(listener: () => void) {
 }
 
 export async function hydrateMastery(): Promise<void> {
+  if (hydrated) return;
   try {
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw) as Store;
-    state.byConcept = parsed.byConcept ?? {};
-    state.completedCoreLessons = parsed.completedCoreLessons ?? [];
-    state.learnerGoal = parsed.learnerGoal ?? 'student';
-    state.onboardingComplete = Boolean(parsed.onboardingComplete);
-    emit();
+    const raw = await AsyncStorage.getItem(MASTERY_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Store;
+      applyStore(parsed);
+    }
   } catch {
     // ignore corrupt storage
   }
-}
-
-async function persist() {
-  try {
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // ignore
-  }
+  hydrated = true;
+  emit();
 }
 
 export function recordConceptResult(conceptId: ConceptId, correct: boolean): ConceptMastery {
@@ -138,6 +174,22 @@ export function isCoreLessonComplete(lessonId: string): boolean {
   return state.completedCoreLessons.includes(lessonId);
 }
 
+export function markSpeakPhraseComplete(phraseId: string) {
+  if (!state.completedSpeakPhrases.includes(phraseId)) {
+    state.completedSpeakPhrases = [...state.completedSpeakPhrases, phraseId];
+    void persist();
+    emit();
+  }
+}
+
+export function getCompletedSpeakPhrases(): Set<string> {
+  return new Set(state.completedSpeakPhrases);
+}
+
+export function getCompletedSpeakCount(): number {
+  return state.completedSpeakPhrases.length;
+}
+
 export function getLearnerGoal() {
   return state.learnerGoal;
 }
@@ -146,4 +198,15 @@ export function setLearnerGoal(goal: Store['learnerGoal']) {
   state.learnerGoal = goal;
   void persist();
   emit();
+}
+
+export async function resetMastery() {
+  writeEpoch += 1;
+  state.byConcept = {};
+  state.completedCoreLessons = [];
+  state.completedSpeakPhrases = [];
+  state.learnerGoal = 'student';
+  state.onboardingComplete = false;
+  emit();
+  await persist();
 }

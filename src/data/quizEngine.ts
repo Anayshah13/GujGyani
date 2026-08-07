@@ -149,15 +149,18 @@ export function createPracticeSession(
 function formatCorrectAnswer(question: Question): string {
   switch (question.type) {
     case 'theory':
+    case 'blanks':
+    case 'listen_choice':
+    case 'odd_one_out':
       return question.answer;
+    case 'spot_error':
+      return question.correctWord;
     case 'pronunciation':
       return question.targetRomanized;
     case 'sentence':
       return question.correctOrder.join(' ');
     case 'translation':
       return question.pairs.map((p) => `${p.english} → ${p.gujarati}`).join(', ');
-    case 'blanks':
-      return question.answer;
   }
 }
 
@@ -165,13 +168,16 @@ export type UserAnswer =
   | { kind: 'option'; value: string }
   | { kind: 'words'; value: string[] }
   | { kind: 'text'; value: string }
-  | { kind: 'pairs-complete'; allCorrect: boolean };
+  | { kind: 'pairs-complete'; allCorrect: boolean }
+  | { kind: 'index'; value: number };
 
 export function checkQuestionAnswer(question: Question, answer: UserAnswer): AnswerResult {
   const explanation = toLearnerTip(question.explanation);
 
   switch (question.type) {
-    case 'theory': {
+    case 'theory':
+    case 'listen_choice':
+    case 'odd_one_out': {
       const value = answer.kind === 'option' ? answer.value : '';
       const correct = value === question.answer;
       return {
@@ -188,6 +194,16 @@ export function checkQuestionAnswer(question: Question, answer: UserAnswer): Ans
         correct,
         xpEarned: 0,
         correctAnswer: question.answer,
+        explanation,
+      };
+    }
+    case 'spot_error': {
+      const value = answer.kind === 'index' ? answer.value : -1;
+      const correct = value === question.errorIndex;
+      return {
+        correct,
+        xpEarned: 0,
+        correctAnswer: question.correctWord,
         explanation,
       };
     }
@@ -219,11 +235,11 @@ export function checkQuestionAnswer(question: Question, answer: UserAnswer): Ans
       const almost = isPronunciationAlmost(question.targetRomanized, value);
       return {
         correct,
+        almost,
+        pronunciationScore: score,
         xpEarned: 0,
         correctAnswer: question.targetRomanized,
         explanation,
-        pronunciationScore: score,
-        almost,
       };
     }
   }

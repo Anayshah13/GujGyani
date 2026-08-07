@@ -4,7 +4,7 @@
  */
 
 import type { ConceptId } from '@/knowledge/types';
-import type { QuestionType } from '@/data/types';
+import type { Question, QuestionType } from '@/data/types';
 
 export type ContentStatus = 'source-backed' | 'partially-backed' | 'planned';
 
@@ -69,6 +69,8 @@ export type LessonActivity = {
   bankQuestionId?: string;
   /** Inline teach card when not using bank question. */
   teachCard?: TeachCardContent;
+  /** Inline quiz item (match, blanks, listen_choice, etc.) when not using bank. */
+  inlineQuestion?: Question;
   /** Extra practice banner when injected adaptively. */
   isExtraPractice?: boolean;
   label?: string;
@@ -140,7 +142,7 @@ export const ACTIVITY_TO_QUESTION_TYPE: Partial<Record<ActivityType, QuestionTyp
   translation: 'translation',
   match_pairs: 'translation',
   speak: 'pronunciation',
-  listen_select: 'theory',
+  listen_select: 'listen_choice',
   bank_question: 'theory',
   review: 'theory',
 };

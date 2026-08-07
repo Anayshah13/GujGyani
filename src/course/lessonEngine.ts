@@ -57,6 +57,15 @@ function resolveActivity(
     return { kind: 'teach', activity, card: activity.teachCard };
   }
 
+  if (activity.inlineQuestion) {
+    return {
+      kind: 'question',
+      activity,
+      question: activity.inlineQuestion,
+      isExtraPractice: isExtra || Boolean(activity.isExtraPractice),
+    };
+  }
+
   if (activity.bankQuestionId) {
     const bank = getQuestionBank().getById(activity.bankQuestionId);
     if (!bank) return null;
@@ -105,16 +114,28 @@ function gradeQuestion(
     sentenceWords?: string[];
     pronunciationInput?: string;
     pairsDone?: boolean;
+    spotIndex?: number | null;
   }
 ): AnswerResult {
   switch (question.type) {
     case 'theory':
-    case 'blanks': {
+    case 'blanks':
+    case 'listen_choice':
+    case 'odd_one_out': {
       const correct = (input.selectedAnswer ?? '') === question.answer;
       return {
         correct,
         xpEarned: awardXP(correct, 0),
         correctAnswer: question.answer,
+        explanation: toLearnerTip(question.explanation),
+      };
+    }
+    case 'spot_error': {
+      const correct = input.spotIndex === question.errorIndex;
+      return {
+        correct,
+        xpEarned: awardXP(correct, 0),
+        correctAnswer: question.correctWord,
         explanation: toLearnerTip(question.explanation),
       };
     }
@@ -219,6 +240,7 @@ export function submitCoreAnswer(
     sentenceWords?: string[];
     pronunciationInput?: string;
     pairsDone?: boolean;
+    spotIndex?: number | null;
   }
 ): CoreSessionState {
   const current = getCurrentActivity(session);

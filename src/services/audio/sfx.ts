@@ -2,7 +2,7 @@
  * Short UI sound effects for quiz feedback.
  * Correct/incorrect/complete use shipped audio assets (alternating);
  * other cues synthesize WAV tones. All play on a player
- * separate from Gemini TTS.
+ * separate from Sarvam TTS.
  */
 
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
@@ -188,7 +188,7 @@ async function playAssetSource(source: number, volume = 0.85, durationHintMs = 1
   scheduleSfxCleanup(player, durationHintMs);
 }
 
-/** Play a named UI sound. Never interrupts Gemini TTS playback. */
+/** Play a named UI sound. Never interrupts Sarvam TTS playback. */
 export async function playSfx(name: SfxName): Promise<void> {
   try {
     if (name === 'correct') {

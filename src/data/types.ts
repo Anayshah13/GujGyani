@@ -64,6 +64,7 @@ export interface TranslationQuestion {
 /**
  * Fill-in-the-blank. Show `sentenceWithBlank` only.
  * `gujaratiText` is the completed sentence for reference/feedback — not pre-answer TTS.
+ * Prefer `options` (4–5 choices); falls back to `answer` + `hints`.
  */
 export interface BlanksQuestion {
   id: string;
@@ -75,6 +76,51 @@ export interface BlanksQuestion {
   gujaratiText: string;
   answer: string;
   hints: string[];
+  /** Explicit choice list (4–5). When set, used instead of answer+hints. */
+  options?: string[];
+  explanation: string;
+}
+
+/**
+ * Listen first, then pick the meaning / matching form from options.
+ * Audio text is spoken; it is not shown as the answer among options when options are English.
+ */
+export interface ListenChoiceQuestion {
+  id: string;
+  level: number;
+  type: 'listen_choice';
+  question: string;
+  /** Gujarati spoken via TTS (stimulus). */
+  audioText: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+}
+
+/** Pick the word/phrase that does not belong with the others. */
+export interface OddOneOutQuestion {
+  id: string;
+  level: number;
+  type: 'odd_one_out';
+  question: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+}
+
+/**
+ * Tap the incorrect token in a short phrase.
+ * `words` are shown as tappable chips; `errorIndex` is the wrong one.
+ */
+export interface SpotErrorQuestion {
+  id: string;
+  level: number;
+  type: 'spot_error';
+  question: string;
+  words: string[];
+  errorIndex: number;
+  /** What the wrong word should have been (feedback). */
+  correctWord: string;
   explanation: string;
 }
 
@@ -83,7 +129,10 @@ export type Question =
   | PronunciationQuestion
   | SentenceQuestion
   | TranslationQuestion
-  | BlanksQuestion;
+  | BlanksQuestion
+  | ListenChoiceQuestion
+  | OddOneOutQuestion
+  | SpotErrorQuestion;
 
 export type QuestionType = Question['type'];
 

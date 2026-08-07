@@ -131,7 +131,7 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
   return (
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
-      <Text style={styles.hint}>Tap to match · long-press Gujarati to hear</Text>
+      <Text style={styles.hint}>Match the columns · long-press Gujarati to hear</Text>
 
       <View style={styles.columns}>
         <View style={styles.column}>

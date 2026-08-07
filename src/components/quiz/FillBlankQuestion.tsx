@@ -12,8 +12,16 @@ type Props = {
   onSelect: (answer: string) => void;
 };
 
+function blankChoices(question: BlanksQuestion): string[] {
+  if (question.options && question.options.length >= 2) {
+    return question.options;
+  }
+  const fromHints = [question.answer, ...question.hints];
+  return Array.from(new Set(fromHints.filter(Boolean)));
+}
+
 function shuffleOptions(question: BlanksQuestion): string[] {
-  const allOptions = [question.answer, ...question.hints];
+  const allOptions = blankChoices(question);
   const seed = question.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
   return [...allOptions].sort((a, b) => {
     const ha = (a.charCodeAt(0) * 31 + seed) % 100;

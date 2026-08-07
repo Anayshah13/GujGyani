@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import { AchievementBadge } from '@/components/AchievementBadge';
 import { Mascot } from '@/components/Mascot';
@@ -8,9 +9,14 @@ import { Screen } from '@/components/Screen';
 import { SkillBar } from '@/components/SkillBar';
 import { StatPill } from '@/components/StatPill';
 import { ACHIEVEMENTS, MOCK_USER } from '@/constants/mockData';
+import {
+  getCompletedCoreLessons,
+  getCompletedSpeakCount,
+  resetMastery,
+  subscribeMastery,
+} from '@/course/masteryStore';
 import { ALL_SKILLS, SKILL_LABELS, getAverageSkill } from '@/data/adaptiveEngine';
 import {
-  getCompletedCount,
   getCurrentLevel,
   getGems,
   getLearnerBand,
@@ -23,11 +29,23 @@ import {
 } from '@/data/progressStore';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
+async function resetAllLearnerData() {
+  // Clear both stores — lesson checkmarks live in mastery, XP/placement in progress.
+  await Promise.all([resetProgress(), resetMastery()]);
+}
+
 export default function ProfileScreen() {
+  const router = useRouter();
   const [, forceUpdate] = useState(0);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
-    return subscribe(() => forceUpdate((n) => n + 1));
+    const unsubProgress = subscribe(() => forceUpdate((n) => n + 1));
+    const unsubMastery = subscribeMastery(() => forceUpdate((n) => n + 1));
+    return () => {
+      unsubProgress();
+      unsubMastery();
+    };
   }, []);
 
   const skills = getSkills();
@@ -36,7 +54,8 @@ export default function ProfileScreen() {
   const currentLevel = getCurrentLevel();
   const band = getLearnerBand();
   const xpTitle = getXPTitle();
-  const completed = getCompletedCount();
+  const completed = getCompletedCoreLessons().size;
+  const speakCompleted = getCompletedSpeakCount();
   const avg = getAverageSkill(skills);
   const gems = getGems();
 
@@ -44,8 +63,40 @@ export default function ProfileScreen() {
     if (a.id === 'first-lesson') return { ...a, earned: completed >= 1 };
     if (a.id === 'streak-3') return { ...a, earned: streak >= 3 };
     if (a.id === 'first-sentence') return { ...a, earned: skills.sentence > 50 };
+    if (a.id === 'speak-10') return { ...a, earned: speakCompleted >= 10 };
     return a;
   });
+
+  const runReset = () => {
+    if (resetting) return;
+    setResetting(true);
+    void (async () => {
+      try {
+        await resetAllLearnerData();
+        router.replace('/(tabs)');
+      } finally {
+        setResetting(false);
+      }
+    })();
+  };
+
+  const confirmResetProgress = () => {
+    const message = 'This clears XP, levels, gems, lessons, and placement.';
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined' && window.confirm(`Reset progress?\n\n${message}`)) {
+        runReset();
+      }
+      return;
+    }
+    Alert.alert('Reset progress?', message, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Reset',
+        style: 'destructive',
+        onPress: runReset,
+      },
+    ]);
+  };
 
   return (
     <Screen tabBarSpacing={false}>
@@ -75,7 +126,7 @@ export default function ProfileScreen() {
         <ProgressBar
           progress={completed / 40}
           showPercent
-          label={`${completed} / 40 levels completed`}
+          label={`${completed} / 40 lessons completed`}
         />
         <Text style={styles.avgSkill}>Average skill · {avg}</Text>
       </View>
@@ -98,19 +149,10 @@ export default function ProfileScreen() {
 
       <Pressable
         style={styles.resetBtn}
-        onPress={() => {
-          Alert.alert('Reset progress?', 'This clears XP, levels, gems, and placement.', [
-            { text: 'Cancel', style: 'cancel' },
-            {
-              text: 'Reset',
-              style: 'destructive',
-              onPress: () => {
-                void resetProgress();
-              },
-            },
-          ]);
-        }}>
-        <Text style={styles.resetText}>Reset all progress</Text>
+        onPress={confirmResetProgress}
+        disabled={resetting}
+        accessibilityState={{ disabled: resetting }}>
+        <Text style={styles.resetText}>{resetting ? 'Resetting…' : 'Reset all progress'}</Text>
       </Pressable>
     </Screen>
   );

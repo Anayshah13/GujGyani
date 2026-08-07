@@ -12,7 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { AppHeader } from '@/components/AppHeader';
-import { LessonNode } from '@/components/LessonNode';
+import { LessonPath, type PathItem } from '@/components/LessonPath';
 import { Mascot } from '@/components/Mascot';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -20,7 +20,10 @@ import { Screen } from '@/components/Screen';
 import { MOCK_USER } from '@/constants/mockData';
 import {
   CORE_COURSE,
+  getCourseCompletion,
   getNextPlayableLesson,
+  getStageCompletion,
+  getUnitCompletion,
   isLessonUnlocked,
 } from '@/course/coreCourse';
 import {
@@ -75,6 +78,49 @@ function lessonStatus(
   return 'available';
 }
 
+function buildUnitPath(
+  unit: CourseUnit,
+  completed: Set<string>,
+  currentId: string | undefined,
+  onLesson: (id: string) => void
+): PathItem[] {
+  const unitStats = getUnitCompletion(unit, completed);
+  const lessons: PathItem[] = unit.lessons.map((lesson, idx) => {
+    const status = lessonStatus(lesson, completed, currentId);
+    return {
+      id: lesson.id,
+      level: idx + 1,
+      title: lesson.title,
+      gujarati: lesson.gujarati,
+      status,
+      onPress: () => {
+        if (status !== 'locked') onLesson(lesson.id);
+      },
+    };
+  });
+
+  const checkpointStatus: LevelStatus =
+    unitStats.total > 0 && unitStats.done === unitStats.total
+      ? 'completed'
+      : unitStats.done > 0
+        ? 'available'
+        : lessons.some((l) => l.status === 'locked') && unitStats.done === 0
+          ? 'locked'
+          : 'available';
+
+  lessons.push({
+    id: `${unit.id}-checkpoint`,
+    level: unit.lessons.length + 1,
+    title: `${unit.title} checkpoint`,
+    gujarati: `${unitStats.percent}%`,
+    status: checkpointStatus,
+    variant: 'checkpoint',
+    badgeLabel: `${unitStats.done}/${unitStats.total} · ${unitStats.percent}%`,
+  });
+
+  return lessons;
+}
+
 export default function LearnScreen() {
   const router = useRouter();
   const { isCompact } = useLayout();
@@ -108,7 +154,7 @@ export default function LearnScreen() {
   const dailyGoal = getDailyGoal();
   const completed = getCompletedCoreLessons();
   const nextLesson = getNextPlayableLesson(completed);
-  const completedCount = completed.size;
+  const courseStats = getCourseCompletion(completed);
   const stages = visibleStages();
 
   const startLesson = useCallback(
@@ -172,14 +218,14 @@ export default function LearnScreen() {
               {nextLesson ? ` — ${nextLesson.gujarati}` : ''}
             </Text>
             <Text style={styles.levelMeta} numberOfLines={2}>
-              {completedCount} lessons completed · {xpTitle.label}
+              {courseStats.done} / {courseStats.total} lessons · {courseStats.percent}% complete
             </Text>
           </View>
           <Mascot size={isCompact ? 'sm' : 'md'} variant="teach" />
         </View>
         <ProgressBar
-          progress={xpTitle.progress / 100}
-          label={`${totalXP} XP · next title at ${xpTitle.nextAt}`}
+          progress={courseStats.percent / 100}
+          label={`${xpTitle.label} · ${totalXP} XP`}
           showPercent
         />
         <View style={styles.dailyBlock}>
@@ -209,54 +255,70 @@ export default function LearnScreen() {
         </Animated.View>
       ) : null}
 
-      {stages.map((stage, stageIndex) => (
-        <Animated.View
-          key={stage.id}
-          entering={FadeInUp.delay(220 + stageIndex * 80).duration(450)}
-          style={styles.unitSection}>
-          <View style={styles.sectionHeader}>
-            <View style={styles.rail}>
-              <View style={[styles.sectionDot, { backgroundColor: Colors.accent }]} />
-              <View style={styles.railLine} />
-            </View>
-            <View style={styles.sectionCopy}>
-              <Text style={styles.unitTitle}>{stage.title.toUpperCase()}</Text>
-              <Text style={styles.unitDesc}>{stage.subtitle}</Text>
-            </View>
-          </View>
-
-          {stage.units.map((unit) => (
-            <View key={unit.id} style={styles.unitBlock}>
-              <Text style={styles.unitName}>{unit.title}</Text>
-              <View style={styles.path}>
-                <View style={styles.pathRail}>
-                  <View style={styles.pathLine} />
-                </View>
-                <View style={styles.pathNodes}>
-                  {unit.lessons.map((lesson, idx) => {
-                    const status = lessonStatus(lesson, completed, nextLesson?.id);
-                    return (
-                      <LessonNode
-                        key={lesson.id}
-                        level={{
-                          level: idx + 1,
-                          title: lesson.title,
-                          gujarati: lesson.gujarati,
-                          status,
-                        }}
-                        isLast={idx === unit.lessons.length - 1}
-                        onPress={() => {
-                          if (status !== 'locked') startLesson(lesson.id);
-                        }}
-                      />
-                    );
-                  })}
-                </View>
+      {stages.map((stage, stageIndex) => {
+        const stageStats = getStageCompletion(stage, completed);
+        return (
+          <Animated.View
+            key={stage.id}
+            entering={FadeInUp.delay(220 + stageIndex * 80).duration(450)}
+            style={styles.unitSection}>
+            <View style={styles.stageBanner}>
+              <View style={styles.stageBannerAccent} />
+              <View style={styles.sectionCopy}>
+                <Text style={styles.unitTitle}>Stage {stageIndex + 1}</Text>
+                <Text style={styles.unitDesc}>{stage.title}</Text>
+                <Text style={styles.stageSubtitle}>{stage.subtitle}</Text>
+                <ProgressBar
+                  progress={stageStats.percent / 100}
+                  label={`${stageStats.done}/${stageStats.total} lessons · ${stageStats.percent}%`}
+                  showPercent
+                  height={8}
+                  style={styles.stageBar}
+                />
               </View>
             </View>
-          ))}
-        </Animated.View>
-      ))}
+
+            {stage.units.map((unit) => {
+              const unitStats = getUnitCompletion(unit, completed);
+              return (
+                <View key={unit.id} style={styles.unitBlock}>
+                  <View style={styles.unitHeader}>
+                    <View style={styles.unitHeaderCopy}>
+                      <Text style={styles.unitName}>{unit.title}</Text>
+                      {unit.subtitle ? (
+                        <Text style={styles.unitSub} numberOfLines={1}>
+                          {unit.subtitle}
+                        </Text>
+                      ) : null}
+                    </View>
+                    <View
+                      style={[
+                        styles.unitPercentPill,
+                        unitStats.percent === 100 && styles.unitPercentPillDone,
+                      ]}>
+                      <Text
+                        style={[
+                          styles.unitPercentText,
+                          unitStats.percent === 100 && styles.unitPercentTextDone,
+                        ]}>
+                        {unitStats.percent}%
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={styles.unitProgressMeta}>
+                    {unitStats.done}/{unitStats.total} complete
+                  </Text>
+                  <View style={styles.pathPanel}>
+                    <LessonPath
+                      items={buildUnitPath(unit, completed, nextLesson?.id, startLesson)}
+                    />
+                  </View>
+                </View>
+              );
+            })}
+          </Animated.View>
+        );
+      })}
     </Screen>
   );
 }
@@ -363,72 +425,98 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xl,
   },
   unitSection: {
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.xxl,
+    gap: Spacing.lg,
   },
-  sectionHeader: {
+  stageBanner: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
     gap: Spacing.md,
-    marginBottom: Spacing.md,
+    backgroundColor: Colors.card,
+    borderRadius: Radii.xl,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: Spacing.lg,
+    ...Shadows.card,
   },
-  rail: {
-    width: 14,
-    alignItems: 'center',
-    paddingTop: 6,
-  },
-  sectionDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  railLine: {
-    width: 2,
-    flex: 1,
-    minHeight: 8,
-    backgroundColor: 'transparent',
+  stageBannerAccent: {
+    width: 5,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.accent,
   },
   sectionCopy: {
     flex: 1,
-    gap: 2,
+    gap: Spacing.sm,
     minWidth: 0,
   },
   unitTitle: {
     ...Typography.label,
-    color: Colors.text,
-    letterSpacing: 1,
+    color: Colors.accent,
+    letterSpacing: 1.1,
   },
   unitDesc: {
     ...Typography.subtitle,
-    fontSize: 18,
+    fontSize: 20,
+    color: Colors.accentDeep,
+  },
+  stageSubtitle: {
+    ...Typography.body,
+    marginTop: -2,
+  },
+  stageBar: {
+    marginTop: Spacing.xs,
   },
   unitBlock: {
-    marginBottom: Spacing.lg,
-    gap: Spacing.sm,
+    gap: Spacing.xs,
   },
-  unitName: {
-    ...Typography.label,
-    color: Colors.textSecondary,
-    marginLeft: Spacing.xl,
-    marginBottom: 4,
-  },
-  path: {
+  unitHeader: {
     flexDirection: 'row',
-    gap: Spacing.sm,
-  },
-  pathRail: {
-    width: 12,
     alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.md,
+    paddingHorizontal: Spacing.sm,
   },
-  pathLine: {
-    width: 2,
-    flex: 1,
-    backgroundColor: Colors.pathLine,
-    borderRadius: 1,
-    marginTop: -Spacing.sm,
-    marginBottom: Spacing.sm,
-  },
-  pathNodes: {
+  unitHeaderCopy: {
     flex: 1,
     minWidth: 0,
+    gap: 2,
+  },
+  unitName: {
+    ...Typography.subtitle,
+    fontSize: 17,
+  },
+  unitSub: {
+    ...Typography.caption,
+  },
+  unitPercentPill: {
+    backgroundColor: Colors.tealSoft,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.xs,
+    borderRadius: Radii.full,
+  },
+  unitPercentPillDone: {
+    backgroundColor: Colors.successSoft,
+  },
+  unitPercentText: {
+    ...Typography.caption,
+    color: Colors.teal,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  unitPercentTextDone: {
+    color: Colors.success,
+  },
+  unitProgressMeta: {
+    ...Typography.caption,
+    paddingHorizontal: Spacing.sm,
+    marginBottom: Spacing.sm,
+  },
+  pathPanel: {
+    backgroundColor: Colors.bgSoft,
+    borderRadius: Radii.xxl,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.xs,
+    overflow: 'hidden',
   },
 });

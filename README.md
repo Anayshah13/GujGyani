@@ -22,7 +22,7 @@ Adaptive Gujarati learning app built with Expo / React Native.
 
 ```bash
 npm install
-cp .env.example .env   # set EXPO_PUBLIC_GEMINI_API_KEY for TTS/STT
+cp .env.example .env   # set EXPO_PUBLIC_SARVAM_API_KEY for TTS/STT
 npx expo start
 ```
 
@@ -30,8 +30,8 @@ Open with Expo Go, an emulator, or press `w` for web.
 
 ### Environment
 
-Copy `.env.example` → `.env` and set `EXPO_PUBLIC_GEMINI_API_KEY` for Gemini TTS/STT
-(Speak tab, alphabet listen, pronunciation quiz mic).  
+Copy `.env.example` → `.env` and set `EXPO_PUBLIC_SARVAM_API_KEY` for Sarvam TTS/STT
+(Speak tab, lesson listen, pronunciation quiz mic).  
 Do **not** commit `.env` or `secrets.txt`. The public prefix exposes the key in the
 client bundle — use a server proxy before production.
 

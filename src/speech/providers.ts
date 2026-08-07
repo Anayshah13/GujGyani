@@ -1,18 +1,18 @@
 /**
  * Provider-based speech abstraction.
  * Lessons say "speak this phrase"; providers decide HOW.
- * Existing Gemini TTS/STT remain the online default.
+ * Sarvam TTS/STT are the online default.
  */
 
 import {
   generateSpeech,
-  getGeminiApiKey,
+  getSarvamApiKey,
   transcribeAudio,
   type SpeechLang,
   type SttMode,
   type SttResult,
   type TtsResult,
-} from '@/services/gemini';
+} from '@/services/sarvam';
 
 export interface TextToSpeechProvider {
   readonly id: string;
@@ -26,19 +26,19 @@ export interface SpeechToTextProvider {
   readonly mode: 'online' | 'offline';
   isAvailable(): boolean;
   transcribe(opts: {
-    base64: string;
+    uri: string;
     mimeType: string;
     mode?: SttMode;
     lang?: SpeechLang;
   }): Promise<SttResult>;
 }
 
-export class GeminiTtsProvider implements TextToSpeechProvider {
-  readonly id = 'gemini-tts';
+export class SarvamTtsProvider implements TextToSpeechProvider {
+  readonly id = 'sarvam-tts';
   readonly mode = 'online' as const;
 
   isAvailable(): boolean {
-    return Boolean(getGeminiApiKey());
+    return Boolean(getSarvamApiKey());
   }
 
   speak(text: string, lang: SpeechLang = 'gu'): Promise<TtsResult> {
@@ -46,16 +46,16 @@ export class GeminiTtsProvider implements TextToSpeechProvider {
   }
 }
 
-export class GeminiSttProvider implements SpeechToTextProvider {
-  readonly id = 'gemini-stt';
+export class SarvamSttProvider implements SpeechToTextProvider {
+  readonly id = 'sarvam-stt';
   readonly mode = 'online' as const;
 
   isAvailable(): boolean {
-    return Boolean(getGeminiApiKey());
+    return Boolean(getSarvamApiKey());
   }
 
   transcribe(opts: {
-    base64: string;
+    uri: string;
     mimeType: string;
     mode?: SttMode;
     lang?: SpeechLang;
@@ -88,8 +88,8 @@ export class LocalSttProvider implements SpeechToTextProvider {
   }
 }
 
-const defaultTts: TextToSpeechProvider = new GeminiTtsProvider();
-const defaultStt: SpeechToTextProvider = new GeminiSttProvider();
+const defaultTts: TextToSpeechProvider = new SarvamTtsProvider();
+const defaultStt: SpeechToTextProvider = new SarvamSttProvider();
 
 let ttsProvider: TextToSpeechProvider = defaultTts;
 let sttProvider: SpeechToTextProvider = defaultStt;

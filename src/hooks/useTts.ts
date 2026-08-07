@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { playWavBytes, stopPlayback } from '@/services/audio/playback';
 import {
-  GeminiConfigError,
+  SarvamConfigError,
   generateSpeech,
-  getGeminiApiKey,
+  getSarvamApiKey,
   type SpeechLang,
-} from '@/services/gemini';
+} from '@/services/sarvam';
 
 export type TtsStatus = 'idle' | 'loading' | 'playing' | 'error';
 
@@ -28,9 +28,9 @@ export function useTts() {
     const requestId = ++seq.current;
     setError(null);
 
-    if (!getGeminiApiKey()) {
+    if (!getSarvamApiKey()) {
       setStatus('error');
-      setError(new GeminiConfigError().message);
+      setError(new SarvamConfigError().message);
       return;
     }
 
@@ -63,6 +63,6 @@ export function useTts() {
     status,
     error,
     isBusy: status === 'loading' || status === 'playing',
-    isConfigured: Boolean(getGeminiApiKey()),
+    isConfigured: Boolean(getSarvamApiKey()),
   };
 }

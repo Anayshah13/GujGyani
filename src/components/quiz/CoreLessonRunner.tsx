@@ -18,6 +18,9 @@ import { FillBlankRenderer } from '@/components/quiz/FillBlankQuestion';
 import { MatchPairsRenderer } from '@/components/quiz/MatchPairsQuestion';
 import { SentenceOrderRenderer } from '@/components/quiz/SentenceOrderQuestion';
 import { PronunciationRenderer } from '@/components/quiz/PronunciationQuestion';
+import { ListenChoiceRenderer } from '@/components/quiz/ListenChoiceQuestion';
+import { OddOneOutRenderer } from '@/components/quiz/OddOneOutQuestion';
+import { SpotErrorRenderer } from '@/components/quiz/SpotErrorQuestion';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Mascot } from '@/components/Mascot';
 import {
@@ -34,8 +37,11 @@ import { playComplete } from '@/services/audio/sfx';
 import { useTts } from '@/hooks/useTts';
 import type {
   BlanksQuestion,
+  ListenChoiceQuestion,
+  OddOneOutQuestion,
   PronunciationQuestion,
   SentenceQuestion,
+  SpotErrorQuestion,
   TheoryQuestion,
   TranslationQuestion,
 } from '@/data/types';
@@ -45,6 +51,11 @@ import { toLearnerTip } from '@/utils/learnerCopy';
 type Props = {
   lesson: CourseLesson;
 };
+
+function blankOptionList(q: BlanksQuestion): string[] {
+  if (q.options && q.options.length >= 2) return q.options;
+  return [q.answer, ...q.hints];
+}
 
 export function CoreLessonRunner({ lesson }: Props) {
   const router = useRouter();
@@ -57,6 +68,7 @@ export function CoreLessonRunner({ lesson }: Props) {
   const [pronunciationInput, setPronunciationInput] = useState('');
   const [sentenceWords, setSentenceWords] = useState<string[]>([]);
   const [pairsDone, setPairsDone] = useState(false);
+  const [spotIndex, setSpotIndex] = useState<number | null>(null);
 
   const current = getCurrentActivity(session);
   const total = session.queue.length;
@@ -74,6 +86,7 @@ export function CoreLessonRunner({ lesson }: Props) {
     setPronunciationInput('');
     setSentenceWords([]);
     setPairsDone(false);
+    setSpotIndex(null);
   }, []);
 
   useEffect(() => {
@@ -85,7 +98,11 @@ export function CoreLessonRunner({ lesson }: Props) {
     switch (current.question.type) {
       case 'theory':
       case 'blanks':
+      case 'listen_choice':
+      case 'odd_one_out':
         return selectedAnswer !== null;
+      case 'spot_error':
+        return spotIndex !== null;
       case 'sentence':
         return sentenceWords.length === current.question.correctOrder.length;
       case 'pronunciation':
@@ -95,7 +112,7 @@ export function CoreLessonRunner({ lesson }: Props) {
       default:
         return false;
     }
-  }, [current, selectedAnswer, sentenceWords, pronunciationInput, pairsDone]);
+  }, [current, selectedAnswer, sentenceWords, pronunciationInput, pairsDone, spotIndex]);
 
   const handleCheck = useCallback(() => {
     if (!current) return;
@@ -108,12 +125,13 @@ export function CoreLessonRunner({ lesson }: Props) {
       sentenceWords,
       pronunciationInput,
       pairsDone,
+      spotIndex,
     });
     if (next.lastResult) {
       recordQuestionResult(next.lastResult.correct);
     }
     setSession(next);
-  }, [current, session, selectedAnswer, sentenceWords, pronunciationInput, pairsDone]);
+  }, [current, session, selectedAnswer, sentenceWords, pronunciationInput, pairsDone, spotIndex]);
 
   const handleContinue = useCallback(() => {
     setSession((s) => advanceCoreSession(s));
@@ -210,7 +228,7 @@ export function CoreLessonRunner({ lesson }: Props) {
                 onSelect={(answer) => {
                   const q = current.question as BlanksQuestion;
                   setSelectedAnswer(answer);
-                  const opts = [q.answer, ...q.hints];
+                  const opts = blankOptionList(q);
                   const seed = q.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
                   const shuffled = [...opts].sort((a, b) => {
                     const ha = (a.charCodeAt(0) * 31 + seed) % 100;
@@ -254,6 +272,38 @@ export function CoreLessonRunner({ lesson }: Props) {
                 userInput={pronunciationInput}
                 revealed={session.phase === 'feedback'}
                 onChangeText={setPronunciationInput}
+              />
+            ) : null}
+            {current.question.type === 'listen_choice' ? (
+              <ListenChoiceRenderer
+                question={current.question as ListenChoiceQuestion}
+                selectedIndex={selectedIndex}
+                revealed={session.phase === 'feedback'}
+                onSelect={(answer) => {
+                  const q = current.question as ListenChoiceQuestion;
+                  setSelectedAnswer(answer);
+                  setSelectedIndex(q.options.indexOf(answer));
+                }}
+              />
+            ) : null}
+            {current.question.type === 'odd_one_out' ? (
+              <OddOneOutRenderer
+                question={current.question as OddOneOutQuestion}
+                selectedIndex={selectedIndex}
+                revealed={session.phase === 'feedback'}
+                onSelect={(answer) => {
+                  const q = current.question as OddOneOutQuestion;
+                  setSelectedAnswer(answer);
+                  setSelectedIndex(q.options.indexOf(answer));
+                }}
+              />
+            ) : null}
+            {current.question.type === 'spot_error' ? (
+              <SpotErrorRenderer
+                question={current.question as SpotErrorQuestion}
+                selectedIndex={spotIndex}
+                revealed={session.phase === 'feedback'}
+                onSelect={setSpotIndex}
               />
             ) : null}
           </View>

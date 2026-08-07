@@ -1,4 +1,27 @@
 import type { ContentStatus, CoreCourse, CourseLesson, CourseStage, CourseUnit } from './types';
+import {
+  LESSON_CONVERSATIONS,
+  LESSON_DESCRIBE,
+  LESSON_DIRECTIONS,
+  LESSON_FAMILY,
+  LESSON_FOOD,
+  LESSON_FUTURE,
+  LESSON_INTRODUCE,
+  LESSON_NEGATION,
+  LESSON_NUMBERS,
+  LESSON_OBJECTS,
+  LESSON_PAST,
+  LESSON_PLACES,
+  LESSON_POSSESSION,
+  LESSON_PRESENT,
+  LESSON_QUESTION_WORDS,
+  LESSON_REQUESTS,
+  LESSON_TIME,
+  LESSON_VERBS,
+  LESSON_WANTS,
+  LESSON_WORD_ORDER,
+  LESSON_YES_NO,
+} from './lessons/expanded';
 import { LESSON_GENDER } from './lessons/gender';
 import { LESSON_GREETINGS } from './lessons/greetings';
 import { LESSON_PRONOUNS } from './lessons/pronouns';
@@ -38,54 +61,28 @@ const STAGE_1: CourseStage = {
   title: 'Survival Gujarati',
   subtitle: 'Speak from day one',
   sequence: 1,
-  contentStatus: 'partially-backed',
+  contentStatus: 'source-backed',
   units: [
     unit(
       'unit-1',
       'Meet Someone',
-      [
-        LESSON_GREETINGS,
-        LESSON_PRONOUNS,
-        plannedLesson(
-          'core-1-3',
-          'Introduce Yourself',
-          'હું … છું',
-          'Say who you are using Unit 1 frames.',
-          ['core-1-1', 'core-1-2']
-        ),
-      ],
-      'partially-backed',
-      'Greetings & identity'
+      [LESSON_GREETINGS, LESSON_PRONOUNS, LESSON_GENDER],
+      'source-backed',
+      'Greetings, pronouns & gender'
     ),
     unit(
       'unit-2',
       'Me & My World',
-      [
-        plannedLesson('core-2-1', 'People & Family', 'પરિવાર', 'Talk about people around you.', [
-          'core-1-2',
-        ]),
-        LESSON_GENDER,
-        plannedLesson(
-          'core-2-3',
-          'Possession',
-          'મારું',
-          'Express basic possession (requires more possessive coverage).',
-          ['core-2-2']
-        ),
-      ],
-      'partially-backed'
+      [LESSON_INTRODUCE, LESSON_FAMILY, LESSON_POSSESSION],
+      'source-backed',
+      'Identity, family & belonging'
     ),
     unit(
       'unit-3',
       'Everyday Essentials',
-      [
-        plannedLesson('core-3-1', 'Numbers', 'એક', 'Count with basic numerals.'),
-        plannedLesson('core-3-2', 'Time', 'સમય', 'Talk about basic time.'),
-        plannedLesson('core-3-3', 'Places', 'જગ્યા', 'Name common places.'),
-        plannedLesson('core-3-4', 'Common Objects', 'વસ્તુઓ', 'Name everyday objects.'),
-        plannedLesson('core-3-5', 'Basic Requests', 'વિનંતી', 'Make simple requests.'),
-      ],
-      'planned'
+      [LESSON_NUMBERS, LESSON_TIME, LESSON_PLACES, LESSON_OBJECTS, LESSON_REQUESTS],
+      'source-backed',
+      'Count, time, places & requests'
     ),
   ],
 };
@@ -95,38 +92,28 @@ const STAGE_2: CourseStage = {
   title: 'Building Gujarati',
   subtitle: 'Form real sentences',
   sequence: 2,
-  contentStatus: 'planned',
+  contentStatus: 'source-backed',
   units: [
     unit(
       'unit-4',
       'Build Sentences',
-      [
-        plannedLesson('core-4-1', 'Gujarati Word Order', 'વાક્ય', 'Use SOV patterns.'),
-        plannedLesson('core-4-2', 'Common Verbs', 'ક્રિયા', 'Use high-frequency verbs.'),
-        plannedLesson('core-4-3', 'Present Tense', 'વર્તમાન', 'Describe present actions.'),
-      ],
-      'planned'
+      [LESSON_WORD_ORDER, LESSON_VERBS, LESSON_PRESENT],
+      'source-backed',
+      'SOV, verbs & present tense'
     ),
     unit(
       'unit-5',
       'Ask & Answer',
-      [
-        plannedLesson('core-5-1', 'Question Words', 'પ્રશ્ન', 'Ask with કોણ/શું/ક્યાં…'),
-        plannedLesson('core-5-2', 'Yes/No Questions', 'હા / ના', 'Form yes/no questions.'),
-        plannedLesson('core-5-3', 'Negation', 'નથી', 'Negate simple statements.'),
-      ],
-      'planned'
+      [LESSON_QUESTION_WORDS, LESSON_YES_NO, LESSON_NEGATION],
+      'source-backed',
+      'Questions and negation'
     ),
     unit(
       'unit-6',
       'Everyday Interaction',
-      [
-        plannedLesson('core-6-1', 'Food & Drink', 'ભોજન', 'Order and talk about food.'),
-        plannedLesson('core-6-2', 'Wants & Needs', 'જોઈએ', 'Express wants and needs.'),
-        plannedLesson('core-6-3', 'Directions', 'દિશા', 'Ask for and give directions.'),
-        plannedLesson('core-6-4', 'Common Conversations', 'વાતચીત', 'Hold short exchanges.'),
-      ],
-      'planned'
+      [LESSON_FOOD, LESSON_WANTS, LESSON_DIRECTIONS, LESSON_CONVERSATIONS],
+      'source-backed',
+      'Food, needs & conversation'
     ),
   ],
 };
@@ -136,33 +123,11 @@ const STAGE_3: CourseStage = {
   title: 'Functional Gujarati',
   subtitle: 'Past, future, description',
   sequence: 3,
-  contentStatus: 'planned',
+  contentStatus: 'source-backed',
   units: [
-    unit(
-      'unit-7',
-      'Talk About the Past',
-      [plannedLesson('core-7-1', 'Talk About the Past', 'ભૂતકાળ', 'Describe past events.')],
-      'planned'
-    ),
-    unit(
-      'unit-8',
-      'Talk About the Future',
-      [plannedLesson('core-8-1', 'Talk About the Future', 'ભવિષ્ય', 'Talk about plans.')],
-      'planned'
-    ),
-    unit(
-      'unit-9',
-      'Describe People, Places & Things',
-      [
-        plannedLesson(
-          'core-9-1',
-          'Describe People, Places & Things',
-          'વર્ણન',
-          'Use descriptive language.'
-        ),
-      ],
-      'planned'
-    ),
+    unit('unit-7', 'Talk About the Past', [LESSON_PAST], 'source-backed'),
+    unit('unit-8', 'Talk About the Future', [LESSON_FUTURE], 'source-backed'),
+    unit('unit-9', 'Describe People, Places & Things', [LESSON_DESCRIBE], 'source-backed'),
   ],
 };
 
@@ -176,13 +141,17 @@ const STAGE_4: CourseStage = {
     unit(
       'unit-10',
       'Reading Gujarati',
-      [plannedLesson('core-10-1', 'Reading Gujarati', 'વાંચન', 'Read short texts.')],
+      [plannedLesson('core-10-1', 'Reading Gujarati', 'વાંચન', 'Read short texts.', ['core-9-1'])],
       'planned'
     ),
     unit(
       'unit-11',
       'Gujarati in Context',
-      [plannedLesson('core-11-1', 'Gujarati in Context', 'સંદર્ભ', 'Use language in real settings.')],
+      [
+        plannedLesson('core-11-1', 'Gujarati in Context', 'સંદર્ભ', 'Use language in real settings.', [
+          'core-10-1',
+        ]),
+      ],
       'planned'
     ),
     unit(
@@ -193,7 +162,8 @@ const STAGE_4: CourseStage = {
           'core-12-1',
           'Conversation & Comprehension',
           'સમજૂતી',
-          'Sustain conversation and comprehension.'
+          'Sustain conversation and comprehension.',
+          ['core-11-1']
         ),
       ],
       'planned'
@@ -212,7 +182,9 @@ export function getAllCoreLessons(): CourseLesson[] {
 }
 
 export function getImplementedLessons(): CourseLesson[] {
-  return getAllCoreLessons().filter((l) => l.contentStatus === 'source-backed' && l.activities.length > 0);
+  return getAllCoreLessons().filter(
+    (l) => l.contentStatus !== 'planned' && l.activities.length > 0
+  );
 }
 
 export function getCoreLessonById(id: string): CourseLesson | undefined {
@@ -223,13 +195,50 @@ export function getNextPlayableLesson(completedIds: Set<string>): CourseLesson |
   for (const lesson of getAllCoreLessons()) {
     if (lesson.contentStatus === 'planned' || lesson.activities.length === 0) continue;
     if (completedIds.has(lesson.id)) continue;
-    const prereqsMet = lesson.prerequisites.every((p) => completedIds.has(p));
-    if (prereqsMet) return lesson;
+    return lesson;
   }
   return getImplementedLessons()[0];
 }
 
-export function isLessonUnlocked(lesson: CourseLesson, completedIds: Set<string>): boolean {
-  if (lesson.contentStatus === 'planned' && lesson.activities.length === 0) return false;
-  return lesson.prerequisites.every((p) => completedIds.has(p));
+export function isLessonUnlocked(lesson: CourseLesson, _completedIds?: Set<string>): boolean {
+  // All implemented lessons are open — no prerequisite gating.
+  return lesson.contentStatus !== 'planned' && lesson.activities.length > 0;
+}
+
+export type CompletionStats = {
+  done: number;
+  total: number;
+  /** Rounded 0–100. */
+  percent: number;
+};
+
+function isPlayable(lesson: CourseLesson): boolean {
+  return lesson.contentStatus !== 'planned' && lesson.activities.length > 0;
+}
+
+function completionOf(lessons: CourseLesson[], completedIds: Set<string>): CompletionStats {
+  const playable = lessons.filter(isPlayable);
+  const total = playable.length;
+  const done = playable.filter((l) => completedIds.has(l.id)).length;
+  return {
+    done,
+    total,
+    percent: total === 0 ? 0 : Math.round((done / total) * 100),
+  };
+}
+
+/** e.g. Greetings unit: 3/7 → 43%. */
+export function getUnitCompletion(unit: CourseUnit, completedIds: Set<string>): CompletionStats {
+  return completionOf(unit.lessons, completedIds);
+}
+
+export function getStageCompletion(stage: CourseStage, completedIds: Set<string>): CompletionStats {
+  return completionOf(
+    stage.units.flatMap((u) => u.lessons),
+    completedIds
+  );
+}
+
+export function getCourseCompletion(completedIds: Set<string>): CompletionStats {
+  return completionOf(getAllCoreLessons(), completedIds);
 }

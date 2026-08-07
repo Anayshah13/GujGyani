@@ -1,6 +1,6 @@
 /**
  * Pronunciation scoring helpers.
- * Gemini TTS/STT live in src/services/gemini and the useTts / useStt hooks.
+ * Sarvam TTS/STT live in src/services/sarvam and the useTts / useStt hooks.
  */
 
 /** Character multiset overlap score in [0, 1]. Exact match → 1. */

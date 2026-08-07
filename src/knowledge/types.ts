@@ -157,13 +157,26 @@ export type CompetencyKey =
 export type ConceptId =
   | 'vocabulary.greetings'
   | 'vocabulary.family'
+  | 'vocabulary.numbers'
+  | 'vocabulary.time'
+  | 'vocabulary.places'
+  | 'vocabulary.objects'
+  | 'vocabulary.food'
   | 'grammar.pronouns'
   | 'grammar.copula_present'
   | 'grammar.gender_nouns'
   | 'grammar.gender_agreement'
   | 'grammar.possession'
+  | 'grammar.word_order'
   | 'grammar.present_tense'
-  | 'conversation.greetings';
+  | 'grammar.questions'
+  | 'grammar.negation'
+  | 'grammar.commands'
+  | 'grammar.needs'
+  | 'grammar.past_tense'
+  | 'grammar.future_tense'
+  | 'conversation.greetings'
+  | 'conversation.everyday'
 
 export type ConceptDefinition = {
   id: ConceptId;

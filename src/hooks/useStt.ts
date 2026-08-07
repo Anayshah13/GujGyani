@@ -9,12 +9,12 @@ import {
 import { File } from 'expo-file-system';
 
 import {
-  GeminiConfigError,
-  getGeminiApiKey,
+  SarvamConfigError,
+  getSarvamApiKey,
   transcribeAudio,
   type SpeechLang,
   type SttMode,
-} from '@/services/gemini';
+} from '@/services/sarvam';
 
 export type SttStatus = 'idle' | 'recording' | 'transcribing' | 'error';
 
@@ -54,9 +54,9 @@ export function useStt(opts?: { mode?: SttMode; lang?: SpeechLang }) {
     setError(null);
     setTranscript(null);
 
-    if (!getGeminiApiKey()) {
+    if (!getSarvamApiKey()) {
       setStatus('error');
-      setError(new GeminiConfigError().message);
+      setError(new SarvamConfigError().message);
       return false;
     }
 
@@ -104,17 +104,15 @@ export function useStt(opts?: { mode?: SttMode; lang?: SpeechLang }) {
     if (mounted.current) setStatus('transcribing');
 
     try {
-      const file = new File(uri);
-      const base64 = await file.base64();
       const result = await transcribeAudio({
-        base64,
+        uri,
         mimeType: mimeForUri(uri),
         mode,
         lang,
       });
 
       try {
-        file.delete();
+        new File(uri).delete();
       } catch {
         // ignore
       }
@@ -170,6 +168,6 @@ export function useStt(opts?: { mode?: SttMode; lang?: SpeechLang }) {
     isRecording: status === 'recording' || recorderState.isRecording,
     isTranscribing: status === 'transcribing',
     isBusy: status === 'recording' || status === 'transcribing',
-    isConfigured: Boolean(getGeminiApiKey()),
+    isConfigured: Boolean(getSarvamApiKey()),
   };
 }
