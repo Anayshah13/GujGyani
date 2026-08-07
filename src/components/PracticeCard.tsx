@@ -29,6 +29,10 @@ const ICONS = {
     ios: 'character.book.closed.fill' as const,
     android: 'translate' as const,
   },
+  government: {
+    ios: 'building.columns.fill' as const,
+    android: 'account_balance' as const,
+  },
 };
 
 export function PracticeCard({ item, onPress }: PracticeCardProps) {

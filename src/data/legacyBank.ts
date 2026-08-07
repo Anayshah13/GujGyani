@@ -22,5 +22,5 @@ export const LEGACY_EXERCISE_BANK = {
   levelCount: 40,
   questionCount: 200,
   status: 'legacy' as const,
-  note: 'Former primary curriculum. Retained for review, placement, and inventory. Primary assessments now come from question_bank/ (300 QST items).',
+  note: 'Former primary curriculum. Retained for review, placement, and inventory. Primary assessments now come from GujGyaniOffline.sqlite (250 QST items).',
 };

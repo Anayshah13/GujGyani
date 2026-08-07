@@ -30,7 +30,7 @@ import {
   scorePronunciation,
 } from '@/data/speech';
 import { useStt } from '@/hooks/useStt';
-import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Fonts, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type ScoreState = {
   transcript: string;
@@ -343,8 +343,10 @@ const styles = StyleSheet.create({
     color: Colors.accent,
   },
   summaryTitle: {
-    ...Typography.subtitle,
-    fontSize: 18,
+    fontFamily: Fonts.display,
+    fontSize: 20,
+    letterSpacing: -0.3,
+    color: Colors.text,
   },
   summaryMeta: {
     ...Typography.caption,
@@ -382,8 +384,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
   },
   stageTitle: {
-    ...Typography.subtitle,
-    fontSize: 20,
+    fontFamily: Fonts.display,
+    fontSize: 22,
+    letterSpacing: -0.35,
     color: Colors.tealDeep,
   },
   stageDesc: {
@@ -425,9 +428,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   roman: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.title,
     color: Colors.text,
     fontSize: 20,
+    letterSpacing: -0.2,
   },
   meaning: {
     ...Typography.body,
@@ -448,7 +452,7 @@ const styles = StyleSheet.create({
     borderColor: '#FFCC80',
   },
   listenLabel: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.subtitle,
     color: Colors.accent,
     fontSize: 15,
   },
@@ -478,9 +482,8 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   micLabel: {
-    ...Typography.caption,
+    fontFamily: Fonts.bodySemi,
     color: Colors.white,
-    fontWeight: '700',
     fontSize: 13,
   },
   scoreHint: {
@@ -509,8 +512,9 @@ const styles = StyleSheet.create({
     borderColor: Colors.error,
   },
   resultLabel: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.title,
     fontSize: 16,
+    color: Colors.text,
   },
   resultTranscript: {
     ...Typography.body,

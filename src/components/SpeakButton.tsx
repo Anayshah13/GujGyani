@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from '@/components/Icon';
-import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Fonts, Radii, Spacing, TouchTarget } from '@/constants/theme';
 
 type Props = {
   onPress: () => void;
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     opacity: 0.55,
   },
   label: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.subtitle,
     color: Colors.teal,
     fontSize: 15,
   },

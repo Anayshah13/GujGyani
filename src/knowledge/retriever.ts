@@ -2,14 +2,17 @@
  * KnowledgeRetriever interface + StructuredKnowledgeRetriever baseline.
  * No embeddings / FAISS yet — deterministic structured + lexical filters.
  * HybridKnowledgeRetriever can wrap this later.
+ *
+ * Retrieval index + RAG chunks come from GujGyaniOffline.sqlite.
  */
 
 import { getKnowledgeRepository, type KnowledgeRepository } from './repository';
 import { getQuestionBank, type QuestionBankRepository } from './questionBank';
 import {
-  loadRagChunks,
-  loadRetrievalIndex,
-} from './loaders';
+  loadRagChunkRows,
+  loadRetrievalIndexRows,
+  openOfflineDatabase,
+} from './offlineDb';
 import type { EntityType, KnowledgeEntity } from './types';
 
 export type RetrievalQuery = {
@@ -55,41 +58,83 @@ function norm(s: string): string {
   return s.trim().toLowerCase();
 }
 
+function parseJsonObject(raw: string): Record<string, unknown> {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 export class StructuredKnowledgeRetriever implements KnowledgeRetriever {
   private readonly knowledge: KnowledgeRepository;
   private readonly bank: QuestionBankRepository;
   private readonly index: Array<Record<string, unknown>>;
   private readonly chunksByEntity = new Map<string, RagChunk>();
 
-  constructor(
-    knowledge: KnowledgeRepository = getKnowledgeRepository(),
-    bank: QuestionBankRepository = getQuestionBank()
+  private constructor(
+    knowledge: KnowledgeRepository,
+    bank: QuestionBankRepository,
+    index: Array<Record<string, unknown>>,
+    chunks: RagChunk[]
   ) {
     this.knowledge = knowledge;
     this.bank = bank;
-    this.index = loadRetrievalIndex().index ?? [];
-
-    const rawChunks = loadRagChunks();
-    const list = Array.isArray(rawChunks)
-      ? rawChunks
-      : ((rawChunks as { chunks?: Array<Record<string, unknown>> }).chunks ?? []);
-
-    for (const c of list) {
-      const entityId = String(c.entity_id ?? c.source_entity_id ?? '');
-      const id = String(c.chunk_id ?? c.id ?? entityId);
-      const text = String(
-        c.text ?? c.content ?? c.retrieval_summary_long ?? c.retrieval_summary_short ?? ''
-      );
-      if (!entityId && !id) continue;
-      const chunk: RagChunk = {
-        id,
-        entityId: entityId || undefined,
-        entityType: typeof c.entity_type === 'string' ? c.entity_type : undefined,
-        text,
-        metadata: c,
-      };
-      if (entityId) this.chunksByEntity.set(entityId, chunk);
+    this.index = index;
+    for (const chunk of chunks) {
+      if (chunk.entityId) this.chunksByEntity.set(chunk.entityId, chunk);
     }
+  }
+
+  static async createFromSqlite(
+    knowledge: KnowledgeRepository = getKnowledgeRepository(),
+    bank: QuestionBankRepository = getQuestionBank()
+  ): Promise<StructuredKnowledgeRetriever> {
+    const db = await openOfflineDatabase();
+    const [indexRows, chunkRows] = await Promise.all([
+      loadRetrievalIndexRows(db),
+      loadRagChunkRows(db),
+    ]);
+
+    const index = indexRows.map((row) => {
+      const data = parseJsonObject(row.data_json);
+      return {
+        ...data,
+        entity_id: row.entity_id,
+        entity_type: row.entity_type ?? data.entity_type,
+        lesson_id: row.lesson_id ?? data.lesson_id,
+        title: row.title ?? data.title,
+        search_text: row.search_text ?? data.search_text,
+      };
+    });
+
+    const chunks: RagChunk[] = chunkRows.map((row) => {
+      const metadata = parseJsonObject(row.metadata_json);
+      const entityId = row.entity_id || String(metadata.entity_id ?? metadata.source_entity_id ?? '');
+      return {
+        id: row.chunk_id || String(metadata.chunk_id ?? metadata.id ?? entityId),
+        entityId: entityId || undefined,
+        entityType:
+          row.entity_type ||
+          (typeof metadata.entity_type === 'string' ? metadata.entity_type : undefined) ||
+          (typeof metadata.chunk_type === 'string' ? metadata.chunk_type : undefined),
+        text:
+          row.text ||
+          String(
+            metadata.text ??
+              metadata.content ??
+              metadata.retrieval_summary_long ??
+              metadata.retrieval_summary_short ??
+              ''
+          ),
+        metadata,
+      };
+    });
+
+    return new StructuredKnowledgeRetriever(knowledge, bank, index, chunks);
   }
 
   retrieve(query: RetrievalQuery): RetrievalHit[] {
@@ -121,7 +166,6 @@ export class StructuredKnowledgeRetriever implements KnowledgeRetriever {
       candidates.push(...this.knowledge.getAllSkills());
     }
 
-    // Prefer retrieval_index when keyword present
     if (query.keyword || query.alias || query.topic || query.skillOrConcept) {
       const q = norm(
         query.keyword ?? query.alias ?? query.topic ?? query.skillOrConcept ?? ''
@@ -253,7 +297,6 @@ export class StructuredKnowledgeRetriever implements KnowledgeRetriever {
     for (const e of entities) {
       if (e.provenance.sourceReference) sourceReferences.push(e.provenance.sourceReference);
     }
-    // Enrich with question-bank source refs when QST ids passed
     for (const id of entityIds) {
       if (id.startsWith('QST-')) {
         const q = this.bank.getById(id);
@@ -276,7 +319,6 @@ export class HybridKnowledgeRetriever implements KnowledgeRetriever {
   constructor(private readonly structured: StructuredKnowledgeRetriever) {}
 
   retrieve(query: RetrievalQuery): RetrievalHit[] {
-    // Embeddings / FAISS not installed yet — delegate to structured baseline.
     return this.structured.retrieve(query);
   }
 
@@ -290,8 +332,24 @@ export class HybridKnowledgeRetriever implements KnowledgeRetriever {
 }
 
 let retrieverSingleton: StructuredKnowledgeRetriever | null = null;
+let hydratePromise: Promise<StructuredKnowledgeRetriever> | null = null;
+
+export async function hydrateKnowledgeRetriever(): Promise<StructuredKnowledgeRetriever> {
+  if (retrieverSingleton) return retrieverSingleton;
+  if (!hydratePromise) {
+    hydratePromise = StructuredKnowledgeRetriever.createFromSqlite().then((retriever) => {
+      retrieverSingleton = retriever;
+      return retriever;
+    });
+  }
+  return hydratePromise;
+}
 
 export function getKnowledgeRetriever(): StructuredKnowledgeRetriever {
-  if (!retrieverSingleton) retrieverSingleton = new StructuredKnowledgeRetriever();
+  if (!retrieverSingleton) {
+    throw new Error(
+      'Knowledge retriever not hydrated. Await hydrateKnowledgeRetriever() at app startup.'
+    );
+  }
   return retrieverSingleton;
 }

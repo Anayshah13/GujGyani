@@ -21,7 +21,6 @@ type Props = {
 
 const SKILL_ORDER: SkillKey[] = [
   'theory',
-  'pronunciation',
   'sentence',
   'translation',
   'blanks',

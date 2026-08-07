@@ -18,7 +18,6 @@ import { TheoryQuestionRenderer } from '@/components/quiz/MultipleChoiceQuestion
 import { FillBlankRenderer } from '@/components/quiz/FillBlankQuestion';
 import { MatchPairsRenderer } from '@/components/quiz/MatchPairsQuestion';
 import { SentenceOrderRenderer } from '@/components/quiz/SentenceOrderQuestion';
-import { PronunciationRenderer } from '@/components/quiz/PronunciationQuestion';
 import { LessonCompleteView } from '@/components/quiz/LessonComplete';
 import { SKILL_LABELS, type SkillKey } from '@/data/adaptiveEngine';
 import {
@@ -28,10 +27,12 @@ import {
   QUESTIONS_PER_SESSION,
   advanceToNextQuestion,
   checkQuestionAnswer,
+  createCareerSession,
   createLevelSession,
   createPracticeSession,
   submitAnswer,
 } from '@/data/quizEngine';
+import type { GovernmentTrackId } from '@/data/governmentJobs';
 import {
   createLevelStateForSession,
   finishLevelSession,
@@ -41,11 +42,11 @@ import {
   recordQuestionResult,
 } from '@/data/progressStore';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
-import { playAlmost } from '@/services/audio/sfx';
 
 type LevelConfig = { kind: 'level'; level: number };
 type PracticeConfig = { kind: 'practice'; mode: PracticeMode };
-export type QuizRunnerConfig = LevelConfig | PracticeConfig;
+type CareerConfig = { kind: 'career'; track: GovernmentTrackId };
+export type QuizRunnerConfig = LevelConfig | PracticeConfig | CareerConfig;
 
 type Props = {
   config: QuizRunnerConfig;
@@ -60,11 +61,9 @@ export function QuizRunner({ config }: Props) {
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [pronunciationInput, setPronunciationInput] = useState('');
   const [sentenceWords, setSentenceWords] = useState<string[]>([]);
   const [lastResult, setLastResult] = useState<AnswerResult | null>(null);
   const [pairsDone, setPairsDone] = useState(false);
-  const [pronunciationRetries, setPronunciationRetries] = useState(0);
 
   useEffect(() => {
     if (config.kind === 'level') {
@@ -75,10 +74,19 @@ export function QuizRunner({ config }: Props) {
 
     const level = getCurrentLevel();
     const levelState = createLevelStateForSession(level);
+
+    if (config.kind === 'career') {
+      setSession(createCareerSession(levelState, config.track));
+      return;
+    }
+
     const focus = getWeakestSkill();
     setSession(createPracticeSession(levelState, config.mode, focus));
     // Intentionally key off primitives so parent inline objects don't remount the session.
-  }, [config.kind, config.kind === 'level' ? config.level : config.mode]);
+  }, [
+    config.kind,
+    config.kind === 'level' ? config.level : config.kind === 'career' ? config.track : config.mode,
+  ]);
 
   const currentQuestion = session?.currentQuestion ?? null;
   const questionTarget = session?.questionTarget ?? QUESTIONS_PER_SESSION;
@@ -86,11 +94,9 @@ export function QuizRunner({ config }: Props) {
   const resetAnswerState = useCallback(() => {
     setSelectedIndex(null);
     setSelectedAnswer(null);
-    setPronunciationInput('');
     setSentenceWords([]);
     setLastResult(null);
     setPairsDone(false);
-    setPronunciationRetries(0);
   }, []);
 
   const hasAnswer = useMemo(() => {
@@ -102,18 +108,17 @@ export function QuizRunner({ config }: Props) {
       case 'odd_one_out':
         return selectedAnswer !== null;
       case 'spot_error':
-        return false; // not used in legacy runner yet
+        return false;
       case 'sentence':
         return sentenceWords.length === currentQuestion.correctOrder.length;
-      case 'pronunciation':
-        return pronunciationInput.trim().length > 0;
       case 'translation':
         return pairsDone;
     }
-  }, [currentQuestion, selectedAnswer, sentenceWords, pronunciationInput, pairsDone]);
+  }, [currentQuestion, selectedAnswer, sentenceWords, pairsDone]);
 
   const leave = useCallback(() => {
     if (router.canGoBack()) router.back();
+    else if (config.kind === 'career') router.replace('/government-jobs');
     else router.replace(config.kind === 'practice' ? '/(tabs)/practice' : '/(tabs)');
   }, [router, config.kind]);
 
@@ -140,21 +145,6 @@ export function QuizRunner({ config }: Props) {
 
   const handleCheck = useCallback(() => {
     if (!session || !currentQuestion) return;
-
-    if (currentQuestion.type === 'pronunciation') {
-      const result = checkQuestionAnswer(currentQuestion, {
-        kind: 'text',
-        value: pronunciationInput,
-      });
-      if (result.almost && !result.correct && pronunciationRetries === 0) {
-        setPronunciationRetries(1);
-        setLastResult(result);
-        void playAlmost();
-        return;
-      }
-      applyResult(result, 'pronunciation');
-      return;
-    }
 
     switch (currentQuestion.type) {
       case 'theory':
@@ -198,15 +188,7 @@ export function QuizRunner({ config }: Props) {
         );
         break;
     }
-  }, [
-    session,
-    currentQuestion,
-    pronunciationInput,
-    pronunciationRetries,
-    selectedAnswer,
-    sentenceWords,
-    applyResult,
-  ]);
+  }, [session, currentQuestion, selectedAnswer, sentenceWords, applyResult]);
 
   const handlePairsComplete = useCallback(() => {
     setPairsDone(true);
@@ -228,7 +210,7 @@ export function QuizRunner({ config }: Props) {
 
     if (session.levelState.questionsAnsweredThisLevel >= questionTarget) {
       const result = finishLevelSession(session.levelState, session.totalXP, {
-        practice: session.practiceMode != null,
+        practice: session.practiceMode != null || session.careerTrack != null,
       });
       setCompletion(result);
       setSession({ ...session, phase: 'complete', currentQuestion: null });
@@ -268,8 +250,6 @@ export function QuizRunner({ config }: Props) {
   }
 
   const isFeedback = session.phase === 'feedback';
-  const showAlmost =
-    !isFeedback && lastResult?.almost && currentQuestion?.type === 'pronunciation';
 
   return (
     <KeyboardAvoidingView
@@ -295,7 +275,11 @@ export function QuizRunner({ config }: Props) {
         {session.isAdaptivePractice || session.rescueMessage ? (
           <View style={styles.adaptiveBanner}>
             <Text style={styles.adaptiveLabel}>
-              {session.practiceMode ? 'Practice' : 'Adaptive'}
+              {session.careerTrack
+                ? 'Career'
+                : session.practiceMode
+                  ? 'Practice'
+                  : 'Adaptive'}
             </Text>
             <Text style={styles.adaptiveText}>
               {session.rescueMessage ?? "Let's practice this a little more."}
@@ -360,27 +344,6 @@ export function QuizRunner({ config }: Props) {
               revealed={isFeedback}
               onComplete={handlePairsComplete}
             />
-          ) : null}
-
-          {currentQuestion?.type === 'pronunciation' ? (
-            <PronunciationRenderer
-              question={currentQuestion}
-              userInput={pronunciationInput}
-              revealed={isFeedback}
-              onChangeText={setPronunciationInput}
-            />
-          ) : null}
-
-          {showAlmost ? (
-            <View style={styles.almostBox}>
-              <Text style={styles.almostTitle}>Almost!</Text>
-              <Text style={styles.almostBody}>
-                Close — try the romanization once more.
-                {lastResult?.pronunciationScore != null
-                  ? ` (${Math.round(lastResult.pronunciationScore * 100)}%)`
-                  : ''}
-              </Text>
-            </View>
           ) : null}
 
           {isFeedback && lastResult ? (
@@ -449,20 +412,6 @@ const styles = StyleSheet.create({
     ...Typography.caption,
     textAlign: 'center',
   },
-  almostBox: {
-    marginTop: Spacing.lg,
-    backgroundColor: '#FFF8E1',
-    borderRadius: Radii.lg,
-    padding: Spacing.lg,
-    borderWidth: 1,
-    borderColor: Colors.gold,
-    gap: 4,
-  },
-  almostTitle: {
-    ...Typography.subtitle,
-    color: Colors.amber,
-  },
-  almostBody: { ...Typography.body },
   bottomCta: { paddingVertical: Spacing.md },
   matchHint: {
     ...Typography.caption,

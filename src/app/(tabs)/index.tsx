@@ -40,7 +40,7 @@ import {
   subscribe,
 } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
-import { Brand, Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { Brand, Colors, Fonts, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 function isPlayableLesson(lesson: CourseLesson): boolean {
   return lesson.activities.length > 0 && lesson.contentStatus !== 'planned';
@@ -351,6 +351,7 @@ const styles = StyleSheet.create({
   },
   welcomeTitle: {
     ...Typography.title,
+    fontFamily: Fonts.display,
     textAlign: 'center',
     color: Colors.accentDeep,
     fontSize: 24,
@@ -404,6 +405,7 @@ const styles = StyleSheet.create({
   },
   levelName: {
     ...Typography.title,
+    fontFamily: Fonts.display,
     color: Colors.accentDeep,
     fontSize: 22,
   },
@@ -454,8 +456,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
   },
   unitDesc: {
-    ...Typography.subtitle,
-    fontSize: 20,
+    fontFamily: Fonts.display,
+    fontSize: 22,
+    letterSpacing: -0.35,
     color: Colors.accentDeep,
   },
   stageSubtitle: {
@@ -481,8 +484,10 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   unitName: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.title,
     fontSize: 17,
+    letterSpacing: -0.2,
+    color: Colors.text,
   },
   unitSub: {
     ...Typography.caption,
@@ -497,9 +502,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.successSoft,
   },
   unitPercentText: {
-    ...Typography.caption,
+    fontFamily: Fonts.bodySemi,
+    fontSize: 13,
     color: Colors.teal,
-    fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
   unitPercentTextDone: {

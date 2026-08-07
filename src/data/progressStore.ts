@@ -49,11 +49,22 @@ type ProgressSnapshot = Omit<PersistedProgress, 'completedLevels'> & {
 
 const initialSkills = (): SkillScores => ({
   theory: 50,
-  pronunciation: 50,
   sentence: 50,
   translation: 50,
   blanks: 50,
 });
+
+function normalizeSkills(raw: Partial<SkillScores> | null | undefined): SkillScores {
+  const base = initialSkills();
+  if (!raw) return base;
+  for (const key of ALL_SKILLS) {
+    const value = raw[key];
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      base[key] = Math.max(0, Math.min(100, value));
+    }
+  }
+  return base;
+}
 
 function todayKey() {
   return new Date().toDateString();
@@ -107,7 +118,7 @@ function applyPersisted(data: PersistedProgress & { hearts?: number; heartsDate?
   state.currentLevel = data.currentLevel ?? 1;
   state.highestUnlocked = data.highestUnlocked ?? 1;
   state.completedLevels = new Set(data.completedLevels ?? []);
-  state.skills = { ...initialSkills(), ...data.skills };
+  state.skills = normalizeSkills(data.skills);
   state.totalXP = data.totalXP ?? 0;
   state.streak = data.streak ?? 0;
   state.combo = data.combo ?? 0;

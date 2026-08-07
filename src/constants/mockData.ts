@@ -5,7 +5,7 @@ export type PracticeItem = {
   title: string;
   description: string;
   meta: string;
-  icon: 'weak' | 'revision' | 'alphabet';
+  icon: 'weak' | 'revision' | 'alphabet' | 'government';
   accent: string;
 };
 
@@ -56,6 +56,14 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     meta: 'KAKKO · TAP TO EXPLORE',
     icon: 'alphabet',
     accent: '#C4840A',
+  },
+  {
+    id: 'government',
+    title: 'Government jobs',
+    description: 'Career prep: nurse, police, GPSC / IAS',
+    meta: '3 TRACKS · 10 QUESTIONS EACH',
+    icon: 'government',
+    accent: '#0C4A52',
   },
 ];
 

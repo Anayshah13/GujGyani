@@ -179,14 +179,6 @@ export const LESSON_GREETINGS: CourseLesson = {
       label: 'Recognize the meaning',
     },
     {
-      id: 'core-1-1-produce-speak',
-      pedagogy: 'produce',
-      activityType: 'bank_question',
-      concepts: ['vocabulary.greetings', 'conversation.greetings'],
-      bankQuestionId: 'QST-0016',
-      label: 'Say નમસ્તે',
-    },
-    {
       id: 'core-1-1-context-match',
       pedagogy: 'use_in_context',
       activityType: 'bank_question',

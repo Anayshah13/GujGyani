@@ -13,11 +13,6 @@ import {
 } from './masteryStore';
 import type { CourseLesson, LessonActivity, TeachCardContent } from './types';
 import type { AnswerResult } from '@/data/quizEngine';
-import {
-  isPronunciationAlmost,
-  isPronunciationCorrect,
-  scorePronunciation,
-} from '@/data/speech';
 import type { Question } from '@/data/types';
 import { awardXP } from '@/data/gamification';
 import { toLearnerTip } from '@/utils/learnerCopy';
@@ -112,7 +107,6 @@ function gradeQuestion(
   input: {
     selectedAnswer?: string | null;
     sentenceWords?: string[];
-    pronunciationInput?: string;
     pairsDone?: boolean;
     spotIndex?: number | null;
   }
@@ -150,21 +144,6 @@ function gradeQuestion(
         explanation: toLearnerTip(question.explanation),
       };
     }
-    case 'pronunciation': {
-      const expected = question.targetRomanized;
-      const got = input.pronunciationInput ?? '';
-      const score = scorePronunciation(expected, got);
-      const correct = isPronunciationCorrect(expected, got);
-      const almost = !correct && isPronunciationAlmost(expected, got);
-      return {
-        correct,
-        almost,
-        pronunciationScore: score,
-        xpEarned: awardXP(correct, 0),
-        correctAnswer: question.targetRomanized,
-        explanation: toLearnerTip(question.explanation),
-      };
-    }
     case 'translation': {
       const correct = Boolean(input.pairsDone);
       return {
@@ -195,7 +174,7 @@ function maybeInjectAdaptive(
 
   const pick = getQuestionBank().pickAdaptiveForConcept(weak, session.askedBankIds, [
     'blanks',
-    'sentence',
+    'translation',
     'theory',
   ]);
   if (!pick) return session;
@@ -238,7 +217,6 @@ export function submitCoreAnswer(
   input: {
     selectedAnswer?: string | null;
     sentenceWords?: string[];
-    pronunciationInput?: string;
     pairsDone?: boolean;
     spotIndex?: number | null;
   }

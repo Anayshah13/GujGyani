@@ -17,7 +17,6 @@ import { TheoryQuestionRenderer } from '@/components/quiz/MultipleChoiceQuestion
 import { FillBlankRenderer } from '@/components/quiz/FillBlankQuestion';
 import { MatchPairsRenderer } from '@/components/quiz/MatchPairsQuestion';
 import { SentenceOrderRenderer } from '@/components/quiz/SentenceOrderQuestion';
-import { PronunciationRenderer } from '@/components/quiz/PronunciationQuestion';
 import { ListenChoiceRenderer } from '@/components/quiz/ListenChoiceQuestion';
 import { OddOneOutRenderer } from '@/components/quiz/OddOneOutQuestion';
 import { SpotErrorRenderer } from '@/components/quiz/SpotErrorQuestion';
@@ -39,7 +38,6 @@ import type {
   BlanksQuestion,
   ListenChoiceQuestion,
   OddOneOutQuestion,
-  PronunciationQuestion,
   SentenceQuestion,
   SpotErrorQuestion,
   TheoryQuestion,
@@ -65,7 +63,6 @@ export function CoreLessonRunner({ lesson }: Props) {
   const [session, setSession] = useState<CoreSessionState>(() => createCoreSession(lesson));
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [pronunciationInput, setPronunciationInput] = useState('');
   const [sentenceWords, setSentenceWords] = useState<string[]>([]);
   const [pairsDone, setPairsDone] = useState(false);
   const [spotIndex, setSpotIndex] = useState<number | null>(null);
@@ -83,7 +80,6 @@ export function CoreLessonRunner({ lesson }: Props) {
   const resetAnswerState = useCallback(() => {
     setSelectedIndex(null);
     setSelectedAnswer(null);
-    setPronunciationInput('');
     setSentenceWords([]);
     setPairsDone(false);
     setSpotIndex(null);
@@ -105,14 +101,12 @@ export function CoreLessonRunner({ lesson }: Props) {
         return spotIndex !== null;
       case 'sentence':
         return sentenceWords.length === current.question.correctOrder.length;
-      case 'pronunciation':
-        return pronunciationInput.trim().length > 0;
       case 'translation':
         return pairsDone;
       default:
         return false;
     }
-  }, [current, selectedAnswer, sentenceWords, pronunciationInput, pairsDone, spotIndex]);
+  }, [current, selectedAnswer, sentenceWords, pairsDone, spotIndex]);
 
   const handleCheck = useCallback(() => {
     if (!current) return;
@@ -123,7 +117,6 @@ export function CoreLessonRunner({ lesson }: Props) {
     const next = submitCoreAnswer(session, {
       selectedAnswer,
       sentenceWords,
-      pronunciationInput,
       pairsDone,
       spotIndex,
     });
@@ -131,7 +124,7 @@ export function CoreLessonRunner({ lesson }: Props) {
       recordQuestionResult(next.lastResult.correct);
     }
     setSession(next);
-  }, [current, session, selectedAnswer, sentenceWords, pronunciationInput, pairsDone, spotIndex]);
+  }, [current, session, selectedAnswer, sentenceWords, pairsDone, spotIndex]);
 
   const handleContinue = useCallback(() => {
     setSession((s) => advanceCoreSession(s));
@@ -264,14 +257,6 @@ export function CoreLessonRunner({ lesson }: Props) {
                 question={current.question as TranslationQuestion}
                 revealed={session.phase === 'feedback'}
                 onComplete={() => setPairsDone(true)}
-              />
-            ) : null}
-            {current.question.type === 'pronunciation' ? (
-              <PronunciationRenderer
-                question={current.question as PronunciationQuestion}
-                userInput={pronunciationInput}
-                revealed={session.phase === 'feedback'}
-                onChangeText={setPronunciationInput}
               />
             ) : null}
             {current.question.type === 'listen_choice' ? (

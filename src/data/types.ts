@@ -19,16 +19,6 @@ export interface TheoryQuestion {
   explanation: string;
 }
 
-export interface PronunciationQuestion {
-  id: string;
-  level: number;
-  type: 'pronunciation';
-  question: string;
-  gujaratiText: string;
-  targetRomanized: string;
-  explanation: string;
-}
-
 /**
  * Listen → arrange word chips.
  * `gujaratiText` is TTS only (never shown as the assembled answer).
@@ -126,7 +116,6 @@ export interface SpotErrorQuestion {
 
 export type Question =
   | TheoryQuestion
-  | PronunciationQuestion
   | SentenceQuestion
   | TranslationQuestion
   | BlanksQuestion

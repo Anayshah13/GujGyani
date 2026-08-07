@@ -1,8 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { LessonNode, type PathAlign } from '@/components/LessonNode';
 import type { LevelStatus } from '@/data/progressStore';
-import { Colors, Radii, Spacing } from '@/constants/theme';
+import { Colors, Spacing } from '@/constants/theme';
 
 export type PathItem = {
   id: string;
@@ -19,51 +20,62 @@ type Props = {
   items: PathItem[];
 };
 
+const SEG_H = 10;
+const WAVE_AMP = 5;
+const WAVE_STEP = 0.42;
+
 function alignForIndex(index: number): PathAlign {
   return index % 2 === 0 ? 'left' : 'right';
 }
 
-function PathConnector({ from, to }: { from: PathAlign; to: PathAlign }) {
-  const slash = from === 'left' && to === 'right';
-  const backslash = from === 'right' && to === 'left';
+/** Continuous vertical spine with a soft sine oscillation. */
+function PathSpine({ height }: { height: number }) {
+  if (height < 8) return null;
+  const count = Math.ceil(height / (SEG_H * 0.55));
 
   return (
-    <View style={styles.connectorSlot}>
-      <View
-        style={[
-          styles.diagonal,
-          slash && styles.slash,
-          backslash && styles.backslash,
-          from === to && from === 'left' && styles.straightLeft,
-          from === to && from === 'right' && styles.straightRight,
-        ]}
-      />
-      <View
-        style={[
-          styles.bead,
-          slash && styles.beadMid,
-          backslash && styles.beadMid,
-          from === to && from === 'left' && styles.beadLeft,
-          from === to && from === 'right' && styles.beadRight,
-        ]}
-      />
+    <View style={styles.spine} pointerEvents="none">
+      {Array.from({ length: count }, (_, i) => {
+        const y = i * SEG_H * 0.55;
+        const x = Math.sin(i * WAVE_STEP) * WAVE_AMP;
+        return (
+          <View
+            key={i}
+            style={[
+              styles.spineSeg,
+              {
+                top: y,
+                transform: [{ translateX: x }],
+              },
+            ]}
+          />
+        );
+      })}
     </View>
   );
 }
 
 /**
- * Left ↔ right zigzag path — stones sit on the edges, never centered.
+ * Alternating left/right stones along one continuous center path line.
  */
 export function LessonPath({ items }: Props) {
+  const [height, setHeight] = useState(0);
+
+  const onLayout = (e: LayoutChangeEvent) => {
+    const next = Math.round(e.nativeEvent.layout.height);
+    if (next !== height) setHeight(next);
+  };
+
   return (
-    <View style={styles.path}>
+    <View style={styles.path} onLayout={onLayout}>
+      <PathSpine height={height} />
+
       {items.map((item, index) => {
         const align = alignForIndex(index);
-        const nextAlign = index < items.length - 1 ? alignForIndex(index + 1) : align;
         const isLast = index === items.length - 1;
 
         return (
-          <View key={item.id} style={styles.segment}>
+          <View key={item.id} style={[styles.segment, !isLast && styles.segmentGap]}>
             <LessonNode
               level={{
                 level: item.level,
@@ -74,10 +86,8 @@ export function LessonPath({ items }: Props) {
               align={align}
               variant={item.variant ?? 'lesson'}
               badgeLabel={item.badgeLabel}
-              isLast={isLast}
               onPress={item.onPress}
             />
-            {!isLast ? <PathConnector from={align} to={nextAlign} /> : null}
           </View>
         );
       })}
@@ -88,68 +98,30 @@ export function LessonPath({ items }: Props) {
 const styles = StyleSheet.create({
   path: {
     position: 'relative',
-    paddingVertical: Spacing.sm,
+    paddingVertical: Spacing.md,
     minHeight: 80,
+  },
+  spine: {
+    position: 'absolute',
+    left: '50%',
+    marginLeft: -2,
+    top: Spacing.md,
+    bottom: Spacing.md,
+    width: 4,
+  },
+  spineSeg: {
+    position: 'absolute',
+    left: 0,
+    width: 4,
+    height: SEG_H,
+    borderRadius: 2,
+    backgroundColor: Colors.pathLine,
   },
   segment: {
     width: '100%',
+    zIndex: 1,
   },
-  connectorSlot: {
-    height: 36,
-    marginVertical: 0,
-    justifyContent: 'center',
-  },
-  diagonal: {
-    position: 'absolute',
-    width: 4,
-    height: 42,
-    borderRadius: Radii.sm,
-    backgroundColor: Colors.pathLine,
-    alignSelf: 'center',
-    left: '50%',
-    marginLeft: -2,
-  },
-  slash: {
-    transform: [{ rotate: '32deg' }, { translateX: 4 }],
-  },
-  backslash: {
-    transform: [{ rotate: '-32deg' }, { translateX: -4 }],
-  },
-  straightLeft: {
-    left: '18%',
-    marginLeft: 0,
-    height: 28,
-    transform: [],
-  },
-  straightRight: {
-    left: 'auto',
-    right: '18%',
-    marginLeft: 0,
-    height: 28,
-    transform: [],
-  },
-  bead: {
-    position: 'absolute',
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: Colors.kesar,
-    borderWidth: 2,
-    borderColor: Colors.white,
-    top: '50%',
-    marginTop: -5,
-  },
-  beadMid: {
-    left: '50%',
-    marginLeft: -5,
-  },
-  beadLeft: {
-    left: '18%',
-    marginLeft: -5,
-  },
-  beadRight: {
-    left: 'auto',
-    right: '18%',
-    marginRight: -5,
+  segmentGap: {
+    marginBottom: Spacing.xl,
   },
 });

@@ -1,7 +1,6 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { SpeakButton } from '@/components/SpeakButton';
 import type { TheoryQuestion } from '@/data/types';
 import { useTts } from '@/hooks/useTts';
 import { AnswerOption } from './AnswerOption';
@@ -17,19 +16,20 @@ type Props = {
 };
 
 /**
- * Show Gujarati + Hear only for recognize (stimulus) items.
- * Hide when the stimulus would reveal a Gujarati answer among the options.
+ * EN → GU (or short GU → EN) multiple choice.
+ * Never show grammar-rule walls as orange stimulus.
+ * When options are Gujarati, each option has TTS.
  */
 function theoryStimulus(question: TheoryQuestion): string | null {
   const text = question.gujaratiText?.trim();
   if (!text) return null;
-  if (!GUJARATI_RE.test(question.answer)) return text;
-
-  const parts = text.split(/\s*\/\s*/).map((p) => p.trim()).filter(Boolean);
-  const revealsAnswer = parts.some(
-    (p) => p === question.answer || question.options.includes(p)
-  );
-  return revealsAnswer ? null : text;
+  // Reject long / multi-line dumps (old "core principle" style)
+  if (text.length > 48 || text.includes('\n')) return null;
+  if (!GUJARATI_RE.test(text)) return null;
+  // Hide when options are already Gujarati (answer among options)
+  if (GUJARATI_RE.test(question.answer)) return null;
+  if (question.options.some((o) => GUJARATI_RE.test(o))) return null;
+  return text;
 }
 
 export function TheoryQuestionRenderer({
@@ -39,31 +39,36 @@ export function TheoryQuestionRenderer({
   onSelect,
 }: Props) {
   const correctIndex = question.options.indexOf(question.answer);
-  const { speak, status: ttsStatus, error: ttsError } = useTts();
+  const { speak, isBusy: ttsBusy, error: ttsError } = useTts();
+  const [speakingLabel, setSpeakingLabel] = useState<string | null>(null);
   const stimulus = useMemo(() => theoryStimulus(question), [question]);
+  const optionsAreGujarati = useMemo(
+    () => question.options.some((o) => GUJARATI_RE.test(o)),
+    [question.options]
+  );
 
-  const handleListen = useCallback(() => {
-    if (!stimulus) return;
-    void speak(stimulus, 'gu');
-  }, [stimulus, speak]);
+  const handleSpeakOption = useCallback(
+    (label: string) => {
+      if (ttsBusy) return;
+      setSpeakingLabel(label);
+      void speak(label, 'gu').finally(() => setSpeakingLabel(null));
+    },
+    [speak, ttsBusy]
+  );
 
   return (
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
 
       {stimulus ? (
-        <View style={styles.listenRow}>
-          <Text style={styles.gujarati}>{stimulus}</Text>
-          <SpeakButton
-            onPress={handleListen}
-            loading={ttsStatus === 'loading'}
-            playing={ttsStatus === 'playing'}
-            label="Hear"
-          />
-        </View>
+        <Text style={styles.stimulusHint}>{stimulus}</Text>
       ) : null}
 
       {ttsError ? <Text style={styles.error}>{ttsError}</Text> : null}
+
+      {optionsAreGujarati ? (
+        <Text style={styles.hint}>Tap an answer · speaker to hear</Text>
+      ) : null}
 
       <View style={styles.options}>
         {question.options.map((option, i) => (
@@ -75,6 +80,8 @@ export function TheoryQuestionRenderer({
             correctIndex={correctIndex}
             revealed={revealed}
             onPress={(idx) => onSelect(question.options[idx])}
+            onSpeak={optionsAreGujarati ? handleSpeakOption : undefined}
+            speakBusy={ttsBusy && speakingLabel === option}
           />
         ))}
       </View>
@@ -91,15 +98,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 26,
   },
-  listenRow: {
-    gap: Spacing.md,
-    alignItems: 'flex-start',
+  stimulusHint: {
+    ...Typography.gujarati,
+    fontSize: 22,
+    color: Colors.text,
   },
-  gujarati: {
-    ...Typography.gujaratiLg,
-    color: Colors.burnt,
-    fontSize: 32,
-    flexShrink: 1,
+  hint: {
+    ...Typography.caption,
   },
   error: {
     ...Typography.caption,

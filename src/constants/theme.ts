@@ -4,12 +4,25 @@
 
 import '@/global.css';
 
-import { Platform } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 
 export const Brand = {
   name: 'GujGyani',
   mark: 'ગ',
   tagline: 'Learn Gujarati with clarity',
+} as const;
+
+/**
+ * Loaded in root layout via expo-google-fonts.
+ * Weight is baked into the family name — avoid also setting fontWeight.
+ */
+export const Fonts = {
+  display: 'Sora_800ExtraBold',
+  title: 'Sora_700Bold',
+  subtitle: 'Sora_600SemiBold',
+  body: 'Lexend_400Regular',
+  bodyMedium: 'Lexend_500Medium',
+  bodySemi: 'Lexend_600SemiBold',
 } as const;
 
 export const Colors = {
@@ -86,57 +99,59 @@ export const Radii = {
 
 export const Typography = {
   hero: {
+    fontFamily: Fonts.display,
     fontSize: 28,
-    fontWeight: '800' as const,
-    letterSpacing: -0.4,
+    letterSpacing: -0.5,
     color: Colors.text,
-  },
+  } satisfies TextStyle,
   title: {
+    fontFamily: Fonts.title,
     fontSize: 22,
-    fontWeight: '800' as const,
-    letterSpacing: -0.3,
+    letterSpacing: -0.35,
     color: Colors.text,
-  },
+  } satisfies TextStyle,
   subtitle: {
+    fontFamily: Fonts.subtitle,
     fontSize: 17,
-    fontWeight: '700' as const,
+    letterSpacing: -0.2,
     color: Colors.text,
-  },
+  } satisfies TextStyle,
   body: {
+    fontFamily: Fonts.body,
     fontSize: 15,
-    fontWeight: '500' as const,
     color: Colors.textSecondary,
     lineHeight: 22,
-  },
+  } satisfies TextStyle,
   label: {
+    fontFamily: Fonts.bodySemi,
     fontSize: 12,
-    fontWeight: '700' as const,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase' as const,
+    letterSpacing: 0.9,
+    textTransform: 'uppercase',
     color: Colors.muted,
-  },
+  } satisfies TextStyle,
   caption: {
+    fontFamily: Fonts.bodyMedium,
     fontSize: 13,
-    fontWeight: '500' as const,
     color: Colors.muted,
-  },
+  } satisfies TextStyle,
   gujarati: {
+    fontFamily: Fonts.title,
     fontSize: 28,
-    fontWeight: '700' as const,
     color: Colors.text,
-  },
+  } satisfies TextStyle,
   gujaratiLg: {
+    fontFamily: Fonts.display,
     fontSize: 40,
-    fontWeight: '800' as const,
+    letterSpacing: -0.4,
     color: Colors.accent,
-  },
+  } satisfies TextStyle,
   brand: {
-    fontFamily: 'Sora_800ExtraBold',
+    fontFamily: Fonts.display,
     fontSize: 22,
     letterSpacing: -0.6,
     color: Colors.accentDeep,
-  },
-};
+  } satisfies TextStyle,
+} as const;
 
 export const Shadows = {
   soft: Platform.select({

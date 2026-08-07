@@ -12,7 +12,7 @@ import Animated, {
 
 import { Icon } from '@/components/Icon';
 import type { LevelStatus } from '@/data/progressStore';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { Colors, Fonts, Radii, Shadows, Spacing } from '@/constants/theme';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -28,7 +28,6 @@ type LevelDisplay = {
 
 type LevelNodeProps = {
   level: LevelDisplay;
-  isLast?: boolean;
   align?: PathAlign;
   variant?: 'lesson' | 'checkpoint';
   badgeLabel?: string;
@@ -41,7 +40,6 @@ const ROW_MIN = 72;
 
 export function LessonNode({
   level,
-  isLast,
   align = 'left',
   variant = 'lesson',
   badgeLabel,
@@ -101,7 +99,6 @@ export function LessonNode({
       style={[
         styles.wrap,
         isLeft ? styles.laneLeft : styles.laneRight,
-        !isLast && styles.wrapSpaced,
         wrapStyle,
       ]}>
       <AnimatedPressable
@@ -187,16 +184,13 @@ const styles = StyleSheet.create({
   wrap: {
     width: '78%',
   },
-  wrapSpaced: {
-    marginBottom: Spacing.xs,
-  },
   laneLeft: {
     alignSelf: 'flex-start',
-    marginLeft: Spacing.xs,
+    marginLeft: Spacing.sm,
   },
   laneRight: {
     alignSelf: 'flex-end',
-    marginRight: Spacing.xs,
+    marginRight: Spacing.sm,
   },
   pressArea: {
     alignItems: 'center',
@@ -269,8 +263,8 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   stoneNumber: {
+    fontFamily: Fonts.display,
     fontSize: 22,
-    fontWeight: '800',
     color: Colors.white,
   },
   nowChip: {
@@ -290,9 +284,8 @@ const styles = StyleSheet.create({
     left: 0,
   },
   nowText: {
-    ...Typography.caption,
+    fontFamily: Fonts.bodySemi,
     color: Colors.white,
-    fontWeight: '800',
     fontSize: 10,
     letterSpacing: 0.6,
   },
@@ -315,22 +308,26 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   title: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.subtitle,
     fontSize: 15,
+    letterSpacing: -0.15,
+    color: Colors.text,
     lineHeight: 20,
   },
   titleCurrent: {
     color: Colors.accentDeep,
+    fontFamily: Fonts.title,
   },
   titleCheckpoint: {
     color: Colors.tealDeep,
+    fontFamily: Fonts.title,
   },
   titleLocked: {
     color: Colors.muted,
   },
   gujarati: {
+    fontFamily: Fonts.bodyMedium,
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.textSecondary,
   },
   gujaratiDone: {

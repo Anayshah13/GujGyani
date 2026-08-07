@@ -13,7 +13,7 @@ import {
   type AlphabetTile,
 } from '@/data/gujaratiAlphabet';
 import { useLayout } from '@/hooks/useLayout';
-import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Fonts, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 const ALPHABET_HERO = require('../../assets/images/3.png');
 
@@ -204,12 +204,14 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   close: {
-    ...Typography.body,
-    fontWeight: '700',
+    fontFamily: Fonts.bodySemi,
+    fontSize: 15,
     color: Colors.accent,
   },
   title: {
-    ...Typography.title,
+    fontFamily: Fonts.display,
+    fontSize: 26,
+    letterSpacing: -0.4,
     color: Colors.accentDeep,
   },
   subtitle: {
@@ -247,8 +249,9 @@ const styles = StyleSheet.create({
     color: Colors.tealMid,
   },
   heroTitle: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.display,
     fontSize: 20,
+    letterSpacing: -0.3,
     color: Colors.tealDeep,
     lineHeight: 26,
   },
@@ -292,8 +295,8 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   detailChar: {
+    fontFamily: Fonts.display,
     fontSize: 72,
-    fontWeight: '800',
     color: Colors.burnt,
     zIndex: 1,
     lineHeight: 84,
@@ -303,7 +306,7 @@ const styles = StyleSheet.create({
     lineHeight: 66,
   },
   detailLabel: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.title,
     color: Colors.teal,
     textAlign: 'center',
     fontSize: 22,
@@ -328,8 +331,9 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   boardTitle: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.title,
     fontSize: 16,
+    color: Colors.text,
   },
   boardMeta: {
     ...Typography.caption,
@@ -360,7 +364,7 @@ const styles = StyleSheet.create({
     opacity: 0.88,
   },
   tileChar: {
-    fontWeight: '800',
+    fontFamily: Fonts.title,
     color: Colors.text,
   },
   tileCharSelected: {

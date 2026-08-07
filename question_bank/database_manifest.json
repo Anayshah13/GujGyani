@@ -1,11 +1,12 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "target_database": "GujGyaniOffline.sqlite",
+  "runtime_source": "question_bank/GujGyaniOffline.sqlite",
   "tables": [
     {
       "name": "lessons",
       "primary_key": "lesson_id",
-      "source_file": "core/lessons.json"
+      "source_file": "data/phase3/lessons.json"
     },
     {
       "name": "grammar",
@@ -16,18 +17,18 @@
           "references": "lessons(lesson_id)"
         }
       ],
-      "source_file": "core/grammar.json"
+      "source_file": "data/phase3/grammar.json"
     },
     {
       "name": "vocabulary",
       "primary_key": "vocabulary_id",
       "foreign_keys": [
         {
-          "column": "lesson_id",
+          "column": "first_introduced_lesson_id",
           "references": "lessons(lesson_id)"
         }
       ],
-      "source_file": "core/vocabulary.json"
+      "source_file": "data/phase3/vocabulary.json"
     },
     {
       "name": "questions",
@@ -59,6 +60,28 @@
         "question_bank/lesson_003/traceability.json",
         "question_bank/lesson_004/traceability.json",
         "question_bank/lesson_005/traceability.json"
+      ]
+    },
+    {
+      "name": "rag_chunks",
+      "primary_key": "chunk_id",
+      "source_file": "question_bank/rag_chunks.json"
+    },
+    {
+      "name": "retrieval_index",
+      "primary_key": "entity_id",
+      "source_file": "question_bank/retrieval_index.json"
+    },
+    {
+      "name": "app_config",
+      "primary_key": "key",
+      "source_files": [
+        "question_bank/adaptive_rules.json",
+        "question_bank/question_bank_metadata.json",
+        "question_bank/lesson_dependencies.json",
+        "question_bank/knowledge_graph.json",
+        "question_bank/validation_question_bank.json",
+        "question_bank/database_manifest.json"
       ]
     }
   ]

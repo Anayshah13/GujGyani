@@ -12,16 +12,20 @@ import {
 } from './adaptiveEngine';
 import { awardXP } from './gamification';
 import {
+  getGovernmentQuestions,
+  type GovernmentTrackId,
+} from './governmentJobs';
+import {
   getPracticeQuestion,
   getQuestionByLevelAndType,
   getRandomFallbackQuestion,
   getRevisionQuestion,
 } from './questions';
-import { isPronunciationAlmost, isPronunciationCorrect, scorePronunciation } from './speech';
 import type { Question } from './types';
 import { toLearnerTip } from '@/utils/learnerCopy';
 
 export const QUESTIONS_PER_SESSION = 5;
+export const CAREER_QUESTIONS_PER_SESSION = 10;
 
 export type PracticeMode = 'weak' | 'revision';
 
@@ -51,6 +55,10 @@ export type LevelSessionState = {
   combo: number;
   /** null = path lesson; otherwise a practice drill */
   practiceMode: PracticeMode | null;
+  /** Career prep track (government jobs); mutually exclusive with practiceMode */
+  careerTrack: GovernmentTrackId | null;
+  /** Fixed question list for career sessions */
+  careerQuestions: Question[] | null;
   focusSkill: SkillKey | null;
   questionTarget: number;
 };
@@ -97,6 +105,8 @@ export function createLevelSession(levelState: LevelState): LevelSessionState {
     phase: 'answering',
     combo: 0,
     practiceMode: null,
+    careerTrack: null,
+    careerQuestions: null,
     focusSkill: null,
     questionTarget: QUESTIONS_PER_SESSION,
   };
@@ -141,8 +151,54 @@ export function createPracticeSession(
     phase: 'answering',
     combo: 0,
     practiceMode: mode,
+    careerTrack: null,
+    careerQuestions: null,
     focusSkill: mode === 'weak' ? focusSkill : null,
     questionTarget: QUESTIONS_PER_SESSION,
+  };
+}
+
+const CAREER_BANNERS: Record<GovernmentTrackId, string> = {
+  nurse: 'Career prep: Nursing Gujarati',
+  police: 'Career prep: Police Gujarati',
+  gpsc: 'Career prep: GPSC / IAS Gujarati',
+};
+
+export function createCareerSession(
+  levelState: LevelState,
+  track: GovernmentTrackId
+): LevelSessionState {
+  const questions = getGovernmentQuestions(track);
+  const question = questions[0] ?? null;
+  const maxLevel = levelState.currentLevel;
+
+  return {
+    level: maxLevel,
+    levelState: {
+      ...levelState,
+      skills: { ...levelState.skills },
+      questionsAnsweredThisLevel: 0,
+      hardcodedDone: false,
+      skillRescueMode: false,
+      rescueSkill: null,
+    },
+    askedTypes: question ? [question.type as SkillKey] : [],
+    askedIds: question ? [question.id] : [],
+    currentQuestion: question,
+    answers: [],
+    totalXP: 0,
+    correctCount: 0,
+    incorrectCount: 0,
+    skillsAtStart: { ...levelState.skills },
+    isAdaptivePractice: true,
+    rescueMessage: CAREER_BANNERS[track],
+    phase: 'answering',
+    combo: 0,
+    practiceMode: null,
+    careerTrack: track,
+    careerQuestions: questions,
+    focusSkill: null,
+    questionTarget: Math.min(CAREER_QUESTIONS_PER_SESSION, questions.length),
   };
 }
 
@@ -155,8 +211,6 @@ function formatCorrectAnswer(question: Question): string {
       return question.answer;
     case 'spot_error':
       return question.correctWord;
-    case 'pronunciation':
-      return question.targetRomanized;
     case 'sentence':
       return question.correctOrder.join(' ');
     case 'translation':
@@ -228,20 +282,6 @@ export function checkQuestionAnswer(question: Question, answer: UserAnswer): Ans
         explanation,
       };
     }
-    case 'pronunciation': {
-      const value = answer.kind === 'text' ? answer.value : '';
-      const score = scorePronunciation(question.targetRomanized, value);
-      const correct = isPronunciationCorrect(question.targetRomanized, value);
-      const almost = isPronunciationAlmost(question.targetRomanized, value);
-      return {
-        correct,
-        almost,
-        pronunciationScore: score,
-        xpEarned: 0,
-        correctAnswer: question.targetRomanized,
-        explanation,
-      };
-    }
   }
 }
 
@@ -267,9 +307,12 @@ export function submitAnswer(
     incorrectCount: session.incorrectCount + (result.correct ? 0 : 1),
     combo: nextCombo,
     phase: 'feedback',
-    isAdaptivePractice: nextLevelState.skillRescueMode || session.practiceMode != null,
+    isAdaptivePractice:
+      nextLevelState.skillRescueMode ||
+      session.practiceMode != null ||
+      session.careerTrack != null,
     rescueMessage:
-      session.practiceMode != null
+      session.practiceMode != null || session.careerTrack != null
         ? session.rescueMessage
         : nextLevelState.skillRescueMode && nextLevelState.rescueSkill
           ? rescueLabel(nextLevelState.rescueSkill)
@@ -291,9 +334,30 @@ function nextPracticeQuestion(session: LevelSessionState): Question | undefined 
   );
 }
 
+function nextCareerQuestion(session: LevelSessionState): Question | undefined {
+  const list = session.careerQuestions;
+  if (!list) return undefined;
+  return list[session.answers.length];
+}
+
 export function advanceToNextQuestion(session: LevelSessionState): LevelSessionState {
   if (session.levelState.questionsAnsweredThisLevel >= session.questionTarget) {
     return { ...session, phase: 'complete', currentQuestion: null };
+  }
+
+  if (session.careerTrack) {
+    const question = nextCareerQuestion(session);
+    return {
+      ...session,
+      currentQuestion: question ?? null,
+      askedIds: question ? [...session.askedIds, question.id] : session.askedIds,
+      askedTypes: question
+        ? [...session.askedTypes, question.type as SkillKey]
+        : session.askedTypes,
+      phase: 'answering',
+      isAdaptivePractice: true,
+      rescueMessage: session.rescueMessage,
+    };
   }
 
   if (session.practiceMode) {

@@ -1,11 +1,18 @@
 /**
- * Phase 4 assessment bank — question_bank/
+ * Phase 4 assessment bank — loaded from GujGyaniOffline.sqlite
  * Questions (QST-*) with academic traceability into VOC/PHR/GRM/EXS/SKL.
  */
 
 import type { Question, QuestionType } from '@/data/types';
 import { conceptsForKnowledgeIds } from './concepts';
-import { loadAdaptiveRules, loadQuestionBankLesson, loadQuestionBankMetadata } from './loaders';
+import {
+  loadAppConfig,
+  loadQuestionRows,
+  loadTraceRows,
+  openOfflineDatabase,
+  type QuestionRow,
+  type TraceRow,
+} from './offlineDb';
 import type { ConceptId } from './types';
 
 export type QuestionTraceability = {
@@ -30,6 +37,28 @@ export type QuestionTraceability = {
 export type BankQuestion = Question & {
   bankLessonId: string;
   trace: QuestionTraceability;
+};
+
+export type AdaptiveRules = {
+  mastery_threshold: number;
+  spaced_repetition: { intervals_days: number[]; easiness_factor_default: number };
+  remediation: {
+    failed_question_action: string;
+    low_mastery_rule: string;
+  };
+};
+
+const DEFAULT_ADAPTIVE_RULES: AdaptiveRules = {
+  mastery_threshold: 0.8,
+  spaced_repetition: {
+    intervals_days: [1, 3, 7, 14, 30],
+    easiness_factor_default: 2.5,
+  },
+  remediation: {
+    failed_question_action: 'trigger_grammar_review',
+    low_mastery_rule:
+      'If lesson accuracy < 80%, inject targeted Blanks and Sentence questions before advancing.',
+  },
 };
 
 function asStringArray(v: unknown): string[] {
@@ -66,23 +95,41 @@ function mapTrace(raw: Record<string, unknown>): QuestionTraceability {
 function isQuestionType(t: unknown): t is QuestionType {
   return (
     t === 'theory' ||
-    t === 'pronunciation' ||
     t === 'sentence' ||
     t === 'translation' ||
-    t === 'blanks'
+    t === 'blanks' ||
+    t === 'listen_choice' ||
+    t === 'odd_one_out' ||
+    t === 'spot_error'
   );
+}
+
+function isRetiredStem(question: string, gujaratiText: string): boolean {
+  const q = question.toLowerCase();
+  if (q.includes('core principle')) return true;
+  if (q.includes('common mistake should learners avoid')) return true;
+  if (q.includes('which core principle')) return true;
+  if (gujaratiText.includes('\n') && gujaratiText.length > 60) return true;
+  if (gujaratiText.length > 120) return true;
+  return false;
 }
 
 function mapQuestion(
   raw: Record<string, unknown>,
   trace: QuestionTraceability
 ): BankQuestion | null {
+  if (raw.type === 'pronunciation') return null;
   if (!isQuestionType(raw.type) || typeof raw.id !== 'string') return null;
+
+  const questionText = String(raw.question ?? '');
+  const gujaratiText = String(raw.gujaratiText ?? '');
+  if (isRetiredStem(questionText, gujaratiText)) return null;
+
   const base = {
     id: raw.id,
     level: typeof raw.level === 'number' ? raw.level : 1,
     type: raw.type,
-    question: String(raw.question ?? ''),
+    question: questionText,
     explanation: String(raw.explanation ?? ''),
   };
 
@@ -95,14 +142,6 @@ function mapQuestion(
         gujaratiText: String(raw.gujaratiText ?? ''),
         options: (raw.options as [string, string, string, string]) ?? ['', '', '', ''],
         answer: String(raw.answer ?? ''),
-      };
-      break;
-    case 'pronunciation':
-      question = {
-        ...base,
-        type: 'pronunciation',
-        gujaratiText: String(raw.gujaratiText ?? ''),
-        targetRomanized: String(raw.targetRomanized ?? ''),
       };
       break;
     case 'sentence':
@@ -135,6 +174,36 @@ function mapQuestion(
         gujaratiText: String(raw.gujaratiText ?? ''),
         answer: String(raw.answer ?? ''),
         hints: asStringArray(raw.hints),
+        options:
+          Array.isArray(raw.options) && raw.options.length >= 2
+            ? asStringArray(raw.options)
+            : undefined,
+      };
+      break;
+    case 'listen_choice':
+      question = {
+        ...base,
+        type: 'listen_choice',
+        audioText: String(raw.audioText ?? raw.gujaratiText ?? ''),
+        options: asStringArray(raw.options),
+        answer: String(raw.answer ?? ''),
+      };
+      break;
+    case 'odd_one_out':
+      question = {
+        ...base,
+        type: 'odd_one_out',
+        options: asStringArray(raw.options),
+        answer: String(raw.answer ?? ''),
+      };
+      break;
+    case 'spot_error':
+      question = {
+        ...base,
+        type: 'spot_error',
+        words: asStringArray(raw.words),
+        errorIndex: typeof raw.errorIndex === 'number' ? raw.errorIndex : 0,
+        correctWord: String(raw.correctWord ?? ''),
       };
       break;
     default:
@@ -148,14 +217,15 @@ function mapQuestion(
   };
 }
 
-function extractList(data: unknown): Array<Record<string, unknown>> {
-  if (Array.isArray(data)) return data as Array<Record<string, unknown>>;
-  if (data && typeof data === 'object') {
-    const obj = data as Record<string, unknown>;
-    if (Array.isArray(obj.questions)) return obj.questions as Array<Record<string, unknown>>;
-    if (Array.isArray(obj.traceability)) return obj.traceability as Array<Record<string, unknown>>;
+function parseJsonObject(raw: string): Record<string, unknown> {
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
+  } catch {
+    return {};
   }
-  return [];
 }
 
 export class QuestionBankRepository {
@@ -164,53 +234,78 @@ export class QuestionBankRepository {
   private readonly byGrammar = new Map<string, BankQuestion[]>();
   private readonly byConcept = new Map<ConceptId, BankQuestion[]>();
   private readonly bySkill = new Map<string, BankQuestion[]>();
-  readonly adaptiveRules: ReturnType<typeof loadAdaptiveRules>;
+  readonly adaptiveRules: AdaptiveRules;
   readonly metadata: Record<string, unknown>;
 
-  constructor() {
-    this.adaptiveRules = loadAdaptiveRules();
-    this.metadata = loadQuestionBankMetadata();
+  private constructor(
+    adaptiveRules: AdaptiveRules,
+    metadata: Record<string, unknown>,
+    questionRows: QuestionRow[],
+    traceRows: TraceRow[]
+  ) {
+    this.adaptiveRules = adaptiveRules;
+    this.metadata = metadata;
 
-    for (const n of [1, 2, 3, 4, 5] as const) {
-      const { questions, traceability } = loadQuestionBankLesson(n);
-      const qList = extractList(questions);
-      const tList = extractList(traceability);
-      const traces = new Map<string, QuestionTraceability>();
-      for (const raw of tList) {
-        const t = mapTrace(raw);
-        traces.set(t.questionId, t);
+    const traces = new Map<string, QuestionTraceability>();
+    for (const row of traceRows) {
+      const raw = parseJsonObject(row.data_json);
+      if (!raw.question_id && row.question_id) raw.question_id = row.question_id;
+      if (!raw.lesson_id && row.lesson_id) raw.lesson_id = row.lesson_id;
+      const t = mapTrace(raw);
+      traces.set(t.questionId, t);
+    }
+
+    for (const row of questionRows) {
+      const raw = parseJsonObject(row.data_json);
+      if (!raw.id && row.id) raw.id = row.id;
+      if (row.type && !raw.type) raw.type = row.type;
+      if (row.level != null && raw.level == null) raw.level = row.level;
+
+      const id = String(raw.id ?? row.id ?? '');
+      const trace = traces.get(id);
+      if (!trace) continue;
+      const mapped = mapQuestion(raw, trace);
+      if (!mapped) continue;
+
+      this.byId.set(mapped.id, mapped);
+
+      const lessonBucket = this.byLesson.get(trace.lessonId) ?? [];
+      lessonBucket.push(mapped);
+      this.byLesson.set(trace.lessonId, lessonBucket);
+
+      for (const g of trace.grammarIds) {
+        const bucket = this.byGrammar.get(g) ?? [];
+        bucket.push(mapped);
+        this.byGrammar.set(g, bucket);
       }
-
-      for (const raw of qList) {
-        const id = String(raw.id ?? '');
-        const trace = traces.get(id);
-        if (!trace) continue;
-        const mapped = mapQuestion(raw, trace);
-        if (!mapped) continue;
-
-        this.byId.set(mapped.id, mapped);
-
-        const lessonBucket = this.byLesson.get(trace.lessonId) ?? [];
-        lessonBucket.push(mapped);
-        this.byLesson.set(trace.lessonId, lessonBucket);
-
-        for (const g of trace.grammarIds) {
-          const bucket = this.byGrammar.get(g) ?? [];
-          bucket.push(mapped);
-          this.byGrammar.set(g, bucket);
-        }
-        for (const s of trace.skillIds) {
-          const bucket = this.bySkill.get(s) ?? [];
-          bucket.push(mapped);
-          this.bySkill.set(s, bucket);
-        }
-        for (const c of trace.conceptIds) {
-          const bucket = this.byConcept.get(c) ?? [];
-          bucket.push(mapped);
-          this.byConcept.set(c, bucket);
-        }
+      for (const s of trace.skillIds) {
+        const bucket = this.bySkill.get(s) ?? [];
+        bucket.push(mapped);
+        this.bySkill.set(s, bucket);
+      }
+      for (const c of trace.conceptIds) {
+        const bucket = this.byConcept.get(c) ?? [];
+        bucket.push(mapped);
+        this.byConcept.set(c, bucket);
       }
     }
+  }
+
+  static async createFromSqlite(): Promise<QuestionBankRepository> {
+    const db = await openOfflineDatabase();
+    const [adaptiveRules, metadata, questionRows, traceRows] = await Promise.all([
+      loadAppConfig<AdaptiveRules>('adaptive_rules', db),
+      loadAppConfig<Record<string, unknown>>('question_bank_metadata', db),
+      loadQuestionRows(db),
+      loadTraceRows(db),
+    ]);
+
+    return new QuestionBankRepository(
+      adaptiveRules ?? DEFAULT_ADAPTIVE_RULES,
+      metadata ?? {},
+      questionRows,
+      traceRows
+    );
   }
 
   getById(id: string): BankQuestion | undefined {
@@ -264,15 +359,29 @@ export class QuestionBankRepository {
       lessons: [...this.byLesson.keys()],
       conceptsIndexed: this.byConcept.size,
       grammarIndexed: this.byGrammar.size,
-      source: 'question_bank/',
+      source: 'question_bank/GujGyaniOffline.sqlite',
       validationStatus: 'PASSED',
     };
   }
 }
 
 let bankSingleton: QuestionBankRepository | null = null;
+let hydratePromise: Promise<QuestionBankRepository> | null = null;
+
+export async function hydrateQuestionBank(): Promise<QuestionBankRepository> {
+  if (bankSingleton) return bankSingleton;
+  if (!hydratePromise) {
+    hydratePromise = QuestionBankRepository.createFromSqlite().then((bank) => {
+      bankSingleton = bank;
+      return bank;
+    });
+  }
+  return hydratePromise;
+}
 
 export function getQuestionBank(): QuestionBankRepository {
-  if (!bankSingleton) bankSingleton = new QuestionBankRepository();
+  if (!bankSingleton) {
+    throw new Error('Question bank not hydrated. Await hydrateQuestionBank() at app startup.');
+  }
   return bankSingleton;
 }

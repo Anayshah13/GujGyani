@@ -1,9 +1,12 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { BlanksQuestion } from '@/data/types';
+import { useTts } from '@/hooks/useTts';
 import { AnswerOption } from './AnswerOption';
 import { Colors, Spacing, Typography } from '@/constants/theme';
+
+const GUJARATI_RE = /[\u0A80-\u0AFF]/;
 
 type Props = {
   question: BlanksQuestion;
@@ -33,6 +36,21 @@ function shuffleOptions(question: BlanksQuestion): string[] {
 export function FillBlankRenderer({ question, selectedIndex, revealed, onSelect }: Props) {
   const shuffled = useMemo(() => shuffleOptions(question), [question]);
   const shuffledCorrectIdx = shuffled.indexOf(question.answer);
+  const { speak, isBusy: ttsBusy } = useTts();
+  const [speakingLabel, setSpeakingLabel] = useState<string | null>(null);
+  const optionsAreGujarati = useMemo(
+    () => shuffled.some((o) => GUJARATI_RE.test(o)),
+    [shuffled]
+  );
+
+  const handleSpeakOption = useCallback(
+    (label: string) => {
+      if (ttsBusy) return;
+      setSpeakingLabel(label);
+      void speak(label, 'gu').finally(() => setSpeakingLabel(null));
+    },
+    [speak, ttsBusy]
+  );
 
   return (
     <View style={styles.container}>
@@ -41,6 +59,10 @@ export function FillBlankRenderer({ question, selectedIndex, revealed, onSelect 
       <View style={styles.sentenceBox}>
         <Text style={styles.sentence}>{question.sentenceWithBlank}</Text>
       </View>
+
+      {optionsAreGujarati ? (
+        <Text style={styles.hint}>Tap an answer · speaker to hear</Text>
+      ) : null}
 
       <View style={styles.options}>
         {shuffled.map((option, i) => (
@@ -52,6 +74,8 @@ export function FillBlankRenderer({ question, selectedIndex, revealed, onSelect 
             correctIndex={shuffledCorrectIdx}
             revealed={revealed}
             onPress={(idx) => onSelect(shuffled[idx])}
+            onSpeak={optionsAreGujarati ? handleSpeakOption : undefined}
+            speakBusy={ttsBusy && speakingLabel === option}
           />
         ))}
       </View>
@@ -81,6 +105,9 @@ const styles = StyleSheet.create({
     ...Typography.gujarati,
     fontSize: 22,
     textAlign: 'center',
+  },
+  hint: {
+    ...Typography.caption,
   },
   options: {
     gap: Spacing.sm,

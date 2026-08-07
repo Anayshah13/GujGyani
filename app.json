@@ -40,7 +40,8 @@
         {
           "microphonePermission": "Allow GujGyani to use the microphone for speaking practice."
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true

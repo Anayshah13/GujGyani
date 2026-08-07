@@ -7,6 +7,7 @@ and comprehensive validation reports. Guaranteed ZERO duplicates and ZERO leakag
 
 import json
 import os
+import re
 import sys
 import random
 
@@ -113,352 +114,186 @@ for lesson_idx, lid in enumerate(lesson_ids, start=1):
     lesson_traceability = []
 
     # -------------------------------------------------------------
-    # 1. THEORY QUESTIONS (15 per lesson)
+    # 1. EN → GU multiple choice (16 per lesson)
+    # English prompt, 4 Gujarati options. No orange stimulus / no
+    # "core principle" grammar-rule dumps.
     # -------------------------------------------------------------
     theory_qs = []
-    
-    # 1.1 Grammar concept rules (1 per grammar concept)
-    for g in curr_grammar:
-        if len(theory_qs) >= 15:
+
+    def make_theory(q_obj, trace_obj):
+        theory_qs.append((q_obj, trace_obj))
+
+    en_gu_pool = []
+    for ex in curr_examples:
+        gu = (ex.get('gujarati') or '').strip()
+        en = (ex.get('english') or '').strip()
+        if gu and en:
+            en_gu_pool.append({
+                'gujarati': gu,
+                'english': en,
+                'example_id': ex.get('example_id'),
+                'vocabulary_id': None,
+                'source_reference': ex.get('source_reference', f"Lesson {lesson_num}"),
+            })
+    for v in curr_vocab:
+        gu = (v.get('gujarati') or '').strip()
+        en = (v.get('english') or '').strip()
+        if gu and en:
+            en_gu_pool.append({
+                'gujarati': gu,
+                'english': en,
+                'example_id': None,
+                'vocabulary_id': v.get('vocabulary_id'),
+                'source_reference': v.get('source_reference', f"Lesson {lesson_num} Vocab"),
+            })
+    for p in curr_phrases:
+        gu = (p.get('gujarati') or '').strip()
+        en = (p.get('english') or '').strip()
+        if gu and en:
+            en_gu_pool.append({
+                'gujarati': gu,
+                'english': en,
+                'example_id': None,
+                'vocabulary_id': None,
+                'source_reference': p.get('source_reference', f"Lesson {lesson_num}"),
+            })
+
+    seen_en = set()
+    for item in en_gu_pool:
+        if len(theory_qs) >= 16:
             break
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-        
-        correct_ans = g.get('learning_objective', g['title'])
-        distractors = [other_g.get('learning_objective', other_g['title']) 
-                       for other_g in avail_grammar if other_g['grammar_id'] != g['grammar_id']]
+        eng = item['english']
+        guj = item['gujarati']
+        if eng.lower() in seen_en:
+            continue
+        # Distractors: other Gujarati lines from the same lesson pool
+        distractors = []
+        for other in en_gu_pool:
+            cand = other['gujarati']
+            if cand != guj and cand not in distractors:
+                distractors.append(cand)
+            if len(distractors) >= 3:
+                break
         if len(distractors) < 3:
-            distractors += [
-                "Word order is always Subject-Verb-Object in all tenses.",
-                "Adjectives never change their form regardless of gender.",
-                "Copula verbs are omitted in positive present tense statements."
-            ]
-        distractors = list(dict.fromkeys(distractors))[:3]
-        opts = [correct_ans] + distractors
+            continue
+        distractors = distractors[:3]
+        qid = f"QST-{global_q_counter:04d}"
+        global_q_counter += 1
+        opts = [guj] + distractors
         rng = random.Random(qid)
         rng.shuffle(opts)
-
-        expl = f"Grammar Rule: {g.get('grammar_rule', g['explanation'])}\n\nExplanation: {g['explanation']}"
-        q_obj = {
+        make_theory({
             "id": qid,
             "level": lesson_num,
             "type": "theory",
-            "question": f"Which core principle defines the grammar rule for: '{g['title']}'?",
-            "gujaratiText": g.get('grammar_rule', g['title']),
+            "question": f"How do you say this in Gujarati?\n“{eng}”",
+            "gujaratiText": "",
             "options": [opts[0], opts[1], opts[2], opts[3]],
-            "answer": correct_ans,
-            "explanation": expl
-        }
-        theory_qs.append((q_obj, {
-            "question_id": qid,
-            "lesson_id": lid,
-            "grammar_ids": [g['grammar_id']],
-            "vocabulary_ids": g.get('related_vocabulary', [])[:3],
-            "example_ids": g.get('example_ids', [])[:3],
-            "dialogue_ids": [d['dialogue_id'] for d in curr_dialogues[:1]],
-            "reading_ids": [r['reading_id'] for r in curr_reading[:1]],
-            "skill_ids": g.get('skills', ["SKL-GRAMMAR"]),
-            "learning_objectives": [g.get('learning_objective', lesson_obj['learning_objectives'][0])],
-            "difficulty": float(g.get('difficulty', lesson_num)),
-            "estimated_time": 45,
-            "cognitive_level": "Understand",
-            "hint_examples": g.get('example_ids', [])[:2],
-            "source_references": [g.get('source_reference', f"Lesson {lesson_num} Grammar")]
-        }))
-
-    # 1.2 Common mistakes in grammar (if needed to reach 15)
-    for g in curr_grammar:
-        if len(theory_qs) >= 15:
-            break
-        if not g.get('common_mistakes'):
-            continue
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-
-        mistake = g['common_mistakes'][0]
-        correct_ans = f"Avoid: {mistake}"
-        distractors = [
-            "Always change adjective endings when referring to masculine nouns.",
-            "Never use subject pronouns at the beginning of a clause.",
-            "Always place copula verbs before the subject pronoun."
-        ]
-        opts = [correct_ans] + distractors
-        rng = random.Random(qid)
-        rng.shuffle(opts)
-
-        expl = f"Common Mistake Alert for '{g['title']}': {mistake}\n\nRule: {g.get('grammar_rule', '')}"
-        q_obj = {
-            "id": qid,
-            "level": lesson_num,
-            "type": "theory",
-            "question": f"What common mistake should learners avoid when applying '{g['title']}'?",
-            "gujaratiText": g['title'],
-            "options": [opts[0], opts[1], opts[2], opts[3]],
-            "answer": correct_ans,
-            "explanation": expl
-        }
-        theory_qs.append((q_obj, {
-            "question_id": qid,
-            "lesson_id": lid,
-            "grammar_ids": [g['grammar_id']],
-            "vocabulary_ids": [],
-            "example_ids": [],
-            "dialogue_ids": [],
-            "reading_ids": [],
-            "skill_ids": ["SKL-GRAMMAR"],
-            "learning_objectives": [g.get('learning_objective', lesson_obj['learning_objectives'][0])],
-            "difficulty": float(lesson_num),
-            "estimated_time": 40,
-            "cognitive_level": "Analyze",
-            "hint_examples": [],
-            "source_references": [g.get('source_reference', f"Lesson {lesson_num}")]
-        }))
-
-    # 1.3 Vocabulary usage theory (distinct vocab items)
-    v_offset = 0
-    while len(theory_qs) < 15 and v_offset < len(curr_vocab):
-        v = curr_vocab[v_offset]
-        v_offset += 1
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-
-        correct_ans = v['english']
-        distractors = [other_v['english'] for other_v in avail_vocab if other_v['vocabulary_id'] != v['vocabulary_id']]
-        distractors = list(dict.fromkeys(distractors))[:3]
-        if len(distractors) < 3:
-            distractors += ["student", "teacher", "house"]
-            distractors = list(dict.fromkeys(distractors))[:3]
-        opts = [correct_ans] + distractors
-        rng = random.Random(qid)
-        rng.shuffle(opts)
-
-        expl = f"The Gujarati word '{v['gujarati']}' translates to '{v['english']}'."
-        if v.get('part_of_speech'):
-            expl += f" Part of Speech: {v['part_of_speech']}."
-        if v.get('usage_note'):
-            expl += f" Usage Note: {v['usage_note']}."
-
-        q_obj = {
-            "id": qid,
-            "level": lesson_num,
-            "type": "theory",
-            "question": f"What is the exact English meaning of the Gujarati vocabulary word '{v['gujarati']}'?",
-            "gujaratiText": v['gujarati'],
-            "options": [opts[0], opts[1], opts[2], opts[3]],
-            "answer": correct_ans,
-            "explanation": expl
-        }
-        theory_qs.append((q_obj, {
-            "question_id": qid,
-            "lesson_id": lid,
-            "grammar_ids": [],
-            "vocabulary_ids": [v['vocabulary_id']],
-            "example_ids": v.get('example_ids', [])[:2],
-            "dialogue_ids": [],
-            "reading_ids": [],
-            "skill_ids": ["SKL-VOCABULARY"],
-            "learning_objectives": [f"Understand meaning of '{v['gujarati']}'"],
-            "difficulty": float(lesson_num),
-            "estimated_time": 30,
-            "cognitive_level": "Remember",
-            "hint_examples": v.get('example_ids', [])[:1],
-            "source_references": [v.get('source_reference', f"Lesson {lesson_num} Vocab")]
-        }))
-
-    # -------------------------------------------------------------
-    # 2. PRONUNCIATION QUESTIONS (10 per lesson)
-    # -------------------------------------------------------------
-    pron_qs = []
-    pron_pool = curr_vocab + curr_phrases
-    for item in pron_pool:
-        if len(pron_qs) >= 10:
-            break
-        target_rom = item.get('transliteration_textbook') or item.get('transliteration_iso')
-        if not target_rom:
-            continue
-        
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-
-        ipa_str = item.get('ipa') or f"[{target_rom.lower()}]"
-        expl = f"The Gujarati word/phrase '{item['gujarati']}' is pronounced as '{target_rom}' (IPA: {ipa_str}). English meaning: '{item['english']}'."
-
-        q_obj = {
-            "id": qid,
-            "level": lesson_num,
-            "type": "pronunciation",
-            "question": f"What is the correct romanized pronunciation for the Gujarati entry '{item['gujarati']}'?",
-            "gujaratiText": item['gujarati'],
-            "targetRomanized": target_rom,
-            "explanation": expl
-        }
-        
-        v_id = item.get('vocabulary_id')
-        p_id = item.get('phrase_id')
-
-        pron_qs.append((q_obj, {
-            "question_id": qid,
-            "lesson_id": lid,
-            "grammar_ids": [],
-            "vocabulary_ids": [v_id] if v_id else [],
-            "example_ids": [],
-            "dialogue_ids": [],
-            "reading_ids": [],
-            "skill_ids": ["SKL-PRONUNCIATION"],
-            "learning_objectives": [f"Pronounce '{item['gujarati']}' accurately"],
-            "difficulty": float(lesson_num),
-            "estimated_time": 30,
-            "cognitive_level": "Remember",
-            "hint_examples": [],
-            "source_references": [item.get('source_reference', f"Lesson {lesson_num}")]
-        }))
-
-    # -------------------------------------------------------------
-    # 3. SENTENCE QUESTIONS (10 per lesson)
-    # -------------------------------------------------------------
-    sent_qs = []
-    sent_pool = curr_examples + curr_phrases
-    for s in sent_pool:
-        if len(sent_qs) >= 10:
-            break
-        text = s['gujarati'].strip()
-        cleaned_text = text.replace('?', '').replace('.', '').replace(',', '').replace('!', '')
-        words = [w.strip() for w in cleaned_text.split() if w.strip()]
-        if len(words) < 2:
-            continue
-
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-
-        correct_order = list(words)
-        shuffled_blocks = list(words)
-        rng = random.Random(qid)
-        rng.shuffle(shuffled_blocks)
-        if shuffled_blocks == correct_order and len(words) > 2:
-            shuffled_blocks = shuffled_blocks[::-1]
-
-        spoken_text = s.get('transliteration_textbook') or s.get('transliteration_iso') or " ".join(words)
-        expl = f"Correct Gujarati sentence: '{' '.join(correct_order)}'. English translation: '{s['english']}'."
-
-        q_obj = {
-            "id": qid,
-            "level": lesson_num,
-            "type": "sentence",
-            "question": f"Arrange the word blocks to form the Gujarati sentence meaning: '{s['english']}'",
-            "gujaratiText": text,
-            "spokenText": spoken_text,
-            "wordBlocks": shuffled_blocks,
-            "correctOrder": correct_order,
-            "explanation": expl
-        }
-        
-        ex_id = s.get('example_id')
-
-        sent_qs.append((q_obj, {
+            "answer": guj,
+            "explanation": f"“{eng}” = {guj}",
+        }, {
             "question_id": qid,
             "lesson_id": lid,
             "grammar_ids": [g['grammar_id'] for g in curr_grammar[:1]],
-            "vocabulary_ids": [],
-            "example_ids": [ex_id] if ex_id else [],
+            "vocabulary_ids": [item['vocabulary_id']] if item.get('vocabulary_id') else [],
+            "example_ids": [item['example_id']] if item.get('example_id') else [],
             "dialogue_ids": [],
             "reading_ids": [],
-            "skill_ids": ["SKL-GRAMMAR-SENTENCE-FORMATION", "SKL-GRAMMAR-WORD-ORDER"],
-            "learning_objectives": [f"Construct sentence: '{s['english']}'"],
+            "skill_ids": ["SKL-VOCABULARY", "SKL-TRANSLATION"],
+            "learning_objectives": [f"Produce Gujarati for: {eng}"],
             "difficulty": float(lesson_num),
-            "estimated_time": 50,
+            "estimated_time": 30,
             "cognitive_level": "Apply",
-            "hint_examples": [ex_id] if ex_id else [],
-            "source_references": [s.get('source_reference', f"Lesson {lesson_num} Examples")]
-        }))
+            "hint_examples": [item['example_id']] if item.get('example_id') else [],
+            "source_references": [item['source_reference']],
+        })
+        seen_en.add(eng.lower())
+
+    # Pronunciation + sentence-order retired from assessment bank.
+    # Slots used for EN→GU / match / blanks above.
+    pron_qs = []
+    sent_qs = []
 
     # -------------------------------------------------------------
-    # 4. TRANSLATION QUESTIONS (15 per lesson)
+    # 4. MATCH-THE-COLUMN (translation) — 17 per lesson, 3–4 pairs each
     # -------------------------------------------------------------
     trans_qs = []
-    trans_pool = curr_examples + curr_phrases
+
+    def unique_pairs(items):
+        seen = set()
+        out = []
+        for it in items:
+            gu = (it.get('gujarati') or '').strip()
+            en = (it.get('english') or '').strip()
+            if not gu or not en:
+                continue
+            # Keep short matchable entries; skip long sentences for columns
+            if len(gu.split()) > 5:
+                continue
+            sig = (gu, en)
+            if sig in seen:
+                continue
+            seen.add(sig)
+            out.append(it)
+        return out
+
+    match_pool = unique_pairs(curr_vocab) + unique_pairs(curr_phrases) + unique_pairs(curr_examples)
     pair_idx = 0
-    while len(trans_qs) < 15 and pair_idx + 1 < len(trans_pool):
-        pair1 = trans_pool[pair_idx]
-        pair2 = trans_pool[pair_idx + 1]
-        pair_idx += 2
-        
+    while len(trans_qs) < 17 and pair_idx < len(match_pool):
+        chunk = match_pool[pair_idx:pair_idx + 4]
+        pair_idx += 4
+        if len(chunk) < 3:
+            break
+
         qid = f"QST-{global_q_counter:04d}"
         global_q_counter += 1
 
-        pairs_list = [
-            {"english": pair1['english'], "gujarati": pair1['gujarati']},
-            {"english": pair2['english'], "gujarati": pair2['gujarati']}
-        ]
+        pairs_list = []
+        seen_en_pair = set()
+        for p in chunk:
+            en = p['english'].strip()
+            gu = p['gujarati'].strip()
+            if en in seen_en_pair:
+                continue
+            seen_en_pair.add(en)
+            pairs_list.append({"english": en, "gujarati": gu})
+        if len(pairs_list) < 3:
+            continue
+        pairs_list = pairs_list[:4]
 
-        expl = f"Translation Pairs:\n- '{pair1['english']}' <-> '{pair1['gujarati']}'\n- '{pair2['english']}' <-> '{pair2['gujarati']}'."
-
+        label = ", ".join(p['english'] for p in pairs_list[:2])
+        lines = "\n".join(f"- '{p['english']}' ↔ '{p['gujarati']}'" for p in pairs_list)
         q_obj = {
             "id": qid,
             "level": lesson_num,
             "type": "translation",
-            "question": f"Match translation pair: '{pair1['english']}' and '{pair2['english']}' with their exact Gujarati forms.",
+            "question": f"Match the columns — English to Gujarati ({label}, …)",
             "pairs": pairs_list,
-            "explanation": expl
+            "explanation": f"Correct matches:\n{lines}",
         }
 
-        e_ids = [p['example_id'] for p in [pair1, pair2] if 'example_id' in p]
-        
+        v_ids = [p['vocabulary_id'] for p in chunk if 'vocabulary_id' in p]
+        e_ids = [p['example_id'] for p in chunk if 'example_id' in p]
+
         trans_qs.append((q_obj, {
             "question_id": qid,
             "lesson_id": lid,
             "grammar_ids": [g['grammar_id'] for g in curr_grammar[:1]],
-            "vocabulary_ids": [],
-            "example_ids": e_ids,
+            "vocabulary_ids": v_ids[:4],
+            "example_ids": e_ids[:4],
             "dialogue_ids": [],
             "reading_ids": [],
-            "skill_ids": ["SKL-READING", "SKL-VOCABULARY"],
-            "learning_objectives": ["Translate expressions accurately between English and Gujarati"],
+            "skill_ids": ["SKL-VOCABULARY", "SKL-READING"],
+            "learning_objectives": ["Match English meanings to Gujarati forms"],
             "difficulty": float(lesson_num),
-            "estimated_time": 45,
+            "estimated_time": 50,
             "cognitive_level": "Understand",
-            "hint_examples": e_ids,
-            "source_references": [pair1.get('source_reference', f"Lesson {lesson_num}")]
-        }))
-
-    # If more translation questions needed, pair vocabulary items
-    v_pair_idx = 0
-    while len(trans_qs) < 15 and v_pair_idx + 1 < len(curr_vocab):
-        p1 = curr_vocab[v_pair_idx]
-        p2 = curr_vocab[v_pair_idx + 1]
-        v_pair_idx += 2
-        
-        qid = f"QST-{global_q_counter:04d}"
-        global_q_counter += 1
-
-        trans_qs.append(({
-            "id": qid,
-            "level": lesson_num,
-            "type": "translation",
-            "question": f"Match vocabulary translation pair: '{p1['english']}' and '{p2['english']}' with Gujarati words.",
-            "pairs": [
-                {"english": p1['english'], "gujarati": p1['gujarati']},
-                {"english": p2['english'], "gujarati": p2['gujarati']}
-            ],
-            "explanation": f"Vocabulary matches:\n- '{p1['gujarati']}' = '{p1['english']}'\n- '{p2['gujarati']}' = '{p2['english']}'."
-        }, {
-            "question_id": qid,
-            "lesson_id": lid,
-            "grammar_ids": [],
-            "vocabulary_ids": [p1['vocabulary_id'], p2['vocabulary_id']],
-            "example_ids": [],
-            "dialogue_ids": [],
-            "reading_ids": [],
-            "skill_ids": ["SKL-VOCABULARY"],
-            "learning_objectives": ["Translate key lesson vocabulary terms"],
-            "difficulty": float(lesson_num),
-            "estimated_time": 40,
-            "cognitive_level": "Remember",
-            "hint_examples": [],
-            "source_references": [p1.get('source_reference', f"Lesson {lesson_num}")]
+            "hint_examples": e_ids[:2],
+            "source_references": [chunk[0].get('source_reference', f"Lesson {lesson_num}")],
         }))
 
     # -------------------------------------------------------------
-    # 5. BLANKS QUESTIONS (10 per lesson)
+    # 5. FILL-IN-THE-BLANK with 4 options (17 per lesson)
     # -------------------------------------------------------------
     blanks_qs = []
     blank_pool = []
@@ -468,49 +303,101 @@ for lesson_idx, lid in enumerate(lesson_ids, start=1):
         for te in g.get('textbook_examples', []):
             blank_pool.append((te, g))
     for ex in curr_examples:
-        blank_pool.append(({"gujarati": ex['gujarati'], "english": ex['english'], "ref_id": ex.get('example_id')}, curr_grammar[0] if curr_grammar else None))
+        blank_pool.append(
+            (
+                {"gujarati": ex['gujarati'], "english": ex['english'], "ref_id": ex.get('example_id')},
+                curr_grammar[0] if curr_grammar else None,
+            )
+        )
 
+    lesson_tokens = []
+    for item_data, _g in blank_pool:
+        full = (item_data.get('correct') or item_data.get('gujarati') or '').strip()
+        for w in full.replace('?', '').replace('.', '').replace(',', '').replace('!', '').split():
+            if w and w not in lesson_tokens:
+                lesson_tokens.append(w)
+
+    seen_blank_sentences = set()
     for item_data, g_ref in blank_pool:
-        if len(blanks_qs) >= 10:
+        if len(blanks_qs) >= 17:
             break
-        full_guj = item_data.get('correct') or item_data.get('gujarati')
-        eng = item_data.get('english') or item_data.get('explanation')
-        if not full_guj:
+        full_guj = (item_data.get('correct') or item_data.get('gujarati') or '').strip()
+        eng = item_data.get('english') or item_data.get('explanation') or ''
+        if not full_guj or full_guj in seen_blank_sentences:
             continue
 
-        words = full_guj.split()
+        punct = full_guj[-1] if full_guj[-1] in '?.!' else ''
+        cleaned = full_guj[:-1] if punct else full_guj
+        words = [w for w in cleaned.split() if w]
         if len(words) < 2:
             continue
 
-        target_ans = words[-1].replace('.', '').replace('?', '').replace(',', '')
-        blank_sent = " ".join(words[:-1]) + " ___" + (full_guj[-1] if full_guj[-1] in '?.!' else '')
+        blank_i = len(words) - 1
+        target_ans = words[blank_i]
+        blank_words = list(words)
+        blank_words[blank_i] = '___'
+        blank_sent = ' '.join(blank_words) + punct
+        if blank_sent in seen_blank_sentences:
+            continue
 
+        distractors = []
+        if item_data.get('incorrect'):
+            inc_words = [
+                w
+                for w in item_data['incorrect'].replace('?', '').replace('.', '').split()
+                if w
+            ]
+            # Prefer the single differing token from the incorrect sentence
+            for a, b in zip(words, inc_words):
+                if a != b and b != target_ans and b not in distractors:
+                    distractors.append(b)
+            if len(inc_words) != len(words):
+                for w in inc_words:
+                    if w != target_ans and w not in words and w not in distractors:
+                        distractors.append(w)
+        # Prefer similar closed-class forms as distractors
+        for tok in ['છે', 'છું', 'છો', 'છીએ', 'નથી', 'હતો', 'હતી', 'હતું', 'થશે', 'જાય', 'આવે']:
+            if tok != target_ans and tok not in distractors:
+                distractors.append(tok)
+            if len(distractors) >= 3:
+                break
+        for tok in lesson_tokens:
+            if tok != target_ans and tok not in distractors and tok not in words:
+                distractors.append(tok)
+            if len(distractors) >= 3:
+                break
+        distractors = distractors[:3]
+        if len(distractors) < 3:
+            continue
+
+        opts = [target_ans] + distractors
         qid = f"QST-{global_q_counter:04d}"
         global_q_counter += 1
+        rng = random.Random(qid)
+        rng.shuffle(opts)
 
-        hints_list = [
-            f"Hint 1: Check the grammatical subject '{words[0]}'.",
-            f"Hint 2: English meaning is '{eng}'."
-        ]
-
-        expl = f"In the sentence '{full_guj}', the target word is '{target_ans}'.\nEnglish translation: '{eng}'."
+        expl = f"Complete sentence: {full_guj}"
+        if eng:
+            expl += f"\nEnglish: {eng}"
         if g_ref:
-            expl += f"\nGrammar Context: {g_ref['title']}."
+            expl += f"\nFocus: {g_ref.get('title', '')}"
 
+        prompt_eng = (eng[:48] + '…') if isinstance(eng, str) and len(eng) > 48 else (eng or 'this sentence')
         q_obj = {
             "id": qid,
             "level": lesson_num,
             "type": "blanks",
-            "question": f"Fill in the blank with the correct Gujarati word: '{eng}'",
+            "question": f"Fill in the blank — {prompt_eng}",
             "sentenceWithBlank": blank_sent,
             "gujaratiText": full_guj,
             "answer": target_ans,
-            "hints": hints_list,
-            "explanation": expl
+            "hints": distractors,
+            "options": opts,
+            "explanation": expl,
         }
 
         g_ids = [g_ref['grammar_id']] if g_ref else []
-        ex_ids = [item_data['ref_id']] if 'ref_id' in item_data and item_data['ref_id'] else []
+        ex_ids = [item_data['ref_id']] if item_data.get('ref_id') else []
 
         blanks_qs.append((q_obj, {
             "question_id": qid,
@@ -521,14 +408,19 @@ for lesson_idx, lid in enumerate(lesson_ids, start=1):
             "dialogue_ids": [],
             "reading_ids": [],
             "skill_ids": ["SKL-GRAMMAR"],
-            "learning_objectives": ["Supply accurate inflected word forms in sentence contexts"],
+            "learning_objectives": ["Choose the correct word to complete the sentence"],
             "difficulty": float(lesson_num),
-            "estimated_time": 40,
+            "estimated_time": 35,
             "cognitive_level": "Apply",
             "hint_examples": ex_ids,
-            "source_references": [g_ref.get('source_reference', f"Lesson {lesson_num}")] if g_ref else [f"Lesson {lesson_num}"]
+            "source_references": (
+                [g_ref.get('source_reference', f"Lesson {lesson_num}")]
+                if g_ref
+                else [f"Lesson {lesson_num}"]
+            ),
         }))
-
+        seen_blank_sentences.add(full_guj)
+        seen_blank_sentences.add(blank_sent)
     # Combine all questions for this lesson
     lesson_all_tuples = theory_qs + pron_qs + sent_qs + trans_qs + blanks_qs
     
@@ -545,32 +437,20 @@ for lesson_idx, lid in enumerate(lesson_ids, start=1):
 
 print(f"Total questions generated across 5 lessons: {len(all_generated_questions)}")
 
-# Save to disk
+# Save to disk (intermediate JSON → packed into GujGyaniOffline.sqlite)
 QB_DIR = os.path.join(BASE_DIR, 'question_bank')
 os.makedirs(QB_DIR, exist_ok=True)
-
-SRC_QB_DIR = os.path.join(DATASET_DIR, 'question_bank')
-os.makedirs(SRC_QB_DIR, exist_ok=True)
 
 for lid, content in output_question_bank.items():
     l_folder_name = f"lesson_{int(lid.split('-')[1]):03d}"
     
     target_dir = os.path.join(QB_DIR, l_folder_name)
     os.makedirs(target_dir, exist_ok=True)
-    
-    src_target_dir = os.path.join(SRC_QB_DIR, l_folder_name)
-    os.makedirs(src_target_dir, exist_ok=True)
 
     with open(os.path.join(target_dir, 'questions.json'), 'w', encoding='utf-8') as f:
         json.dump(content['questions'], f, ensure_ascii=False, indent=2)
 
     with open(os.path.join(target_dir, 'traceability.json'), 'w', encoding='utf-8') as f:
-        json.dump(content['traceability'], f, ensure_ascii=False, indent=2)
-
-    with open(os.path.join(src_target_dir, 'questions.json'), 'w', encoding='utf-8') as f:
-        json.dump(content['questions'], f, ensure_ascii=False, indent=2)
-
-    with open(os.path.join(src_target_dir, 'traceability.json'), 'w', encoding='utf-8') as f:
         json.dump(content['traceability'], f, ensure_ascii=False, indent=2)
 
 # Generate Metadata
@@ -585,8 +465,6 @@ qb_meta = {
             "question_count": len(output_question_bank[lid]['questions']),
             "type_counts": {
                 "theory": sum(1 for q in output_question_bank[lid]['questions'] if q['type'] == 'theory'),
-                "pronunciation": sum(1 for q in output_question_bank[lid]['questions'] if q['type'] == 'pronunciation'),
-                "sentence": sum(1 for q in output_question_bank[lid]['questions'] if q['type'] == 'sentence'),
                 "translation": sum(1 for q in output_question_bank[lid]['questions'] if q['type'] == 'translation'),
                 "blanks": sum(1 for q in output_question_bank[lid]['questions'] if q['type'] == 'blanks')
             }
@@ -602,9 +480,6 @@ qb_meta = {
 }
 
 with open(os.path.join(QB_DIR, 'question_bank_metadata.json'), 'w', encoding='utf-8') as f:
-    json.dump(qb_meta, f, ensure_ascii=False, indent=2)
-
-with open(os.path.join(SRC_QB_DIR, 'question_bank_metadata.json'), 'w', encoding='utf-8') as f:
     json.dump(qb_meta, f, ensure_ascii=False, indent=2)
 
 # Phase 5 System Integration Artifacts
@@ -753,25 +628,26 @@ with open(os.path.join(QB_DIR, 'rag_chunks.json'), 'w', encoding='utf-8') as f:
     json.dump(rag_data, f, ensure_ascii=False, indent=2)
 
 db_manifest = {
-    "schema_version": "1.0.0",
+    "schema_version": "1.1.0",
     "target_database": "GujGyaniOffline.sqlite",
+    "runtime_source": "question_bank/GujGyaniOffline.sqlite",
     "tables": [
         {
             "name": "lessons",
             "primary_key": "lesson_id",
-            "source_file": "core/lessons.json"
+            "source_file": "data/phase3/lessons.json"
         },
         {
             "name": "grammar",
             "primary_key": "grammar_id",
             "foreign_keys": [{"column": "lesson_id", "references": "lessons(lesson_id)"}],
-            "source_file": "core/grammar.json"
+            "source_file": "data/phase3/grammar.json"
         },
         {
             "name": "vocabulary",
             "primary_key": "vocabulary_id",
-            "foreign_keys": [{"column": "lesson_id", "references": "lessons(lesson_id)"}],
-            "source_file": "core/vocabulary.json"
+            "foreign_keys": [{"column": "first_introduced_lesson_id", "references": "lessons(lesson_id)"}],
+            "source_file": "data/phase3/vocabulary.json"
         },
         {
             "name": "questions",
@@ -786,6 +662,28 @@ db_manifest = {
                 {"column": "lesson_id", "references": "lessons(lesson_id)"}
             ],
             "source_files": [f"question_bank/lesson_{i:03d}/traceability.json" for i in range(1, 6)]
+        },
+        {
+            "name": "rag_chunks",
+            "primary_key": "chunk_id",
+            "source_file": "question_bank/rag_chunks.json"
+        },
+        {
+            "name": "retrieval_index",
+            "primary_key": "entity_id",
+            "source_file": "question_bank/retrieval_index.json"
+        },
+        {
+            "name": "app_config",
+            "primary_key": "key",
+            "source_files": [
+                "question_bank/adaptive_rules.json",
+                "question_bank/question_bank_metadata.json",
+                "question_bank/lesson_dependencies.json",
+                "question_bank/knowledge_graph.json",
+                "question_bank/validation_question_bank.json",
+                "question_bank/database_manifest.json"
+            ]
         }
     ]
 }
@@ -811,8 +709,18 @@ for q, t in zip(all_generated_questions, all_generated_traceability):
         review_items.append(f"Duplicate Question ID: {q['id']}")
     q_ids.add(q['id'])
 
-    # Check stem uniqueness
-    stem_key = (q['type'], q['question'], q.get('gujaratiText', ''))
+    # Check stem uniqueness (include answer / pairs / blank so shared prompts stay distinct)
+    stem_key = (
+        q['type'],
+        q['question'],
+        q.get('gujaratiText', ''),
+        q.get('answer', ''),
+        q.get('sentenceWithBlank', ''),
+        tuple(
+            (p.get('english', ''), p.get('gujarati', ''))
+            for p in (q.get('pairs') or [])
+        ),
+    )
     if stem_key in q_stems:
         duplicate_count += 1
         review_items.append(f"Duplicate Question Stem: {q['id']}")
@@ -836,6 +744,20 @@ for q, t in zip(all_generated_questions, all_generated_traceability):
     elif q['type'] == 'blanks':
         if '___' not in q['sentenceWithBlank']:
             review_items.append(f"Blanks question sentence missing '___' placeholder in {q['id']}")
+        opts = q.get('options') or []
+        if len(opts) < 3:
+            review_items.append(f"Blanks question needs 3–4 options in {q['id']}")
+        if q.get('answer') and opts and q['answer'] not in opts:
+            review_items.append(f"Blanks answer not in options for {q['id']}")
+        ans = (q.get('answer') or '').strip()
+        stem = q.get('question') or ''
+        if ans and ans in stem:
+            review_items.append(f"Answer leakage: '{ans}' appears in stem for {q['id']}")
+        # Reject options that are not Gujarati script (pipeline corruption)
+        for opt in opts:
+            if isinstance(opt, str) and opt and not re.search(r'[\u0A80-\u0AFF]', opt):
+                review_items.append(f"Non-Gujarati blank option '{opt}' in {q['id']}")
+                break
 
     # Aggregates
     lid = t['lesson_id']
@@ -864,8 +786,13 @@ val_report = {
 with open(os.path.join(QB_DIR, 'validation_question_bank.json'), 'w', encoding='utf-8') as f:
     json.dump(val_report, f, ensure_ascii=False, indent=2)
 
-with open(os.path.join(SRC_QB_DIR, 'validation_question_bank.json'), 'w', encoding='utf-8') as f:
-    json.dump(val_report, f, ensure_ascii=False, indent=2)
+# Pack intermediates into the runtime SQLite DB, then remove redundant JSON.
+sys.path.insert(0, os.path.dirname(__file__))
+from convert_to_sqlite import build_sqlite, clean_packed_json
+
+print("\nPacking assessment bank into GujGyaniOffline.sqlite...")
+build_sqlite()
+clean_packed_json()
 
 print("\n-------------------------------------------------------------")
 print("GENERATION & VALIDATION COMPLETED SUCCESSFULLY!")
@@ -873,4 +800,5 @@ print(f"Validation Status: {val_report['validation_status']}")
 print(f"Total Questions: {val_report['total_questions']}")
 print(f"Duplicates: {val_report['duplicate_count']}")
 print(f"Review Items: {len(review_items)}")
+print("Runtime DB: question_bank/GujGyaniOffline.sqlite")
 print("-------------------------------------------------------------\n")

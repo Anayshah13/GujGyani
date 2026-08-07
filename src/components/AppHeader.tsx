@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useLayout } from '@/hooks/useLayout';
-import { Colors, Spacing, Typography } from '@/constants/theme';
+import { Colors, Fonts, Spacing, Typography } from '@/constants/theme';
 
 type AppHeaderProps = {
   greeting?: string;
@@ -38,17 +38,17 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...Typography.body,
+    fontFamily: Fonts.bodySemi,
     color: Colors.tealMid,
     fontSize: 14,
-    fontWeight: '600',
   },
   title: {
     ...Typography.hero,
-    fontSize: 28,
+    fontSize: 30,
     color: Colors.text,
   },
   titleCompact: {
-    fontSize: 24,
-    letterSpacing: -0.3,
+    fontSize: 25,
+    letterSpacing: -0.4,
   },
 });

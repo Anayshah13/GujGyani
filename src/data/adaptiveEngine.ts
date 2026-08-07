@@ -9,7 +9,6 @@
 
 export interface SkillScores {
   theory: number;
-  pronunciation: number;
   sentence: number;
   translation: number;
   blanks: number;
@@ -29,7 +28,6 @@ export interface LevelState {
 
 export const ALL_SKILLS: SkillKey[] = [
   'theory',
-  'pronunciation',
   'sentence',
   'translation',
   'blanks',
@@ -37,7 +35,6 @@ export const ALL_SKILLS: SkillKey[] = [
 
 export const SKILL_LABELS: Record<SkillKey, string> = {
   theory: 'Theory',
-  pronunciation: 'Pronunciation',
   sentence: 'Sentence',
   translation: 'Translation',
   blanks: 'Fill Blanks',
@@ -55,7 +52,6 @@ export const initLevelState = (startingLevel: number): LevelState => ({
   score: 0,
   skills: {
     theory: 50,
-    pronunciation: 50,
     sentence: 50,
     translation: 50,
     blanks: 50,

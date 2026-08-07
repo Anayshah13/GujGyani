@@ -141,7 +141,7 @@ export const ACTIVITY_TO_QUESTION_TYPE: Partial<Record<ActivityType, QuestionTyp
   sentence_order: 'sentence',
   translation: 'translation',
   match_pairs: 'translation',
-  speak: 'pronunciation',
+  speak: 'theory',
   listen_select: 'listen_choice',
   bank_question: 'theory',
   review: 'theory',

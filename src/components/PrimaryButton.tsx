@@ -13,7 +13,7 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Fonts, Radii, Spacing, TouchTarget } from '@/constants/theme';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     opacity: 0.45,
   },
   label: {
-    ...Typography.subtitle,
+    fontFamily: Fonts.subtitle,
     color: Colors.white,
     fontSize: 15,
     letterSpacing: 0.5,

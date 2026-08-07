@@ -52,6 +52,14 @@ export default function PracticeScreen() {
         icon: 'alphabet',
         accent: Colors.accentDeep,
       },
+      {
+        id: 'government',
+        title: 'Government jobs',
+        description: 'Career prep for nurse, police, and GPSC / IAS',
+        meta: '3 TRACKS · 10 QUESTIONS EACH',
+        icon: 'government',
+        accent: Colors.teal,
+      },
     ],
     [weakest, skills]
   );
@@ -84,6 +92,7 @@ export default function PracticeScreen() {
             item={item}
             onPress={() => {
               if (item.id === 'alphabet') router.push('/alphabet' as Href);
+              else if (item.id === 'government') router.push('/government-jobs' as Href);
               else if (item.id === 'weak') startDrill('weak');
               else if (item.id === 'revision') startDrill('revision');
             }}

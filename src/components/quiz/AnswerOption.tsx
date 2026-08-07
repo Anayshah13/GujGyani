@@ -12,9 +12,13 @@ type AnswerOptionProps = {
   correctIndex?: number;
   revealed: boolean;
   onPress: (index: number) => void;
+  /** Optional TTS for Gujarati options — speaker tap does not select the answer. */
+  onSpeak?: (label: string) => void;
+  speakBusy?: boolean;
 };
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const GUJARATI_RE = /[\u0A80-\u0AFF]/;
 
 function AnswerOptionInner({
   label,
@@ -23,9 +27,12 @@ function AnswerOptionInner({
   correctIndex,
   revealed,
   onPress,
+  onSpeak,
+  speakBusy = false,
 }: AnswerOptionProps) {
   const isCorrectAnswer = revealed && index === correctIndex;
   const isWrongSelection = revealed && selected && index !== correctIndex;
+  const canSpeak = Boolean(onSpeak && GUJARATI_RE.test(label));
 
   return (
     <Pressable
@@ -59,9 +66,35 @@ function AnswerOptionInner({
           </Text>
         )}
       </View>
-      <Text style={[styles.label, isCorrectAnswer && styles.labelCorrect]} numberOfLines={3}>
+      <Text
+        style={[
+          styles.label,
+          GUJARATI_RE.test(label) && styles.labelGu,
+          isCorrectAnswer && styles.labelCorrect,
+        ]}
+        numberOfLines={3}>
         {label}
       </Text>
+      {canSpeak ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Hear ${label}`}
+          hitSlop={8}
+          disabled={speakBusy}
+          onPress={(e) => {
+            e.stopPropagation?.();
+            void playTap();
+            onSpeak?.(label);
+          }}
+          style={({ pressed }) => [styles.speakBtn, pressed && styles.speakPressed]}>
+          <Icon
+            ios="speaker.wave.2.fill"
+            android="volume-up"
+            size={18}
+            color={speakBusy ? Colors.muted : Colors.teal}
+          />
+        </Pressable>
+      ) : null}
     </Pressable>
   );
 }
@@ -133,8 +166,24 @@ const styles = StyleSheet.create({
     color: Colors.text,
     fontWeight: '600',
   },
+  labelGu: {
+    ...Typography.gujarati,
+    fontSize: 18,
+    fontWeight: '600',
+  },
   labelCorrect: {
     color: Colors.success,
     fontWeight: '700',
+  },
+  speakBtn: {
+    width: TouchTarget - 8,
+    height: TouchTarget - 8,
+    borderRadius: Radii.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.tealSoft,
+  },
+  speakPressed: {
+    opacity: 0.85,
   },
 });
