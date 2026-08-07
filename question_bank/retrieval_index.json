@@ -1,0 +1,2507 @@
+{
+  "schema_version": "1.0.0",
+  "total_indexed_entities": 228,
+  "index": [
+    {
+      "entity_id": "GRM-0001",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Personal pronouns and the present tense of હોવું (to be)",
+      "keywords": [
+        "ame",
+        "apne",
+        "che",
+        "chie",
+        "cho",
+        "chu",
+        "copula",
+        "exclusive we",
+        "hu",
+        "inclusive we",
+        "politeness",
+        "present tense",
+        "pronouns",
+        "tame",
+        "teo",
+        "to be",
+        "tu"
+      ],
+      "search_text": "Personal pronouns and the present tense of હોવું (to be) Gujarati builds its most basic sentence by naming a subject and then saying what that subject is, using the verb હોવું (to be). The present-tense forms are છું, છે, છીએ and છો, and the form is chosen by the person and number of the subject, not by its gender. The pronouns are હું (I), તું (you, intimate singular), તમે (you, polite or plural), તે / એ (he, she, it), અમે (we, excluding the listener), આપણે (we, including the listener) and તેઓ / એ લોકો (they). Two distinctions matter immediately and have no English equivalent. First, તું and તમે are not interchangeable: તું is used with close friends, children and family of the same age or younger, while તમે is the safe, respectful default with strangers, elders and anyone senior. Second, અમે and આપણે both translate as 'we', but અમે excludes the person being spoken to and આપણે includes them, so અમે ભારતીય છીએ means 'we (but not you) are Indian' whereas આપણે ગુજરાતી છીએ means 'we (you and I both) are Gujarati'. Because Gujarati verbs carry person information, the sentence is complete without any other verb material. SUBJECT + COMPLEMENT + હોવું-form.\n  હું → છું | તું → છે | તે/એ → છે | અમે → છીએ | આપણે → છીએ | તમે → છો | તેઓ/એ લોકો → છે\nThe form agrees with person and number only. Gender does not affect it."
+    },
+    {
+      "entity_id": "GRM-0002",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Questions and answers",
+      "keywords": [
+        "answers",
+        "ha",
+        "interrogative",
+        "intonation",
+        "ji ha",
+        "ji na",
+        "na",
+        "nathi",
+        "negation",
+        "questions",
+        "yes no questions"
+      ],
+      "search_text": "Questions and answers A yes/no question in Gujarati needs no change of word order and no added word. The statement is kept exactly as it is and the voice rises at the end; in writing, a question mark does the work. તમે ગુજરાતી છો is 'you are Gujarati' and તમે ગુજરાતી છો? is 'are you Gujarati?'. The answer is built with હા (yes) or ના (no), usually followed by the full sentence rather than a bare particle, because a one-word answer sounds abrupt. જી હા and જી ના are the polite forms, જી being a respect marker. A negative answer uses નથી, which replaces the positive copula entirely rather than being added to it, so 'they are not Indian' is તેઓ ભારતીય નથી with no છે anywhere in the sentence. Yes/no question = statement + rising intonation (+ '?').\nAffirmative answer: (જી) હા + full sentence.\nNegative answer: (જી) ના + subject + complement + નથી.\nનથી REPLACES છું/છે/છીએ/છો; the two never co-occur."
+    },
+    {
+      "entity_id": "GRM-0003",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Good manners: greetings, address and the -જી / -ભાઈ / -બેન suffixes",
+      "keywords": [
+        "avjo",
+        "ben",
+        "bhai",
+        "forms of address",
+        "greetings",
+        "honorific",
+        "ji",
+        "kem cho",
+        "manners",
+        "namaste",
+        "politeness",
+        "respect"
+      ],
+      "search_text": "Good manners: greetings, address and the -જી / -ભાઈ / -બેન suffixes Gujarati marks respect in the words chosen for address, not only in the pronoun. નમસ્તે is the formal greeting used among Hindus, and આવજો is the standard leave-taking, literally an invitation to come again. કેમ છો? is the everyday 'how are you?' and doubles as an informal hello; the expected reply is મજામાં or સારું છે rather than a detailed report. When addressing someone by name, a suffix is normally attached: -ભાઈ for a man and -બેન for a woman, so Dipak becomes દીપકભાઈ and Nila becomes નીલાબેન. These literally mean 'brother' and 'sister' but function as ordinary politeness, roughly like Mr and Ms, and are used with the first name rather than the surname. The suffix -જી, as in બાપુજી or ગાંધીજી, adds a further degree of respect. Leaving these suffixes off when speaking to someone older or senior is noticeably blunt. Greeting: નમસ્તે (formal) / કેમ છો? (everyday).\nLeave-taking: આવજો.\nAddress: FIRST NAME + ભાઈ (male) or બેન (female); add -જી for extra respect.\nA person addressed with -ભાઈ/-બેન/-જી takes તમે and plural/honorific agreement."
+    },
+    {
+      "entity_id": "GRM-0004",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Nouns: gender and number",
+      "keywords": [
+        "chokri",
+        "chokro",
+        "chokru",
+        "declension",
+        "feminine",
+        "gender",
+        "masculine",
+        "neuter",
+        "noun endings",
+        "nouns",
+        "number",
+        "plural"
+      ],
+      "search_text": "Nouns: gender and number Every Gujarati noun is masculine, feminine or neuter, and the gender governs the ending of any adjective that describes it. The ending of the noun is the main clue: nouns in -ો are typically masculine (છોકરો a boy), nouns in -ી are typically feminine (છોકરી a girl), and nouns in -ું are typically neuter (છોકરું a child). Nouns ending in a consonant, such as મકાન or ઘર, must simply be learned with their gender, because the ending gives no signal. Plurals follow from the same classes: masculine -ો becomes -ા (છોકરો → છોકરા), feminine -ી becomes -ીઓ (છોકરી → છોકરીઓ), and neuter -ું becomes -ાં (છોકરું → છોકરાં). The suffix -ઓ can additionally be added for explicitness, giving છોકરાઓ and છોકરાંઓ, both of which the textbook shows as acceptable. Note that gender is a property of the word, not of the thing: છોકરું 'child' is neuter even though every child has a sex. Gender by ending: -ો → masculine | -ી → feminine | -ું → neuter | consonant → learn individually.\nPlural: masc -ો → -ા | fem -ી → -ીઓ | neut -ું → -ાં ; optional -ઓ may be added."
+    },
+    {
+      "entity_id": "GRM-0005",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Adjectives: variable and invariable, and agreement",
+      "keywords": [
+        "adjectives",
+        "agreement",
+        "attributive",
+        "gender agreement",
+        "invariable adjective",
+        "mota",
+        "motam",
+        "moti",
+        "moto",
+        "motu",
+        "number agreement",
+        "predicative",
+        "variable adjective"
+      ],
+      "search_text": "Adjectives: variable and invariable, and agreement Gujarati adjectives fall into two classes. Variable adjectives end in -ું in their dictionary form and change that ending to agree with the noun they describe: મોટું becomes મોટો before a masculine singular noun, મોટા before a masculine plural or an honorific, મોટી before any feminine noun, મોટું before a neuter singular and મોટાં before a neuter plural. Invariable adjectives, such as લાલ, સફેદ, હોશિયાર, ખરાબ and સુંદર, keep exactly one form no matter what they describe. Whether an adjective is variable is predictable from its shape: if the dictionary form ends in -ું it varies, and otherwise it does not. Agreement applies in both positions the adjective can occupy, before the noun as in આ નાની છોકરી છે and after it as a complement in આ છોકરી નાની છે. Feminine plural uses the same -ી as the feminine singular, so છોકરીઓ મોટી છે does not add a further ending. Variable adjective (dictionary form in -ું):\n  masc sg → -ો | masc pl / honorific → -ા | fem sg & pl → -ી | neut sg → -ું | neut pl → -ાં\nInvariable adjective (any other ending): one form in every context.\nAgreement holds attributively (before the noun) and predicatively (before the copula)."
+    },
+    {
+      "entity_id": "GRM-0006",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "Basic sentence patterns",
+      "keywords": [
+        "SOV",
+        "articles",
+        "complement",
+        "demonstrative",
+        "sentence pattern",
+        "sentence structure",
+        "subject",
+        "verb final",
+        "word order"
+      ],
+      "search_text": "Basic sentence patterns Gujarati is a verb-final language, so the verb closes the sentence and everything else precedes it. The two patterns taught in this unit are the identifying sentence, DEMONSTRATIVE + NOUN + copula as in આ નીલા છે, and the describing sentence, SUBJECT + ADJECTIVE + copula as in છોકરી નાની છે. Modifiers always come before what they modify, so demonstratives and adjectives precede the noun, giving આ નાની છોકરી છે. A useful contrast is between આ છોકરી નાની છે 'this girl is small', where નાની is the complement, and આ નાની છોકરી છે 'this is a small girl', where નાની modifies the noun inside the phrase; the words are the same and only the position changes the meaning. Gujarati has no article, so છોકરી alone covers 'girl', 'a girl' and 'the girl' and the English article is simply not translated. Core order: SUBJECT (+ MODIFIERS) + COMPLEMENT + VERB.\nIdentifying: આ/તે/એ + NOUN + છે.\nDescribing: NOUN + ADJECTIVE + copula.\nAll modifiers precede their head noun. No articles exist."
+    },
+    {
+      "entity_id": "GRM-0007",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-001",
+      "title": "પણ paṇ: 'but' and 'also'",
+      "keywords": [
+        "additive",
+        "also",
+        "and",
+        "ane",
+        "but",
+        "clitic",
+        "conjunction",
+        "contrast",
+        "pan",
+        "too"
+      ],
+      "search_text": "પણ paṇ: 'but' and 'also' પણ has two distinct jobs and position decides which one applies. At the start of a second clause it is the conjunction 'but', joining two contrasting statements: આ છોકરી લાંબી છે, પણ આ છોકરી ટૂંકી છે. Placed immediately after a word inside the clause, it is the additive clitic 'also, too', and it attaches to whatever it follows: આ છોકરી પણ ટૂંકી છે means 'this girl too is short'. The pairing to watch is with અને, which simply means 'and' and carries no contrast, so અને and પણ can both appear in the same sentence, as in આ છોકરી લાંબી છે, અને આ છોકરી પણ લાંબી છે, where અને joins the clauses and પણ adds the second girl to the first. Clause-initial પણ = 'but' (contrast between clauses).\nPost-word પણ = 'also/too', scoping over the immediately preceding word.\nઅને = plain 'and', no contrast; may co-occur with additive પણ."
+    },
+    {
+      "entity_id": "GRM-0008",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "The past tense of હોવું (to be)",
+      "keywords": [
+        "gender agreement",
+        "hata",
+        "hatam",
+        "hati",
+        "hato",
+        "hatu",
+        "hovu",
+        "nahoti",
+        "negative past",
+        "past tense",
+        "to be"
+      ],
+      "search_text": "The past tense of હોવું (to be) The past tense of 'to be' behaves quite differently from the present. Where the present forms agree with person, the past forms agree with gender and number: હતો for a masculine singular subject, હતી for a feminine singular, હતું for a neuter singular, હતા for masculine plural or honorific, and હતાં for feminine or mixed plural. This is why હું ઘેર હતો and કાલે હું બજારમાં હતી are both 'I was', differing only in whether the speaker is male or female. The negative past is નહોતી (and its gender-matched partners), or the two-word ન હતું, both of which the textbook uses. Because the past agrees with gender, it is the first place a learner must actively track their own gender when speaking. Past of હોવું agrees with GENDER and NUMBER, not person:\n  masc sg → હતો | fem sg → હતી | neut sg → હતું | masc pl / honorific → હતા | fem & mixed pl → હતાં\nNegative: નહોતો / નહોતી / નહોતું ... or the separated ન હતું."
+    },
+    {
+      "entity_id": "GRM-0009",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Interrogative question words",
+      "keywords": [
+        "in situ",
+        "interrogative",
+        "kem",
+        "ketlu",
+        "kevu",
+        "kon",
+        "kyam",
+        "kyare",
+        "open questions",
+        "question words",
+        "shu",
+        "wh questions"
+      ],
+      "search_text": "Interrogative question words Open questions use a dedicated question word: શું (what), કોણ (who), ક્યાં (where), ક્યારે (when), કેમ (how, why), કેવું (what sort of) and કેટલું (how much, how many). Unlike English, Gujarati does not move the question word to the front of the sentence. It occupies the slot that the answer would occupy, so તું ક્યાં હતો? has ક્યાં exactly where a place word would go, and તેઓ શું કરે છે? has શું in the object slot. Two of these words inflect: કેવું and કેટલું are variable adjectives and must agree with the noun they question, which is why the textbook has ઘર કેવું છે? with the neuter -ું but એ દુકાનો કેટલી સારી છે! with the feminine -ી. કોણ and શું do not change form. The verb remains final as always. Question word stays in the answer's position; it is NOT fronted.\nInvariable: શું, કોણ, ક્યાં, ક્યારે, કેમ.\nVariable (agree like adjectives): કેવું, કેટલું.\nVerb remains clause-final."
+    },
+    {
+      "entity_id": "GRM-0010",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Clitics: જ, ને and additive પણ",
+      "keywords": [
+        "clitics",
+        "emphasis",
+        "isn't it",
+        "ja",
+        "ne",
+        "pan",
+        "particle",
+        "scope",
+        "tag question",
+        "unstressed"
+      ],
+      "search_text": "Clitics: જ, ને and additive પણ Clitics are short unstressed words that attach to the end of another word and modify it rather than the whole sentence. જ is emphatic and means 'exactly, only, precisely', narrowing whatever it follows: અહીં જ is 'right here' and ગઈ કાલે અમે ઘેર જ હતાં is 'yesterday we were at home and nowhere else'. ને at the end of a sentence turns a statement into a request for agreement, exactly like the English tag 'isn't it?', as in આજે બહુ ઠંડી છે ને? and તે તમારી બહેન છે ને?. It can also soften an invitation, as in આવો ને? 'do come in, won't you?'. પણ in its additive sense, already met in Unit 1, belongs to this same class. The rule that unifies all of them is that a clitic scopes over the word immediately to its left, so moving it changes which part of the sentence is affected. Clitic attaches to the RIGHT of its host and scopes over that host.\n  જ  = emphasis / exclusivity ('exactly, only')\n  ને = sentence-final tag seeking agreement ('isn't it?'), or softener\n  પણ = additive ('also, too')\nClitics are unstressed and never begin a clause in these uses."
+    },
+    {
+      "entity_id": "GRM-0011",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Word order and postpositions",
+      "keywords": [
+        "fronting",
+        "head final",
+        "mam",
+        "mamthi",
+        "par",
+        "parthi",
+        "postpositions",
+        "sentence structure",
+        "sudhi",
+        "thi",
+        "word order"
+      ],
+      "search_text": "Word order and postpositions The default order is time expression, then subject, then place, then object, then verb, as in કાલે તેઓ બજારમાં હતા where કાલે opens the sentence and the verb closes it. The most important structural fact is that Gujarati has postpositions, not prepositions: the relational word follows its noun instead of preceding it, so 'on the table' is મેજ પર, literally 'table on'. The postpositions taught here include પર (on), માં (in), થી (from, by), પરથી (from on top of), માંથી (from inside) and સુધી (up to, until). Several attach directly to the noun in writing, which is why બજારમાં and ઓરડામાંથી appear as single words. Fronting a time or place expression for emphasis is permitted and common, but the verb never moves from final position. Default order: TIME + SUBJECT + PLACE + OBJECT + VERB.\nPostpositions FOLLOW the noun: NOUN + પર / માં / થી / પરથી / માંથી / સુધી.\nFronting a time or place phrase is allowed for emphasis; the verb stays final."
+    },
+    {
+      "entity_id": "GRM-0012",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "બસ! bas! 'enough, that's all'",
+      "keywords": [
+        "bas",
+        "declining",
+        "discourse marker",
+        "enough",
+        "exclamation",
+        "homograph",
+        "that's all"
+      ],
+      "search_text": "બસ! bas! 'enough, that's all' બસ is a short exclamation meaning 'enough, that's all, no more'. It is normally placed at the end of the sentence, where it closes off the statement and signals that nothing further is to be added, as in બે છોકરા છે, બસ! 'there are two children and no more'. It also stands alone as a complete turn, meaning 'that's enough' or 'stop', and is used to decline a further helping of food or drink. Learners should note that this word is a homograph: the બસ meaning 'bus', introduced in Unit 5, is spelled identically and is an unrelated English loanword. Only context distinguishes them, though the exclamation is normally sentence-final and the noun is not. બસ = 'enough, that's all'. Sentence-final, or standing alone as a full turn.\nHomograph warning: બસ 'bus' (Unit 5) is a separate, unrelated word."
+    },
+    {
+      "entity_id": "GRM-0013",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Stem and base (oblique) forms of nouns and adjectives",
+      "keywords": [
+        "adjective inflection",
+        "base form",
+        "case",
+        "direct form",
+        "noun inflection",
+        "oblique",
+        "oblique form",
+        "postposition",
+        "stem"
+      ],
+      "search_text": "Stem and base (oblique) forms of nouns and adjectives When a noun is followed by a postposition, the noun and any adjective describing it change to an oblique form. For masculine nouns in -ો the ending becomes -ા, so મોટો ઓરડો 'a big room' becomes મોટા ઓરડામાં 'in the big room' with both words changing. For neuter nouns in -ું the ending likewise becomes -ા, so નાનું છોકરું becomes નાના છોકરાથી. Feminine nouns in -ી do not change, which makes the feminine the simplest case. The essential point is that the change is not optional and not confined to the noun: the adjective must move to the oblique form too, which is why લાંબો રસ્તો becomes લાંબા રસ્તા પર. This is the first place where Gujarati case marking becomes visible, and every postposition met from here on triggers it. Before ANY postposition, noun and its adjective take the oblique form:\n  masc -ો → -ા | neut -ું → -ા | fem -ી → unchanged\nThe adjective changes with the noun; changing only one of the two is an error."
+    },
+    {
+      "entity_id": "GRM-0014",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "The present continuous and the present indefinite",
+      "keywords": [
+        "aavu chu",
+        "habitual",
+        "nathi",
+        "negative present",
+        "participle",
+        "present continuous",
+        "present indefinite",
+        "present tense",
+        "roj",
+        "verb conjugation"
+      ],
+      "search_text": "The present continuous and the present indefinite Gujarati uses a single present tense where English uses two. The form is built from the verb stem plus a personal ending, followed by the present form of હોવું: હું આવું છું, તું આવે છે, તે આવે છે, અમે આવીએ છીએ, તમે આવો છો, તેઓ આવે છે. This one form covers both 'I am coming' and 'I come', and the difference is carried by adverbs rather than by the verb. હું આવું છું on its own means 'I'm coming now', while હું રોજ આવું છું with રોજ 'daily' means 'I come every day'. The negative is formed with નથી, and the textbook shows two orders that are both correct: તે રોજ નથી આવતો and તે રોજ આવતો નથી. Note that in the negative the verb appears in its -તો/-તી/-તું participle form, which agrees with gender rather than person. Present = STEM + personal ending + copula.\n  હું -ું છું | તું -ે છે | તે -ે છે | અમે -ીએ છીએ | તમે -ો છો | તેઓ -ે છે\nOne form covers continuous and habitual; adverbs such as રોજ, હવે, આજે disambiguate.\nNegative: subject + નથી + PARTICIPLE(-તો/-તી/-તું), or subject + PARTICIPLE + નથી."
+    },
+    {
+      "entity_id": "GRM-0015",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Irregular present verb forms",
+      "keywords": [
+        "irregular verbs",
+        "jau",
+        "javu",
+        "jay",
+        "kahevu",
+        "kare",
+        "karu",
+        "karvu",
+        "let's",
+        "permission",
+        "present tense",
+        "subjunctive"
+      ],
+      "search_text": "Irregular present verb forms A small group of very common verbs does not take the regular present endings and must be learned individually. જવું 'to go' gives હું જાઉં છું and તું જાય છે, with the stem appearing as જા- rather than the expected form. કરવું 'to do' gives હું કરું છું and તે કરે છે. કહેવું 'to say' gives હું કહું છું. These verbs are irregular precisely because they are frequent: high-frequency items resist regularisation. The same set will reappear with further irregular forms in Unit 3 and in the future tense in Unit 4, so learning them thoroughly now pays off repeatedly. Note that the subjunctive-like uses શું કરું? 'what should I do?' and હું જાઉં? 'may I go?' drop the copula, which is what distinguishes a question about permission from a statement of fact. Irregular stems in the present: જવું → જા- (જાઉં, જાય) | કરવું → કર- (કરું, કરે) | કહેવું → કહ- (કહું).\nDropping the final copula turns the form into a request or deliberation:\n  હું જાઉં છું 'I am going' vs હું જાઉં? 'may I go?'"
+    },
+    {
+      "entity_id": "GRM-0016",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Expressing 'to go to' a place",
+      "keywords": [
+        "bazare",
+        "destination",
+        "direction",
+        "dukane",
+        "ghar",
+        "ghare",
+        "javu",
+        "location",
+        "mam",
+        "oblique",
+        "pase",
+        "to go to"
+      ],
+      "search_text": "Expressing 'to go to' a place With જવું 'to go', the destination usually appears without any postposition when it is a proper place name: હું ભારત જાઉં છું 'I am going to India' and હું મુંબઈ જાઉં છું 'I am going to Bombay' both use the bare noun. With a common noun, the destination normally takes the oblique ending -ે, as in હું દુકાને જાઉં છું 'I am going to the shops' and આપણે સાથે બજારે જઈએ છીએ 'we are going to the market together'. A destination that is a person rather than a place takes પાસે 'to, near', so છોકરો દીપક પાસે જાય છે is 'the boy goes to Deepak'. It is worth contrasting હું ભારત જાઉં છું 'I am going to India' with હું ભારતમાં હતી 'I was in India', where the postposition માં marks location rather than direction. Destination with જવું:\n  proper place name → bare noun (ભારત, મુંબઈ)\n  common noun → oblique -ે (દુકાને, બજારે, ઘેર)\n  person → NOUN + પાસે\nLocation, by contrast, uses માં."
+    },
+    {
+      "entity_id": "GRM-0017",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-002",
+      "title": "Idioms and exclamations",
+      "keywords": [
+        "conversation",
+        "exclamations",
+        "fixed expressions",
+        "how good",
+        "idioms",
+        "ke",
+        "ke kem",
+        "ke nahi",
+        "khabar nathi",
+        "tag questions"
+      ],
+      "search_text": "Idioms and exclamations Some expressions cannot be assembled from their parts and must be learned whole. ખબર નથી literally says 'news is not' but means 'I don't know'; ખાસ કંઈ નહિ is 'nothing special'; શું ખબર છે? is a conversational 'what's new?'. Exclamations are built with કેટલું or કેવું plus an adjective and no question mark of meaning, as in કેટલી સારી છે! 'how good!' and કેટલા બધા લોકો હતા! 'what a lot of people there were!'; note that કેટલું here is exclamatory rather than interrogative even though the word is the same. The tag question set તું આવે કે?, તું આવે કે નહિ? and તું આવે કે કેમ? all translate as 'you are coming, aren't you?' and differ only in the degree of doubt expressed. Because these are fixed, translating them word by word produces Gujarati that is grammatical but not idiomatic. Learn as unanalysed wholes; do not translate component by component.\nExclamation pattern: કેટલું / કેવું + ADJECTIVE + copula + '!'\nTag set: કે / કે નહિ / કે કેમ, in increasing degree of doubt."
+    },
+    {
+      "entity_id": "GRM-0018",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "The particles ને ne and નું nũ",
+      "keywords": [
+        "agreement",
+        "dative",
+        "definite object",
+        "genitive",
+        "indirect object",
+        "nam",
+        "ne",
+        "ni",
+        "no",
+        "num",
+        "possessive",
+        "postposition"
+      ],
+      "search_text": "The particles ને ne and નું nũ ને marks the person to whom or for whom something is done, and also marks a definite human object. In હું ભાઈને ચોપડી આપું છું 'I give the book to my brother', ને identifies ભાઈ as the recipient; in હું જગદીશભાઈને સાંભળું છું 'I listen to Jagdishbhai' it marks a definite human object. The noun before ને takes its oblique form, as always before a postposition. નું is the possessive and behaves quite differently: it is a variable form that agrees with the thing possessed, not with the possessor. So નીલાનો ભાઈ 'Neela's brother' has -નો because ભાઈ is masculine, while નીલાની બહેન 'Neela's sister' has -ની because બહેન is feminine. This reversal of expectation is the main difficulty: the possessor's gender is irrelevant. With pronouns the possessive appears as એનો, એની, એનું and so on. ને = indirect object / definite human object. Preceding noun takes the oblique form.\nનું = possessive, AGREEING WITH THE THING POSSESSED:\n  -નો (masc sg) | -ના (masc pl / oblique) | -ની (fem) | -નું (neut sg) | -નાં (neut pl)\nThe possessor's own gender has no effect."
+    },
+    {
+      "entity_id": "GRM-0019",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "Impersonal verbs",
+      "keywords": [
+        "agreement",
+        "dative subject",
+        "ene",
+        "experiencer",
+        "gamvu",
+        "i like",
+        "impersonal verbs",
+        "lagvu",
+        "malvu",
+        "mane",
+        "tamne",
+        "tane",
+        "thavu"
+      ],
+      "search_text": "Impersonal verbs A group of very common Gujarati verbs does not take an ordinary subject. Instead the person who experiences the state is marked with ને, and the verb agrees with the thing experienced. These include ગમવું 'to please', લાગવું 'to seem, to feel', થવું 'to happen' and મળવું 'to be obtained'. So મને ગમે છે is literally 'to-me it-pleases' and means 'I like it'; મને પૈસા મળે છે is 'to-me money is-obtained', meaning 'I earn money'. Because the experiencer is not the subject, the verb agrees with the other element, which is why આ છોકરા મને નથી ગમતા has the plural ગમતા agreeing with છોકરા and not with મને. The pronouns take special forms before ને: હું becomes મને, તું becomes તને, તે becomes તેને or એને, and તમે becomes તમને. Sentences of this shape must be built from the Gujarati pattern rather than translated from English. EXPERIENCER + ને + (THING) + IMPERSONAL VERB.\nThe verb agrees with the THING, never with the experiencer.\nPronoun forms: મને, તને, એને/તેને, અમને, તમને, એમને.\nCommon impersonal verbs: ગમવું, લાગવું, થવું, મળવું, પડવું."
+    },
+    {
+      "entity_id": "GRM-0020",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "Negatives: નથી, ન, નહિ and મા",
+      "keywords": [
+        "commands",
+        "ma",
+        "na",
+        "nahi",
+        "nathi",
+        "negation",
+        "negative",
+        "negative present",
+        "participle",
+        "prohibition",
+        "word order"
+      ],
+      "search_text": "Negatives: નથી, ન, નહિ and મા Gujarati has several negative words and they are not interchangeable. નથી negates a present statement and replaces the copula, as in તે રોજ નથી આવતો. ન is a general negator used before a verb, including in commands, as in ઘેર ન જાઓ! 'don't go home'. નહિ is a stronger or more emphatic negative and also serves as a standalone 'no', appearing in ઘેર નહિ જાઓ!. મા is used specifically in prohibitions and is somewhat softer or more familiar, as in ચિંતા મા કરો! 'don't worry!'. For polite negative requests the textbook shows ઘેર ન જશો!, which uses ન with the polite imperative form. In negative present statements the verb takes its participle form and both orders are acceptable: તે રોજ નથી આવતો and તે રોજ આવતો નથી. નથી  → negates a present statement; replaces the copula; takes a participle.\nન    → general negator, used before verbs and in commands.\nનહિ  → emphatic negative; also standalone 'no'.\nમા   → prohibition, familiar register.\nBoth orders are correct: [નથી + participle] and [participle + નથી]."
+    },
+    {
+      "entity_id": "GRM-0021",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "Commands and requests",
+      "keywords": [
+        "avje",
+        "avjo",
+        "avo",
+        "avsho",
+        "commands",
+        "imperative",
+        "jara",
+        "javo",
+        "politeness",
+        "prohibition",
+        "requests",
+        "third person imperative",
+        "wishes"
+      ],
+      "search_text": "Commands and requests Gujarati has a graded set of command forms, and choosing the wrong level is a social error rather than a grammatical one. The bare stem is the intimate command used with તું: કર! 'do!' and ઘેર જા! 'go home!'. Adding -ઓ gives the polite command used with તમે: ઘેર જાઓ! and અંદર આવો!. The -જે and -જો forms are gentler still and carry a sense of future or deferred action, giving આવજે! for તું and આવજો! for તમે, which is why આવજો doubles as 'goodbye'. The most polite request of all uses the future form, as in મારા ઘેર આવશો! 'would you please come to my house?'. The particle જરા 'just, a little' softens any request further, as in જરા મને ચોપડી આપો!. A third-person form also exists for wishes: આવો! 'may he come!' and ભગવાન એનું ભલું કરો! 'may God grant him good fortune!'. Politeness scale, least to most polite:\n  STEM (તું): જા! કર!\n  STEM + ઓ (તમે): જાઓ! આવો!\n  STEM + જે (તું) / જો (તમે): આવજે! આવજો!  — gentler, deferred\n  FUTURE form as request: આવશો!  — most polite\nSoftener: જરા. Negative commands: ન / નહિ / મા (see Negatives)."
+    },
+    {
+      "entity_id": "GRM-0022",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "More irregular present verb forms",
+      "keywords": [
+        "apvu",
+        "double construction",
+        "irregular verbs",
+        "jovu",
+        "jue",
+        "malvu",
+        "meet",
+        "obtain",
+        "present tense",
+        "rahevu",
+        "sambhalvu"
+      ],
+      "search_text": "More irregular present verb forms This unit adds more high-frequency verbs with unpredictable present stems. આપવું 'to give' gives હું આપું છું; સાંભળવું 'to listen' gives હું સાંભળું છું; રહેવું 'to stay, to live' gives હું રહું છું; જોવું 'to see, to wait for' gives તે જુએ છે; મળવું 'to meet' gives અમે મળીએ છીએ. Note that મળવું appears both as an ordinary verb meaning 'to meet', where the person met is marked with ને as in અમે અમારા મિત્રોને મળીએ છીએ, and as an impersonal verb meaning 'to be obtained', where the recipient is marked with ને as in મને પૈસા મળે છે. The two uses have different structures and must be distinguished. As with Unit 2's irregular verbs, these are learned as whole forms rather than derived. Irregular present stems: આપવું → આપ- | સાંભળવું → સાંભળ- | રહેવું → રહ- | જોવું → જુ- | મળવું → મળ-.\nમળવું has two constructions:\n  ordinary 'meet': SUBJECT + PERSON-ને + મળવું\n  impersonal 'be obtained': RECIPIENT-ને + THING + મળવું"
+    },
+    {
+      "entity_id": "GRM-0023",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "Pronouns with adverbials and સાથે",
+      "keywords": [
+        "eni sathe",
+        "mari sathe",
+        "oblique",
+        "pase",
+        "possessive form",
+        "postposition",
+        "pronouns",
+        "sathe",
+        "together",
+        "with"
+      ],
+      "search_text": "Pronouns with adverbials and સાથે When a pronoun combines with a postposition it takes its oblique or possessive form rather than its plain form, so 'with me' is મારી સાથે and 'with him' is એની સાથે. With a noun, Gujarati allows two patterns that the textbook presents as equivalent: ભાઈ સાથે and ભાઈની સાથે both mean 'with brother', the first using the bare noun and the second inserting the possessive. Both appear in તે ભાઈ સાથે આવે છે and તે ભાઈની સાથે આવે છે. પાસે 'near, with, in the possession of' behaves the same way, giving મારી પાસે 'with me, in my possession' and એની પાસે 'in his possession'. Note that સાથે can also be used adverbially with no noun at all, meaning simply 'together', as in આપણે સાથે બજારે જઈએ છીએ. PRONOUN + postposition → pronoun takes possessive/oblique form:\n  મારી સાથે | તમારી સાથે | એની સાથે | અમારી સાથે\nNOUN + સાથે or NOUN + ની સાથે — both correct.\nસાથે alone = 'together'."
+    },
+    {
+      "entity_id": "GRM-0024",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "Expressions for 'to have'",
+      "keywords": [
+        "ene",
+        "mare",
+        "mari pase",
+        "ne",
+        "no verb have",
+        "num",
+        "ownership",
+        "pase",
+        "possession",
+        "re",
+        "relatives",
+        "to have"
+      ],
+      "search_text": "Expressions for 'to have' Gujarati has no verb 'to have'. Possession is expressed with the verb 'to be' plus a construction chosen according to what is possessed, and the textbook distinguishes three. For portable objects and money, પાસે 'near, in the possession of' is used: મારી પાસે પૈસા છે 'I have money' and એની પાસે નવી ગાડી છે 'he has a new car'. For property and permanent possessions, the possessive નું is used: એનું એક મોટું ઘર છે 'she has a big house'. For relatives, ને or રે marks the possessor: એને બે છોકરા છે 'she has two boys' and મારે બે છોકરા છે 'I have two boys', and the negative મારે કોઈ બહેન નથી 'I don't have a sister'. In every case the verb agrees with the thing possessed, because that is the grammatical subject; the possessor is never the subject. No verb 'to have'. Use હોવું with one of three markers:\n  portable object / money → POSSESSOR + પાસે + THING + છે\n  property / permanent    → POSSESSOR + નું/નો/ની + THING + છે\n  relatives               → POSSESSOR + ને / રે + RELATIVE + છે\nThe verb agrees with the THING possessed."
+    },
+    {
+      "entity_id": "GRM-0025",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-003",
+      "title": "કોઈ koī, કંઈ kaṁī and the indefinites",
+      "keywords": [
+        "a few",
+        "anything",
+        "distributive",
+        "indefinite",
+        "kami",
+        "kashum",
+        "ketlak",
+        "koi",
+        "nothing",
+        "reduplication",
+        "some",
+        "someone",
+        "something",
+        "thodak"
+      ],
+      "search_text": "કોઈ koī, કંઈ kaṁī and the indefinites કોઈ refers to an indefinite person or a countable item: 'someone, anyone, some'. કંઈ refers to an indefinite thing or quantity: 'something, anything, any'. So કોઈ આવે છે! is 'someone's coming!' while કંઈ કામ છે? is 'is there any work?'. In negative sentences they become 'no one' and 'nothing': મારે કોઈ બહેન નથી 'I don't have a sister' and મેજ પર શું છે? – કંઈ નથી 'what's on the table? Nothing'. કશું is a stronger negative-polarity 'anything at all', used in તે કશું કામ નથી કરતો. For plural indefinites Gujarati has કેટલાક 'some' and થોડાક 'a few', which behave as adjectives and agree with their noun. Repetition, as in કોઈ કોઈ, gives a distributive sense: કોઈ કોઈ માણસો 'some people here and there' and કોઈ કોઈ વાર 'sometimes'. કોઈ  → indefinite PERSON or countable item ('someone, any')\nકંઈ  → indefinite THING or quantity ('something, any')\nકશું → emphatic negative-polarity 'anything at all'\nકેટલાક / થોડાક → plural 'some' / 'a few', agree like adjectives\nReduplication (કોઈ કોઈ) → distributive 'some here and there, sometimes'."
+    },
+    {
+      "entity_id": "GRM-0026",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "The future tense",
+      "keywords": [
+        "future tense",
+        "hashe",
+        "jaish",
+        "jashe",
+        "karish",
+        "karishu",
+        "karshe",
+        "karsho",
+        "no copula",
+        "presumptive",
+        "verb conjugation"
+      ],
+      "search_text": "The future tense The future is formed by adding -ીશ, -શે, -ીશું and -શો to the verb stem, and unlike the present it needs no following copula. The paradigm for કરવું is હું કરીશ, તું કરશે, તે કરશે, અમે કરીશું, તમે કરશો, તેઓ કરશે. The first person singular and plural take -ીશ and -ીશું, while the other persons take -શે or -શો. Several common verbs shorten or alter the stem: જવું gives હું જઈશ and તે જશે, થવું gives હું થઈશ and તે થશે, જોવું gives હું જોઈશ and તે જોશે, લેવું gives હું લઈશ and તે લેશે, and હોવું gives હું હોઈશ and તે હશે. The future also carries a presumptive sense: તે ઘેર હશે can mean 'he must be at home', an inference about the present rather than a prediction. Because it needs no copula, the future is structurally simpler than the present. Future = STEM + ending, with NO following copula:\n  હું -ીશ | તું -શે | તે -શે | અમે -ીશું | તમે -શો | તેઓ -શે\nIrregular stems: જવું→જઈશ/જશે | થવું→થઈશ/થશે | જોવું→જોઈશ/જોશે | લેવું→લઈશ/લેશે | હોવું→હોઈશ/હશે\nPresumptive use: future form for an inference about the present."
+    },
+    {
+      "entity_id": "GRM-0027",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "Expressions of purpose",
+      "keywords": [
+        "farva",
+        "in order to",
+        "infinitive oblique",
+        "jova mate",
+        "malva",
+        "mate",
+        "purpose",
+        "purpose clause",
+        "va form",
+        "word order"
+      ],
+      "search_text": "Expressions of purpose To express purpose, the verb takes the -વા ending and is placed before the main verb of motion or intention. હું ભાઈને મળવા જાઉં છું is 'I am going to meet my brother', where મળવા carries the purpose and જાઉં છું carries the motion. તે ફરવા જાય છે is 'she is going for a walk'. The postposition માટે 'for, in order to' may be added for emphasis or clarity, giving the fuller તેઓ ગાંધીજીનો આશ્રમ જોવા માટે અમદાવાદ જશે 'they will go to Ahmadabad in order to see Gandhi's ashram'. Both the bare -વા form and the -વા માટે form are correct, the latter being more explicit. The purpose clause always precedes the main verb, in keeping with Gujarati's verb-final structure, so the English order 'go to meet' is reversed to 'meet-go'. Purpose = VERB STEM + વા (+ માટે), placed BEFORE the main verb.\n  મળવા જાઉં છું 'go to meet' | ફરવા જાય છે 'go for a walk'\nમાટે is optional and adds explicitness.\nOrder is reversed relative to English: [purpose verb] + [main verb]."
+    },
+    {
+      "entity_id": "GRM-0028",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "કે ke and એમ em: reporting speech and thought",
+      "keywords": [
+        "em",
+        "indirect speech",
+        "ke",
+        "khabar che",
+        "lage che",
+        "quotation",
+        "reported speech",
+        "reporting",
+        "subordination",
+        "that clause"
+      ],
+      "search_text": "કે ke and એમ em: reporting speech and thought કે introduces a reported clause and works much like English 'that', standing between the main verb and the reported content: તેને ખબર છે કે આપણે આવીશું 'he knows that we will come' and મને લાગે છે કે તે આવશે 'I think that he will come'. એમ does the opposite job: it follows the reported content and points back to it, so the quoted material comes first and એમ closes it off. This gives નહિ જા, એમ નોકરને કહો 'tell the servant not to go', where the instruction comes first and એમ marks it as the thing being reported. The same pattern appears in તમે શું કરો છો, એમ આ માણસોને પૂછીએ 'let us ask these people what they are doing'. Choosing between them is largely a matter of whether the reported material precedes or follows. કે  → placed BEFORE the reported clause: MAIN VERB + કે + CLAUSE.\nએમ → placed AFTER the reported clause: CLAUSE + એમ + MAIN VERB.\nBoth report speech, thought or knowledge; the difference is position."
+    },
+    {
+      "entity_id": "GRM-0029",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "Repetition (reduplication)",
+      "keywords": [
+        "distributive",
+        "each own",
+        "intensification",
+        "koi koi",
+        "moti moti",
+        "potpotane",
+        "reduplication",
+        "repetition",
+        "shu shu",
+        "very"
+      ],
+      "search_text": "Repetition (reduplication) Repeating a word is a productive grammatical device in Gujarati, not a stylistic accident. With an adjective it intensifies: મોટી મોટી દુકાનો is 'very big shops' and જૂનાં જૂનાં is 'very old'. With a question word it distributes over several items: શું શું લેશો? asks 'what things will you take?' rather than 'what will you take?', expecting a list. With pronouns it gives a distributive 'each their own', as in બધા લોકો પોતપોતાને ઘેર જાય છે 'everyone is going to his own home', where પોતે is doubled into પોતપોતાને. The device was already met in Unit 3 with કોઈ કોઈ 'some here and there' and કોઈ કોઈ વાર 'sometimes'. Both copies keep the same agreement ending, so a reduplicated adjective agrees twice. Reduplication is productive:\n  ADJECTIVE + ADJECTIVE → intensification ('very ...')\n  QUESTION WORD + QUESTION WORD → distributive, expecting a list\n  PRONOUN doubling → 'each their own'\nBoth copies carry the same agreement ending."
+    },
+    {
+      "entity_id": "GRM-0030",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "The reflexive pronoun પોતે",
+      "keywords": [
+        "ambiguity",
+        "emphatic pronoun",
+        "her own",
+        "his own",
+        "oneself",
+        "own",
+        "potanu",
+        "pote",
+        "potpotanu",
+        "reflexive",
+        "reflexive possessive"
+      ],
+      "search_text": "The reflexive pronoun પોતે પોતે means 'oneself' and is used for emphasis, standing after the subject it reinforces: હું પોતે 'I myself' and તે પોતે 'he himself, she herself'. It does not change for person, so the same word serves all subjects, as in હું પોતે રોટલી બનાવીશ 'I shall make the breads myself'. Its possessive form પોતાનું 'one's own' is a variable adjective and agrees with the thing possessed: તે પોતાના ગામ જાય છે 'she is going to her own village' and એ એની પોતાની ગાડી છે 'this is his own car'. The essential point is that પોતાનું always refers back to the subject of its own clause, so it removes an ambiguity that English leaves open: 'he is going to his village' could mean someone else's village, while તે પોતાના ગામ જાય છે can only mean his own. Doubled as પોતપોતાનું it becomes distributive, 'each their own'. પોતે = emphatic 'oneself'; invariable; follows the subject.\nપોતાનું = reflexive possessive; variable, agrees with the THING possessed.\nપોતાનું always refers to the subject of its own clause.\nપોતપોતાનું = distributive 'each their own'."
+    },
+    {
+      "entity_id": "GRM-0031",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "More impersonal verbs: લાગવું, ભાવવું, ફાવવું, પડવું, ચાલવું",
+      "keywords": [
+        "bhavvu",
+        "bhukh",
+        "chalvu",
+        "experiencer",
+        "favvu",
+        "food liking",
+        "hungry",
+        "impersonal verbs",
+        "khabar padvu",
+        "lagvu",
+        "padvu",
+        "taras",
+        "thirsty",
+        "tired"
+      ],
+      "search_text": "More impersonal verbs: લાગવું, ભાવવું, ફાવવું, પડવું, ચાલવું This unit extends the impersonal pattern from Unit 3 to a wider set of everyday meanings. લાગવું covers bodily sensations and impressions: મને ભૂખ લાગે છે 'I feel hungry', મને તરસ લાગે છે 'I feel thirsty', છોકરીને થાક લાગે છે 'the girl feels tired' and આજે ગરમી લાગે છે ને? 'it's hot today, isn't it?'. ભાવવું is used specifically for liking food and drink, as in તમને ગુજરાતી ખોરાક ભાવે છે? 'do you like Gujarati food?', and is not interchangeable with ગમવું, which is the general 'to please'. ફાવવું means 'to suit, to be to one's liking': આ તમને ફાવે છે?. પડવું appears in ખબર પડવું 'to come to know' and in the physical sense in ફળ ઝાડ પરથી પડે છે. ચાલવું in એમ નહિ ચાલે means 'that won't do'. In every case the experiencer takes ને and the verb agrees with the thing. Same frame as Unit 3: EXPERIENCER + ને + THING + VERB; verb agrees with the THING.\n  લાગવું → sensations and impressions (ભૂખ, તરસ, થાક, ગરમી)\n  ભાવવું → liking FOOD and DRINK specifically\n  ફાવવું → suiting, being to one's liking\n  પડવું  → ખબર પડવું 'come to know'; also literal 'fall'\n  ચાલવું → 'to do, to be acceptable'"
+    },
+    {
+      "entity_id": "GRM-0032",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-004",
+      "title": "Expressing 'to know': જાણવું, ખબર છે, આવડવું and ઓળખવું",
+      "keywords": [
+        "acquaintance",
+        "avadvu",
+        "impersonal",
+        "janvu",
+        "khabar che",
+        "know how to",
+        "knowledge",
+        "olakhvu",
+        "skill",
+        "tam form",
+        "to know"
+      ],
+      "search_text": "Expressing 'to know': જાણવું, ખબર છે, આવડવું and ઓળખવું English uses one verb where Gujarati uses four, and the choice depends on what is known. જાણવું is used for knowing a fact and takes an ordinary subject: હું જાણું છું કે નીલા ભારતમાં છે. ખબર છે is an impersonal alternative for knowing a fact and takes ને: મને ખબર છે કે નીલા ભારતમાં છે. The two are close in meaning and the textbook gives them as parallel. આવડવું is used for a learned skill and is impersonal: મને ગુજરાતી આવડે છે 'I know Gujarati' in the sense of being able to use it, and with the -તાં form it expresses knowing how to do something, as in મને ગુજરાતી લખતાં આવડે છે 'I know how to write Gujarati'. ઓળખવું is used for being acquainted with a person and takes an ordinary subject: હું નીલાને ઓળખું છું 'I know Neela'. Using the wrong one is a meaning error rather than a grammatical one. Choose by WHAT is known:\n  fact          → જાણવું (ordinary subject) or મને ખબર છે (impersonal)\n  learned skill → આવડવું (impersonal, ને); + -તાં = 'know how to'\n  person        → ઓળખવું (ordinary subject, person marked with ને)"
+    },
+    {
+      "entity_id": "GRM-0033",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Need, necessity and wanting: જોઈએ and જરૂર",
+      "keywords": [
+        "agreement",
+        "impersonal",
+        "jarur",
+        "joie",
+        "joitu",
+        "mare",
+        "necessity",
+        "need",
+        "negative",
+        "shopping",
+        "want"
+      ],
+      "search_text": "Need, necessity and wanting: જોઈએ and જરૂર Wanting and needing are expressed impersonally. The person who needs is marked with -રે or -ને, and જોઈએ 'is needed' agrees with the thing needed: મારે નવાં કપડાં જોઈએ છે 'I want some new clothes' and મારે કાપડ જોઈએ છે 'I need some cloth'. The negative is મારે નવાં કપડાં નથી જોઈતાં, where the verb appears in its participle form and agrees with કપડાં. An alternative construction uses the noun જરૂર 'need' with the possessive: મને નવા જોડાની જરૂર છે 'I need some new shoes', where the thing needed takes the possessive ending before જરૂર. The negative of this is એને માટે મોંઘા કાપડની જરૂર નથી. The adjectival form જોઈતું 'needed, necessary' can modify a noun directly, as in મારે જોઈતી ચીજો 'the things which I need' and મારી પાસે જોઈતા પૈસા નથી. PERSON + રે/ને + THING + જોઈએ છે   — જોઈએ agrees with the THING\nNegative: PERSON + રે + THING + નથી જોઈતું/જોઈતાં (participle agrees with the thing)\nAlternative: PERSON + ને + THING-ની + જરૂર છે\nAdjectival: જોઈતું 'needed' modifies a noun and agrees with it."
+    },
+    {
+      "entity_id": "GRM-0034",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Pronouns and nouns as agents",
+      "keywords": [
+        "agent",
+        "e ending",
+        "ene",
+        "mare",
+        "need",
+        "not subject",
+        "noun agent",
+        "obligation",
+        "oblique",
+        "tamare",
+        "tare"
+      ],
+      "search_text": "Pronouns and nouns as agents Several Gujarati constructions require the person to appear in a special agent form rather than as a plain subject. For pronouns these are મારે, તારે, એને or એણે, અમારે, તમારે and એમને, and for nouns the ending -એ is added, as in વીણાએ નવાં કપડાં જોઈએ છે. These forms are required with the need and obligation constructions of this unit: મારે ઘેર જવું જોઈએ, મારે ઘણું કામ કરવું પડશે and તો ઘેર તારે શું કામ કરવું પડે?. The agent form is not a subject, which is why the verb does not agree with it; the verb agrees with the thing or the action instead. The plain object pronouns મને and તને, already known from Unit 3, are different forms with a different job, and confusing the two sets is the main difficulty. Agent forms: મારે | તારે | એને / એણે | અમારે | તમારે | એમને; nouns take -એ.\nRequired by: need (જોઈએ), obligation (પડવું), and the જવું જોઈએ family.\nThe agent is NOT the subject, so the verb never agrees with it."
+    },
+    {
+      "entity_id": "GRM-0035",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "The habitual present with હોવું",
+      "keywords": [
+        "aspect",
+        "atyare",
+        "current vs habitual",
+        "general truth",
+        "habitual present",
+        "hoti nathi",
+        "hoy che",
+        "jati hoy che",
+        "participle"
+      ],
+      "search_text": "The habitual present with હોવું Alongside the ordinary present, Gujarati has a habitual form built with હોય છે that expresses what is generally or always the case rather than what is true right now. The contrast is exact: અત્યારે તે ઘેર છે is 'he is at home now', while અત્યારે તે ઘેર હોય છે is 'he is generally at home at this time'. The same applies to full verbs, where the participle combines with હોય છે: અત્યારે તે ઘેર જાય છે 'she is going home now' contrasts with અત્યારે તે ઘેર જતી હોય છે 'she always goes home at this time'. The negatives follow the same pattern with હોતી નથી: અત્યારે તે ઘેર હોતી નથી and અત્યારે તે ઘેર જતી હોતી નથી. Note that the participle agrees with gender, so જતી is used for a feminine subject. The habitual is also used for general truths, as in સાંજે લંડનમાં રસ્તા પર ઘણી ગાડીઓ હોય છે. Current state:   SUBJECT + PLACE + છે\nHabitual state:  SUBJECT + PLACE + હોય છે\nHabitual action: SUBJECT + PARTICIPLE(-તો/-તી/-તું) + હોય છે\nNegatives: હોતી નથી / જતી હોતી નથી. The participle agrees with gender."
+    },
+    {
+      "entity_id": "GRM-0036",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Further uses of નું nũ",
+      "keywords": [
+        "about",
+        "agreement",
+        "ange",
+        "descriptive phrase",
+        "for",
+        "genitive",
+        "linking particle",
+        "num",
+        "of",
+        "pasenu",
+        "taraf",
+        "vagar"
+      ],
+      "search_text": "Further uses of નું nũ Beyond marking a possessor, નું links two nouns to form a descriptive phrase, and it still agrees with the second noun. It expresses origin or location, as in પાસેનું ગામ 'the nearby village', ગામના લોકો 'village people' and ઘરના ઓરડાઓ 'the rooms in the house'. It expresses purpose or intended use, as in પંજાબી સૂટનું કાપડ 'cloth for a Punjabi suit' and મુંબઈ તરફની બસ 'the bus for Bombay'. It combines with other words to form complex modifiers: ખાંડ વગરની ચા 'sugarless tea' uses વગર 'without', ભારત અંગેની વાત 'talk about India' uses અંગે 'about', and મારી પાસેના પૈસા 'the money I have with me' builds on પાસે. It also appears in the fixed pattern એકનું એક છોકરું 'an only child', where both parts agree with the noun. In every case the ending is chosen by the noun that follows, exactly as in Unit 3. નું links NOUN + NOUN and agrees with the SECOND noun:\n  origin/location → પાસેનું ગામ, ગામના લોકો\n  purpose/use     → પંજાબી સૂટનું કાપડ, મુંબઈ તરફની બસ\n  with particles  → વગરની (without), અંગેની (about), પાસેના (in one's possession)\n  fixed pattern   → એકનું એક 'only'"
+    },
+    {
+      "entity_id": "GRM-0037",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "More on need, necessity and wanting: the જવું જોઈએ family",
+      "keywords": [
+        "infinitive agreement",
+        "joie",
+        "mare",
+        "modal",
+        "must",
+        "necessity",
+        "negative",
+        "obligation",
+        "ought to",
+        "padshe",
+        "padvu",
+        "vanchvi",
+        "want to"
+      ],
+      "search_text": "More on need, necessity and wanting: the જવું જોઈએ family Gujarati builds a precise set of modal meanings from the agent form plus an infinitive plus one of three endings, and the textbook lays them out as a paradigm. With જોઈએ the meaning is 'ought to': મારે ઘેર જવું જોઈએ 'I ought to go home'. With છે the meaning is 'want to': મારે ઘેર જવું છે 'I want to go home'. With પડે છે the meaning is 'must, have to': મારે ઘેર જવું પડે છે 'I must go home'. The distinction is genuinely three-way and matters. The negatives are equally systematic: મારે ઘેર જવું નથી 'I don't want to go' against મારે ઘેર જવું નથી પડતું 'I don't need to go'. A critical detail is that when the object is feminine the infinitive itself agrees with it, which is why the same set with ચોપડી gives મારે આ ચોપડી વાંચવી જોઈએ, વાંચવી છે, વાંચવી પડે છે, all with -વી rather than -વું. Future obligation uses પડશે, as in મારે ઘણું કામ કરવું પડશે. AGENT (-રે) + INFINITIVE + modal ending:\n  + જોઈએ    → 'ought to'\n  + છે      → 'want to'\n  + પડે છે  → 'must, have to'   (future: પડશે)\nNegatives: + નથી → 'don't want to' ; + નથી પડતું → 'don't need to'\nThe infinitive AGREES with a feminine object: વાંચવી, not વાંચવું."
+    },
+    {
+      "entity_id": "GRM-0038",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Transitive and intransitive verbs",
+      "keywords": [
+        "definite object",
+        "differential object marking",
+        "direct object",
+        "human object",
+        "intransitive",
+        "ne",
+        "object",
+        "transitive",
+        "verb valency"
+      ],
+      "search_text": "Transitive and intransitive verbs A transitive verb takes an object and an intransitive verb does not, and the distinction matters in Gujarati because it determines whether ને is needed. In મારા ભાઈ મને પૈસા આપે છે 'my brother gives me money', આપવું is transitive and takes both a recipient marked with ને and a direct object. In હું તમને જોઉં છું 'I see you' and હું તને બજારમાં મળીશ 'I'll meet you in the market', the human object is marked with ને, following the rule from Unit 3 that definite human objects take ને. Intransitive verbs such as આવવું and જવું take no object at all. Many Gujarati verbs come in transitive and intransitive pairs, and the impersonal verbs of Units 3 and 4 are a special case in which the experiencer looks like a subject in English but is marked with ને in Gujarati. Knowing a verb's transitivity is therefore part of knowing the verb, and it should be recorded along with its meaning. Transitive verb → takes an object; a DEFINITE HUMAN object is marked with ને.\nIntransitive verb → no object; no ને.\nImpersonal verbs are a distinct third pattern: experiencer + ને, verb agrees with the thing.\nRecord transitivity as part of each verb's dictionary entry."
+    },
+    {
+      "entity_id": "GRM-0039",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Agreement of adjectives functioning as adverbs",
+      "keywords": [
+        "adverb",
+        "adverbial adjective",
+        "agreement",
+        "intransitive",
+        "neuter default",
+        "object agreement",
+        "transitive",
+        "vaheli",
+        "vahelo",
+        "vahelu"
+      ],
+      "search_text": "Agreement of adjectives functioning as adverbs When a variable adjective modifies a verb rather than a noun, it still has to agree with something, and which noun it picks changes the meaning. The textbook's minimal pair makes this exact: એ નાસ્તો વહેલો ખાય છે 'she eats her breakfast early' has વહેલો agreeing with the masculine object નાસ્તો, while એ વહેલું ખાય છે 'she eats early' has the neuter વહેલું because there is no object to agree with and the adverbial default is neuter. Similarly તે સવારે વહેલો ઊઠે છે 'he gets up early in the morning' has વહેલો agreeing with the masculine subject, since ઊઠવું is intransitive and has no object. Compare તે વહેલી સવારે ઊઠે છે 'he gets up in the early morning', where વહેલી is an ordinary adjective agreeing with the feminine noun સવારે. The rule is therefore that an adverbial adjective agrees with the object if there is one, otherwise with the subject, and takes the neuter form when it modifies the action alone. Adverbially used variable adjective agrees with:\n  the OBJECT, if the verb is transitive and has one\n  the SUBJECT, if the verb is intransitive\n  NEUTER (-ું), if it modifies the action alone with no target\nContrast with the ordinary attributive use, which agrees with its own noun."
+    },
+    {
+      "entity_id": "GRM-0040",
+      "entity_type": "grammar",
+      "lesson_id": "LSN-005",
+      "title": "Kinship terms and politeness",
+      "keywords": [
+        "bhaibahen",
+        "family",
+        "honorific",
+        "joint family",
+        "kaka",
+        "kinship",
+        "mabap",
+        "mama",
+        "masi",
+        "plural agreement",
+        "politeness",
+        "relatives",
+        "samyukt kutumb"
+      ],
+      "search_text": "Kinship terms and politeness Gujarati kinship vocabulary is far more specific than English and distinguishes relatives by which side of the family they belong to. કાકા is a father's brother while મામા is a mother's brother, and માસી is a mother's sister; English 'uncle' and 'aunt' cover all of these without distinction, so a learner translating from English must first decide which relative is meant. Compound terms cover groups: ભાઈબહેન is 'brothers and sisters' and માબાપ is 'parents', both formed by joining the two members. The politeness system met in Unit 1 applies throughout: the suffixes -ભાઈ, -બેન and -જી attach to kinship terms as well as to names, giving બાપુજી, and a relative addressed with an honorific takes plural agreement even when singular. The joint family, સંયુક્ત કુટુંબ, is the cultural background that makes these fine distinctions useful in daily conversation. Kinship is side-specific: કાકા = father's brother | મામા = mother's brother | માસી = mother's sister.\nCopulative compounds: ભાઈબહેન 'siblings' | માબાપ 'parents'.\nHonorific suffixes -ભાઈ / -બેન / -જી attach to kinship terms.\nAn honorific-addressed relative takes PLURAL agreement."
+    },
+    {
+      "entity_id": "VOC-0001",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "નમસ્તે!",
+      "english": "hello! (formal use among Hindus)",
+      "transliteration": "namaste!",
+      "search_text": "નમસ્તે! hello! (formal use among Hindus) namaste!"
+    },
+    {
+      "entity_id": "VOC-0002",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "મજામાં",
+      "english": "fine",
+      "transliteration": "majāmām",
+      "search_text": "મજામાં fine majāmām"
+    },
+    {
+      "entity_id": "VOC-0003",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ના",
+      "english": "no",
+      "transliteration": "nā",
+      "search_text": "ના no nā"
+    },
+    {
+      "entity_id": "VOC-0004",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "નથી",
+      "english": "(am) not",
+      "transliteration": "nathī",
+      "search_text": "નથી (am) not nathī"
+    },
+    {
+      "entity_id": "VOC-0005",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "અંગ્રેજ",
+      "english": "English, British (person)",
+      "transliteration": "amgrej",
+      "search_text": "અંગ્રેજ English, British (person) amgrej"
+    },
+    {
+      "entity_id": "VOC-0006",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "અમેરિકન",
+      "english": "American",
+      "transliteration": "amerikan",
+      "search_text": "અમેરિકન American amerikan"
+    },
+    {
+      "entity_id": "VOC-0007",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "અને",
+      "english": "and",
+      "transliteration": "ane",
+      "search_text": "અને and ane"
+    },
+    {
+      "entity_id": "VOC-0008",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "અહીં",
+      "english": "here",
+      "transliteration": "ahīm",
+      "search_text": "અહીં here ahīm"
+    },
+    {
+      "entity_id": "VOC-0009",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "નાનો",
+      "english": "young, small",
+      "transliteration": "nāno",
+      "search_text": "નાનો young, small nāno"
+    },
+    {
+      "entity_id": "VOC-0010",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "પણ",
+      "english": "but, also",
+      "transliteration": "pan",
+      "search_text": "પણ but, also pan"
+    },
+    {
+      "entity_id": "VOC-0011",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "હોશિયાર",
+      "english": "clever",
+      "transliteration": "hośīyār",
+      "search_text": "હોશિયાર clever hośīyār"
+    },
+    {
+      "entity_id": "VOC-0012",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "આળસુ",
+      "english": "lazy",
+      "transliteration": "āļsu",
+      "search_text": "આળસુ lazy āļsu"
+    },
+    {
+      "entity_id": "VOC-0013",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ભલે",
+      "english": "well then, OK, so be it",
+      "transliteration": "bhale",
+      "search_text": "ભલે well then, OK, so be it bhale"
+    },
+    {
+      "entity_id": "VOC-0014",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "આવજો!",
+      "english": "goodbye!",
+      "transliteration": "āvjo!",
+      "search_text": "આવજો! goodbye! āvjo!"
+    },
+    {
+      "entity_id": "VOC-0015",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "જૈન",
+      "english": "Jain, member of the Jaina religious community",
+      "transliteration": "jain",
+      "search_text": "જૈન Jain, member of the Jaina religious community jain"
+    },
+    {
+      "entity_id": "VOC-0016",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "પારસી",
+      "english": "Parsi, member of the Parsi religious community",
+      "transliteration": "pārsī",
+      "search_text": "પારસી Parsi, member of the Parsi religious community pārsī"
+    },
+    {
+      "entity_id": "VOC-0017",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "મુસલમાન",
+      "english": "Muslim, member of the Islamic community",
+      "transliteration": "musalmān",
+      "search_text": "મુસલમાન Muslim, member of the Islamic community musalmān"
+    },
+    {
+      "entity_id": "VOC-0018",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ખ્રિસ્તી",
+      "english": "Christian",
+      "transliteration": "khrīstī",
+      "search_text": "ખ્રિસ્તી Christian khrīstī"
+    },
+    {
+      "entity_id": "VOC-0019",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "માંદું",
+      "english": "ill",
+      "transliteration": "māmdum",
+      "search_text": "માંદું ill māmdum"
+    },
+    {
+      "entity_id": "VOC-0020",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "પાતળું",
+      "english": "thin, slim",
+      "transliteration": "pātļum",
+      "search_text": "પાતળું thin, slim pātļum"
+    },
+    {
+      "entity_id": "VOC-0021",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "જાડું",
+      "english": "fat",
+      "transliteration": "jādum",
+      "search_text": "જાડું fat jādum"
+    },
+    {
+      "entity_id": "VOC-0022",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "સ્ત્રી",
+      "english": "woman",
+      "transliteration": "strī",
+      "search_text": "સ્ત્રી woman strī"
+    },
+    {
+      "entity_id": "VOC-0023",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "બંગાળી",
+      "english": "Bengali",
+      "transliteration": "bamgāļī",
+      "search_text": "બંગાળી Bengali bamgāļī"
+    },
+    {
+      "entity_id": "VOC-0024",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "પંજાબી",
+      "english": "Panjabi",
+      "transliteration": "pamjābī",
+      "search_text": "પંજાબી Panjabi pamjābī"
+    },
+    {
+      "entity_id": "VOC-0025",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "મકાન",
+      "english": "house",
+      "transliteration": "makān",
+      "search_text": "મકાન house makān"
+    },
+    {
+      "entity_id": "VOC-0026",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ઓરડો",
+      "english": "room",
+      "transliteration": "ordo",
+      "search_text": "ઓરડો room ordo"
+    },
+    {
+      "entity_id": "VOC-0027",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "સફેદ",
+      "english": "white",
+      "transliteration": "saphed",
+      "search_text": "સફેદ white saphed"
+    },
+    {
+      "entity_id": "VOC-0028",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "મેજ",
+      "english": "table",
+      "transliteration": "mej",
+      "search_text": "મેજ table mej"
+    },
+    {
+      "entity_id": "VOC-0029",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ત્રણ",
+      "english": "three",
+      "transliteration": "traņ",
+      "search_text": "ત્રણ three traņ"
+    },
+    {
+      "entity_id": "VOC-0030",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "લાલ",
+      "english": "red",
+      "transliteration": "lāl",
+      "search_text": "લાલ red lāl"
+    },
+    {
+      "entity_id": "VOC-0031",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ખુરશી",
+      "english": "chair",
+      "transliteration": "khurśī",
+      "search_text": "ખુરશી chair khurśī"
+    },
+    {
+      "entity_id": "VOC-0032",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "સાફ",
+      "english": "clean",
+      "transliteration": "sāph",
+      "search_text": "સાફ clean sāph"
+    },
+    {
+      "entity_id": "VOC-0033",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ગંદું",
+      "english": "dirty",
+      "transliteration": "gamdum",
+      "search_text": "ગંદું dirty gamdum"
+    },
+    {
+      "entity_id": "VOC-0034",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ચાર",
+      "english": "four",
+      "transliteration": "cār",
+      "search_text": "ચાર four cār"
+    },
+    {
+      "entity_id": "VOC-0035",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ડૉક્ટર",
+      "english": "doctor",
+      "transliteration": "dokţar",
+      "search_text": "ડૉક્ટર doctor dokţar"
+    },
+    {
+      "entity_id": "VOC-0036",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "સાજુ",
+      "english": "well, in good health",
+      "transliteration": "sājum",
+      "search_text": "સાજુ well, in good health sājum"
+    },
+    {
+      "entity_id": "VOC-0037",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-001",
+      "gujarati": "ખુશ",
+      "english": "happy",
+      "transliteration": "khuś",
+      "search_text": "ખુશ happy khuś"
+    },
+    {
+      "entity_id": "VOC-0038",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "બસ",
+      "english": "OK",
+      "transliteration": "bas",
+      "search_text": "બસ OK bas"
+    },
+    {
+      "entity_id": "VOC-0039",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ખૂબ",
+      "english": "very",
+      "transliteration": "khūb",
+      "search_text": "ખૂબ very khūb"
+    },
+    {
+      "entity_id": "VOC-0040",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "બાપુજી",
+      "english": "daddy",
+      "transliteration": "bāpujī",
+      "search_text": "બાપુજી daddy bāpujī"
+    },
+    {
+      "entity_id": "VOC-0041",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "હતા",
+      "english": "(he) was",
+      "transliteration": "hatā",
+      "search_text": "હતા (he) was hatā"
+    },
+    {
+      "entity_id": "VOC-0042",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "તેથી",
+      "english": "therefore, and so",
+      "transliteration": "tethī",
+      "search_text": "તેથી therefore, and so tethī"
+    },
+    {
+      "entity_id": "VOC-0043",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "આજે",
+      "english": "today",
+      "transliteration": "āje",
+      "search_text": "આજે today āje"
+    },
+    {
+      "entity_id": "VOC-0044",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "કાલે",
+      "english": "yesterday / tomorrow",
+      "transliteration": "kāle",
+      "search_text": "કાલે yesterday / tomorrow kāle"
+    },
+    {
+      "entity_id": "VOC-0045",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "સવારે",
+      "english": "in the morning",
+      "transliteration": "savāre",
+      "search_text": "સવારે in the morning savāre"
+    },
+    {
+      "entity_id": "VOC-0046",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "બજારમાં",
+      "english": "in the bazaar, in the market",
+      "transliteration": "bajārmām",
+      "search_text": "બજારમાં in the bazaar, in the market bajārmām"
+    },
+    {
+      "entity_id": "VOC-0047",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "સારું!",
+      "english": "good!",
+      "transliteration": "sāru!",
+      "search_text": "સારું! good! sāru!"
+    },
+    {
+      "entity_id": "VOC-0048",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ચા",
+      "english": "tea",
+      "transliteration": "cā",
+      "search_text": "ચા tea cā"
+    },
+    {
+      "entity_id": "VOC-0049",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "કેવું",
+      "english": "what sort of, how?",
+      "transliteration": "kevum",
+      "search_text": "કેવું what sort of, how? kevum"
+    },
+    {
+      "entity_id": "VOC-0050",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ગરમ",
+      "english": "hot",
+      "transliteration": "garam",
+      "search_text": "ગરમ hot garam"
+    },
+    {
+      "entity_id": "VOC-0051",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ઠંડું",
+      "english": "cold",
+      "transliteration": "thamdum",
+      "search_text": "ઠંડું cold thamdum"
+    },
+    {
+      "entity_id": "VOC-0052",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "બહુ",
+      "english": "very, many",
+      "transliteration": "bahu",
+      "search_text": "બહુ very, many bahu"
+    },
+    {
+      "entity_id": "VOC-0053",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ખરાબ",
+      "english": "bad",
+      "transliteration": "kharāb",
+      "search_text": "ખરાબ bad kharāb"
+    },
+    {
+      "entity_id": "VOC-0054",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "પાણી",
+      "english": "water",
+      "transliteration": "pāņī",
+      "search_text": "પાણી water pāņī"
+    },
+    {
+      "entity_id": "VOC-0055",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "નવું",
+      "english": "new",
+      "transliteration": "navum",
+      "search_text": "નવું new navum"
+    },
+    {
+      "entity_id": "VOC-0056",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ચોપડી",
+      "english": "book",
+      "transliteration": "copdī",
+      "search_text": "ચોપડી book copdī"
+    },
+    {
+      "entity_id": "VOC-0057",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "મિત્ર",
+      "english": "friend",
+      "transliteration": "mitra",
+      "search_text": "મિત્ર friend mitra"
+    },
+    {
+      "entity_id": "VOC-0058",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "વિદ્યાર્થી",
+      "english": "student (male)",
+      "transliteration": "vidyārthī",
+      "search_text": "વિદ્યાર્થી student (male) vidyārthī"
+    },
+    {
+      "entity_id": "VOC-0059",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "વિદ્યાર્થિની",
+      "english": "student (female)",
+      "transliteration": "vidyārthinī",
+      "search_text": "વિદ્યાર્થિની student (female) vidyārthinī"
+    },
+    {
+      "entity_id": "VOC-0060",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "કેટલું",
+      "english": "how much, how many?",
+      "transliteration": "keţlum",
+      "search_text": "કેટલું how much, how many? keţlum"
+    },
+    {
+      "entity_id": "VOC-0061",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "વર્ગ",
+      "english": "class",
+      "transliteration": "varg",
+      "search_text": "વર્ગ class varg"
+    },
+    {
+      "entity_id": "VOC-0062",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ચાલો",
+      "english": "let's go!",
+      "transliteration": "cālo!",
+      "search_text": "ચાલો let's go! cālo!"
+    },
+    {
+      "entity_id": "VOC-0063",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ઓછું",
+      "english": "few, insufficient",
+      "transliteration": "ochum",
+      "search_text": "ઓછું few, insufficient ochum"
+    },
+    {
+      "entity_id": "VOC-0064",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ખબર",
+      "english": "news",
+      "transliteration": "khabar",
+      "search_text": "ખબર news khabar"
+    },
+    {
+      "entity_id": "VOC-0065",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ઘણું",
+      "english": "much, many, quite",
+      "transliteration": "ghaņum",
+      "search_text": "ઘણું much, many, quite ghaņum"
+    },
+    {
+      "entity_id": "VOC-0066",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "ક્યારે?",
+      "english": "when?",
+      "transliteration": "kyāre?",
+      "search_text": "ક્યારે? when? kyāre?"
+    },
+    {
+      "entity_id": "VOC-0067",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "બપોરે",
+      "english": "in the afternoon",
+      "transliteration": "bapore",
+      "search_text": "બપોરે in the afternoon bapore"
+    },
+    {
+      "entity_id": "VOC-0068",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "શિક્ષક",
+      "english": "teacher (male)",
+      "transliteration": "śikşak",
+      "search_text": "શિક્ષક teacher (male) śikşak"
+    },
+    {
+      "entity_id": "VOC-0069",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "શિક્ષિકા",
+      "english": "teacher (female)",
+      "transliteration": "śikşikā",
+      "search_text": "શિક્ષિકા teacher (female) śikşikā"
+    },
+    {
+      "entity_id": "VOC-0070",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-002",
+      "gujarati": "અભ્યાસ",
+      "english": "study",
+      "transliteration": "abhyās",
+      "search_text": "અભ્યાસ study abhyās"
+    },
+    {
+      "entity_id": "VOC-0071",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "તમારું",
+      "english": "your",
+      "transliteration": "tamārum",
+      "search_text": "તમારું your tamārum"
+    },
+    {
+      "entity_id": "VOC-0072",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "મારું",
+      "english": "mine",
+      "transliteration": "mārum",
+      "search_text": "મારું mine mārum"
+    },
+    {
+      "entity_id": "VOC-0073",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "વેંબલી",
+      "english": "Wembley",
+      "transliteration": "Vemblī",
+      "search_text": "વેંબલી Wembley Vemblī"
+    },
+    {
+      "entity_id": "VOC-0074",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "સસ્તું",
+      "english": "cheap",
+      "transliteration": "sastum",
+      "search_text": "સસ્તું cheap sastum"
+    },
+    {
+      "entity_id": "VOC-0075",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ચીજ",
+      "english": "thing",
+      "transliteration": "cīj",
+      "search_text": "ચીજ thing cīj"
+    },
+    {
+      "entity_id": "VOC-0076",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "રસ્તામાં",
+      "english": "on the street, in the street",
+      "transliteration": "rastāmām",
+      "search_text": "રસ્તામાં on the street, in the street rastāmām"
+    },
+    {
+      "entity_id": "VOC-0077",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "અમારું",
+      "english": "our",
+      "transliteration": "amārum",
+      "search_text": "અમારું our amārum"
+    },
+    {
+      "entity_id": "VOC-0078",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "મળવું",
+      "english": "to meet / to get",
+      "transliteration": "maļvum",
+      "search_text": "મળવું to meet / to get maļvum"
+    },
+    {
+      "entity_id": "VOC-0079",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "શહેર",
+      "english": "city",
+      "transliteration": "śaher",
+      "search_text": "શહેર city śaher"
+    },
+    {
+      "entity_id": "VOC-0080",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "સાત",
+      "english": "seven",
+      "transliteration": "sāt",
+      "search_text": "સાત seven sāt"
+    },
+    {
+      "entity_id": "VOC-0081",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "પત્ની",
+      "english": "wife",
+      "transliteration": "patnī",
+      "search_text": "પત્ની wife patnī"
+    },
+    {
+      "entity_id": "VOC-0082",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "જૂનું",
+      "english": "old",
+      "transliteration": "jūnum",
+      "search_text": "જૂનું old jūnum"
+    },
+    {
+      "entity_id": "VOC-0083",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "સામાન",
+      "english": "luggage, furniture",
+      "transliteration": "sāmān",
+      "search_text": "સામાન luggage, furniture sāmān"
+    },
+    {
+      "entity_id": "VOC-0084",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "બારી",
+      "english": "window",
+      "transliteration": "bārī",
+      "search_text": "બારી window bārī"
+    },
+    {
+      "entity_id": "VOC-0085",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "પ્રકાશ",
+      "english": "light",
+      "transliteration": "prakāś",
+      "search_text": "પ્રકાશ light prakāś"
+    },
+    {
+      "entity_id": "VOC-0086",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "સુંદર",
+      "english": "beautiful",
+      "transliteration": "sumdar",
+      "search_text": "સુંદર beautiful sumdar"
+    },
+    {
+      "entity_id": "VOC-0087",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "દિવસ",
+      "english": "day",
+      "transliteration": "divas",
+      "search_text": "દિવસ day divas"
+    },
+    {
+      "entity_id": "VOC-0088",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ભાડું",
+      "english": "rent",
+      "transliteration": "bhāđum",
+      "search_text": "ભાડું rent bhāđum"
+    },
+    {
+      "entity_id": "VOC-0089",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "મોંઘું",
+      "english": "expensive",
+      "transliteration": "momghum",
+      "search_text": "મોંઘું expensive momghum"
+    },
+    {
+      "entity_id": "VOC-0090",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "હવે",
+      "english": "now",
+      "transliteration": "have",
+      "search_text": "હવે now have"
+    },
+    {
+      "entity_id": "VOC-0091",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ભાઈબહેન",
+      "english": "brothers and sisters",
+      "transliteration": "bhāībahen",
+      "search_text": "ભાઈબહેન brothers and sisters bhāībahen"
+    },
+    {
+      "entity_id": "VOC-0092",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "નામ",
+      "english": "name",
+      "transliteration": "nām",
+      "search_text": "નામ name nām"
+    },
+    {
+      "entity_id": "VOC-0093",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "કાકા",
+      "english": "uncle",
+      "transliteration": "kākā",
+      "search_text": "કાકા uncle kākā"
+    },
+    {
+      "entity_id": "VOC-0094",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "દીકરો",
+      "english": "son",
+      "transliteration": "dīkro",
+      "search_text": "દીકરો son dīkro"
+    },
+    {
+      "entity_id": "VOC-0095",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ઠોક",
+      "english": "OK",
+      "transliteration": "ţhīk",
+      "search_text": "ઠોક OK ţhīk"
+    },
+    {
+      "entity_id": "VOC-0096",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "માણસ",
+      "english": "person",
+      "transliteration": "māņas",
+      "search_text": "માણસ person māņas"
+    },
+    {
+      "entity_id": "VOC-0097",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "જુઓ!",
+      "english": "look!",
+      "transliteration": "juo!",
+      "search_text": "જુઓ! look! juo!"
+    },
+    {
+      "entity_id": "VOC-0098",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "જરૂર",
+      "english": "certainly",
+      "transliteration": "jarūr",
+      "search_text": "જરૂર certainly jarūr"
+    },
+    {
+      "entity_id": "VOC-0099",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ફાઈન",
+      "english": "fine",
+      "transliteration": "phāin",
+      "search_text": "ફાઈન fine phāin"
+    },
+    {
+      "entity_id": "VOC-0100",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ઓટલો",
+      "english": "verandah at the front of a house",
+      "transliteration": "otlo",
+      "search_text": "ઓટલો verandah at the front of a house otlo"
+    },
+    {
+      "entity_id": "VOC-0101",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "પડસાળ",
+      "english": "room at the front of a house",
+      "transliteration": "padsāļ",
+      "search_text": "પડસાળ room at the front of a house padsāļ"
+    },
+    {
+      "entity_id": "VOC-0102",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ચોક",
+      "english": "internal courtyard",
+      "transliteration": "cok",
+      "search_text": "ચોક internal courtyard cok"
+    },
+    {
+      "entity_id": "VOC-0103",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "બેઠક",
+      "english": "living room",
+      "transliteration": "beţhak",
+      "search_text": "બેઠક living room beţhak"
+    },
+    {
+      "entity_id": "VOC-0104",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "રસોડું",
+      "english": "kitchen",
+      "transliteration": "rasodum",
+      "search_text": "રસોડું kitchen rasodum"
+    },
+    {
+      "entity_id": "VOC-0105",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "શીખવું",
+      "english": "to learn",
+      "transliteration": "śīkhvum",
+      "search_text": "શીખવું to learn śīkhvum"
+    },
+    {
+      "entity_id": "VOC-0106",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "સહેલું",
+      "english": "easy",
+      "transliteration": "sahelum",
+      "search_text": "સહેલું easy sahelum"
+    },
+    {
+      "entity_id": "VOC-0107",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "અઘરું",
+      "english": "difficult, hard",
+      "transliteration": "aghrum",
+      "search_text": "અઘરું difficult, hard aghrum"
+    },
+    {
+      "entity_id": "VOC-0108",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-003",
+      "gujarati": "ધીમે",
+      "english": "slowly",
+      "transliteration": "dhīme",
+      "search_text": "ધીમે slowly dhīme"
+    },
+    {
+      "entity_id": "VOC-0109",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "રજા",
+      "english": "holiday",
+      "transliteration": "rajā",
+      "search_text": "રજા holiday rajā"
+    },
+    {
+      "entity_id": "VOC-0110",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ટ્રેનમાં",
+      "english": "by train",
+      "transliteration": "trenmām",
+      "search_text": "ટ્રેનમાં by train trenmām"
+    },
+    {
+      "entity_id": "VOC-0111",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "આવશે",
+      "english": "he/she/it will come",
+      "transliteration": "āvśe",
+      "search_text": "આવશે he/she/it will come āvśe"
+    },
+    {
+      "entity_id": "VOC-0112",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "સાથે",
+      "english": "together",
+      "transliteration": "sāthe",
+      "search_text": "સાથે together sāthe"
+    },
+    {
+      "entity_id": "VOC-0113",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "માસી",
+      "english": "aunt (mother's sister)",
+      "transliteration": "māśī",
+      "search_text": "માસી aunt (mother's sister) māśī"
+    },
+    {
+      "entity_id": "VOC-0114",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "મામા",
+      "english": "uncle (mother's brother)",
+      "transliteration": "māmā",
+      "search_text": "મામા uncle (mother's brother) māmā"
+    },
+    {
+      "entity_id": "VOC-0115",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "વગેરે",
+      "english": "etc.",
+      "transliteration": "vagere",
+      "search_text": "વગેરે etc. vagere"
+    },
+    {
+      "entity_id": "VOC-0116",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "નદી",
+      "english": "river",
+      "transliteration": "nadī",
+      "search_text": "નદી river nadī"
+    },
+    {
+      "entity_id": "VOC-0117",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "સાબરમતી",
+      "english": "Sabarmati (name of a river)",
+      "transliteration": "Sābarmatī",
+      "search_text": "સાબરમતી Sabarmati (name of a river) Sābarmatī"
+    },
+    {
+      "entity_id": "VOC-0118",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ગાંધીજી",
+      "english": "Mahatma Gandhi",
+      "transliteration": "Gāmdhījī",
+      "search_text": "ગાંધીજી Mahatma Gandhi Gāmdhījī"
+    },
+    {
+      "entity_id": "VOC-0119",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "આશ્રમ",
+      "english": "ashram",
+      "transliteration": "āśram",
+      "search_text": "આશ્રમ ashram āśram"
+    },
+    {
+      "entity_id": "VOC-0120",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "મા",
+      "english": "Mum",
+      "transliteration": "Mā",
+      "search_text": "મા Mum Mā"
+    },
+    {
+      "entity_id": "VOC-0121",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ત્યારે",
+      "english": "then",
+      "transliteration": "tyāre",
+      "search_text": "ત્યારે then tyāre"
+    },
+    {
+      "entity_id": "VOC-0122",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "સૌરાષ્ટ્ર",
+      "english": "Saurashtra, peninsular Gujarat",
+      "transliteration": "Saurāşţra",
+      "search_text": "સૌરાષ્ટ્ર Saurashtra, peninsular Gujarat Saurāşţra"
+    },
+    {
+      "entity_id": "VOC-0123",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "જમવું",
+      "english": "to eat, to dine",
+      "transliteration": "jamvum",
+      "search_text": "જમવું to eat, to dine jamvum"
+    },
+    {
+      "entity_id": "VOC-0124",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ખોરાક",
+      "english": "food (cuisine, style of food)",
+      "transliteration": "khorāk",
+      "search_text": "ખોરાક food (cuisine, style of food) khorāk"
+    },
+    {
+      "entity_id": "VOC-0125",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ખાવાનું",
+      "english": "food",
+      "transliteration": "khāvānum",
+      "search_text": "ખાવાનું food khāvānum"
+    },
+    {
+      "entity_id": "VOC-0126",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "પોતે",
+      "english": "oneself, self",
+      "transliteration": "pote",
+      "search_text": "પોતે oneself, self pote"
+    },
+    {
+      "entity_id": "VOC-0127",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "હમેશાં",
+      "english": "always",
+      "transliteration": "hameśām",
+      "search_text": "હમેશાં always hameśām"
+    },
+    {
+      "entity_id": "VOC-0128",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "પોતાનું",
+      "english": "one's own/own",
+      "transliteration": "potānum",
+      "search_text": "પોતાનું one's own/own potānum"
+    },
+    {
+      "entity_id": "VOC-0129",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "શાકાહારી",
+      "english": "vegetarian",
+      "transliteration": "śākāhārī",
+      "search_text": "શાકાહારી vegetarian śākāhārī"
+    },
+    {
+      "entity_id": "VOC-0130",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "માંસાહારી",
+      "english": "non-vegetarian",
+      "transliteration": "māmsāhārī",
+      "search_text": "માંસાહારી non-vegetarian māmsāhārī"
+    },
+    {
+      "entity_id": "VOC-0131",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "શાક",
+      "english": "vegetable",
+      "transliteration": "śāk",
+      "search_text": "શાક vegetable śāk"
+    },
+    {
+      "entity_id": "VOC-0132",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "રોટલી",
+      "english": "bread",
+      "transliteration": "roţlī",
+      "search_text": "રોટલી bread roţlī"
+    },
+    {
+      "entity_id": "VOC-0133",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "દાળભાત",
+      "english": "rice and lentils",
+      "transliteration": "dāļbhāt",
+      "search_text": "દાળભાત rice and lentils dāļbhāt"
+    },
+    {
+      "entity_id": "VOC-0134",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "જલદી",
+      "english": "quickly, soon",
+      "transliteration": "jaldī",
+      "search_text": "જલદી quickly, soon jaldī"
+    },
+    {
+      "entity_id": "VOC-0135",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "બનાવવું",
+      "english": "to make, do",
+      "transliteration": "banāvvum",
+      "search_text": "બનાવવું to make, do banāvvum"
+    },
+    {
+      "entity_id": "VOC-0136",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ખાવું",
+      "english": "to eat",
+      "transliteration": "khāvum",
+      "search_text": "ખાવું to eat khāvum"
+    },
+    {
+      "entity_id": "VOC-0137",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ખાંડ",
+      "english": "sugar",
+      "transliteration": "khāmd",
+      "search_text": "ખાંડ sugar khāmd"
+    },
+    {
+      "entity_id": "VOC-0138",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "પીવું",
+      "english": "to drink",
+      "transliteration": "pīvum",
+      "search_text": "પીવું to drink pīvum"
+    },
+    {
+      "entity_id": "VOC-0139",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "હાથ",
+      "english": "hand, arm",
+      "transliteration": "hāth",
+      "search_text": "હાથ hand, arm hāth"
+    },
+    {
+      "entity_id": "VOC-0140",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "બેસવું",
+      "english": "to sit",
+      "transliteration": "besvum",
+      "search_text": "બેસવું to sit besvum"
+    },
+    {
+      "entity_id": "VOC-0141",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "પહેરવું",
+      "english": "to wear, to dress",
+      "transliteration": "pahervum",
+      "search_text": "પહેરવું to wear, to dress pahervum"
+    },
+    {
+      "entity_id": "VOC-0142",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "કપડાં",
+      "english": "clothes",
+      "transliteration": "kapđām",
+      "search_text": "કપડાં clothes kapđām"
+    },
+    {
+      "entity_id": "VOC-0143",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ખરીદવું",
+      "english": "to buy",
+      "transliteration": "kharīdvum",
+      "search_text": "ખરીદવું to buy kharīdvum"
+    },
+    {
+      "entity_id": "VOC-0144",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ઘાઘરો",
+      "english": "skirt",
+      "transliteration": "ghāgharo",
+      "search_text": "ઘાઘરો skirt ghāgharo"
+    },
+    {
+      "entity_id": "VOC-0145",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ઓઢણી",
+      "english": "scarf, veil",
+      "transliteration": "ođhaņī",
+      "search_text": "ઓઢણી scarf, veil ođhaņī"
+    },
+    {
+      "entity_id": "VOC-0146",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "સાડી",
+      "english": "sari",
+      "transliteration": "sāđī",
+      "search_text": "સાડી sari sāđī"
+    },
+    {
+      "entity_id": "VOC-0147",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "કાપડ",
+      "english": "cloth",
+      "transliteration": "kāpađ",
+      "search_text": "કાપડ cloth kāpađ"
+    },
+    {
+      "entity_id": "VOC-0148",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "દરજી",
+      "english": "tailor",
+      "transliteration": "darjī",
+      "search_text": "દરજી tailor darjī"
+    },
+    {
+      "entity_id": "VOC-0149",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "સીવવું",
+      "english": "to sew",
+      "transliteration": "sīvvum",
+      "search_text": "સીવવું to sew sīvvum"
+    },
+    {
+      "entity_id": "VOC-0150",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "પહેરવેશ",
+      "english": "dress, costume",
+      "transliteration": "paherveś",
+      "search_text": "પહેરવેશ dress, costume paherveś"
+    },
+    {
+      "entity_id": "VOC-0151",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-004",
+      "gujarati": "ધોતિયું",
+      "english": "dhoti",
+      "transliteration": "dhotiyum",
+      "search_text": "ધોતિયું dhoti dhotiyum"
+    },
+    {
+      "entity_id": "VOC-0152",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "જોડો",
+      "english": "shoe",
+      "transliteration": "jođo",
+      "search_text": "જોડો shoe jođo"
+    },
+    {
+      "entity_id": "VOC-0153",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "કદાચ",
+      "english": "perhaps",
+      "transliteration": "kadāc",
+      "search_text": "કદાચ perhaps kadāc"
+    },
+    {
+      "entity_id": "VOC-0154",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "મદદ",
+      "english": "help, aid",
+      "transliteration": "madad",
+      "search_text": "મદદ help, aid madad"
+    },
+    {
+      "entity_id": "VOC-0155",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "હોટેલ",
+      "english": "hotel, cafe",
+      "transliteration": "hoţel",
+      "search_text": "હોટેલ hotel, cafe hoţel"
+    },
+    {
+      "entity_id": "VOC-0156",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "બોલાવવું",
+      "english": "call, invite, summon",
+      "transliteration": "bolāvvum",
+      "search_text": "બોલાવવું call, invite, summon bolāvvum"
+    },
+    {
+      "entity_id": "VOC-0157",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "માબાપ",
+      "english": "parents",
+      "transliteration": "mābāp",
+      "search_text": "માબાપ parents mābāp"
+    },
+    {
+      "entity_id": "VOC-0158",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "તો",
+      "english": "then",
+      "transliteration": "to",
+      "search_text": "તો then to"
+    },
+    {
+      "entity_id": "VOC-0159",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ઊઠવું",
+      "english": "to rise, get up",
+      "transliteration": "ūţhvum",
+      "search_text": "ઊઠવું to rise, get up ūţhvum"
+    },
+    {
+      "entity_id": "VOC-0160",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "વિમાનમથક",
+      "english": "airport",
+      "transliteration": "vimānmathak",
+      "search_text": "વિમાનમથક airport vimānmathak"
+    },
+    {
+      "entity_id": "VOC-0161",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "થાળી",
+      "english": "thali, plate",
+      "transliteration": "thāļī",
+      "search_text": "થાળી thali, plate thāļī"
+    },
+    {
+      "entity_id": "VOC-0162",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "નોકરી",
+      "english": "service, employment",
+      "transliteration": "nokrī",
+      "search_text": "નોકરી service, employment nokrī"
+    },
+    {
+      "entity_id": "VOC-0163",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "વિષે",
+      "english": "about",
+      "transliteration": "vişe",
+      "search_text": "વિષે about vişe"
+    },
+    {
+      "entity_id": "VOC-0164",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ઇન્શાઅલ્લાહ!",
+      "english": "God willing!",
+      "transliteration": "inśāallāh!",
+      "search_text": "ઇન્શાઅલ્લાહ! God willing! inśāallāh!"
+    },
+    {
+      "entity_id": "VOC-0165",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "સુથાર",
+      "english": "carpenter",
+      "transliteration": "suthār",
+      "search_text": "સુથાર carpenter suthār"
+    },
+    {
+      "entity_id": "VOC-0166",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ઉનાળો",
+      "english": "summer",
+      "transliteration": "unāļo",
+      "search_text": "ઉનાળો summer unāļo"
+    },
+    {
+      "entity_id": "VOC-0167",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "નાતાલ",
+      "english": "Christmas",
+      "transliteration": "nātāl",
+      "search_text": "નાતાલ Christmas nātāl"
+    },
+    {
+      "entity_id": "VOC-0168",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ભારે",
+      "english": "very, heavy, etc.",
+      "transliteration": "bhāre",
+      "search_text": "ભારે very, heavy, etc. bhāre"
+    },
+    {
+      "entity_id": "VOC-0169",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "શિયાળો",
+      "english": "winter",
+      "transliteration": "śiyāļo",
+      "search_text": "શિયાળો winter śiyāļo"
+    },
+    {
+      "entity_id": "VOC-0170",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ગામડું",
+      "english": "village",
+      "transliteration": "gāmdum",
+      "search_text": "ગામડું village gāmdum"
+    },
+    {
+      "entity_id": "VOC-0171",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "જમીન",
+      "english": "land, ground, floor",
+      "transliteration": "jamīn",
+      "search_text": "જમીન land, ground, floor jamīn"
+    },
+    {
+      "entity_id": "VOC-0172",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "તેઓ",
+      "english": "he (i.e., my husband)",
+      "transliteration": "teo",
+      "search_text": "તેઓ he (i.e., my husband) teo"
+    },
+    {
+      "entity_id": "VOC-0173",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ખેડૂત",
+      "english": "farmer, peasant",
+      "transliteration": "khedūt",
+      "search_text": "ખેડૂત farmer, peasant khedūt"
+    },
+    {
+      "entity_id": "VOC-0174",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ખેતર",
+      "english": "field",
+      "transliteration": "khetar",
+      "search_text": "ખેતર field khetar"
+    },
+    {
+      "entity_id": "VOC-0175",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "જોઈતું",
+      "english": "necessary",
+      "transliteration": "joītum",
+      "search_text": "જોઈતું necessary joītum"
+    },
+    {
+      "entity_id": "VOC-0176",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "મગફળી",
+      "english": "groundnut, peanut",
+      "transliteration": "magphaļī",
+      "search_text": "મગફળી groundnut, peanut magphaļī"
+    },
+    {
+      "entity_id": "VOC-0177",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "પાક",
+      "english": "crop",
+      "transliteration": "pāk",
+      "search_text": "પાક crop pāk"
+    },
+    {
+      "entity_id": "VOC-0178",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "વરસ",
+      "english": "year",
+      "transliteration": "varas",
+      "search_text": "વરસ year varas"
+    },
+    {
+      "entity_id": "VOC-0179",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "અંબાજી",
+      "english": "Ambaji, Mother Goddess",
+      "transliteration": "Ambājī",
+      "search_text": "અંબાજી Ambaji, Mother Goddess Ambājī"
+    },
+    {
+      "entity_id": "VOC-0180",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "મંદિર",
+      "english": "temple, area of worship in the house",
+      "transliteration": "mamdir",
+      "search_text": "મંદિર temple, area of worship in the house mamdir"
+    },
+    {
+      "entity_id": "VOC-0181",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "પૂજા",
+      "english": "worship",
+      "transliteration": "pūjā",
+      "search_text": "પૂજા worship pūjā"
+    },
+    {
+      "entity_id": "VOC-0182",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ઑફિસ",
+      "english": "office",
+      "transliteration": "ophis",
+      "search_text": "ઑફિસ office ophis"
+    },
+    {
+      "entity_id": "VOC-0183",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "નીકળવું",
+      "english": "to set out, depart",
+      "transliteration": "nīkaļvum",
+      "search_text": "નીકળવું to set out, depart nīkaļvum"
+    },
+    {
+      "entity_id": "VOC-0184",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "બસ",
+      "english": "bus",
+      "transliteration": "bas",
+      "search_text": "બસ bus bas"
+    },
+    {
+      "entity_id": "VOC-0185",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ચિકાર",
+      "english": "crowded",
+      "transliteration": "cikār",
+      "search_text": "ચિકાર crowded cikār"
+    },
+    {
+      "entity_id": "VOC-0186",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "ગડબડ",
+      "english": "noise",
+      "transliteration": "gađbađ",
+      "search_text": "ગડબડ noise gađbađ"
+    },
+    {
+      "entity_id": "VOC-0187",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "છોડવું",
+      "english": "to leave",
+      "transliteration": "chođvum",
+      "search_text": "છોડવું to leave chođvum"
+    },
+    {
+      "entity_id": "VOC-0188",
+      "entity_type": "vocabulary",
+      "lesson_id": "LSN-005",
+      "gujarati": "વાણિયો",
+      "english": "merchant, Bania",
+      "transliteration": "vāņiyo",
+      "search_text": "વાણિયો merchant, Bania vāņiyo"
+    }
+  ]
+}

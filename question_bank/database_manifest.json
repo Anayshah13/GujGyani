@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "target_database": "GujGyaniOffline.sqlite",
+  "tables": [
+    {
+      "name": "lessons",
+      "primary_key": "lesson_id",
+      "source_file": "core/lessons.json"
+    },
+    {
+      "name": "grammar",
+      "primary_key": "grammar_id",
+      "foreign_keys": [
+        {
+          "column": "lesson_id",
+          "references": "lessons(lesson_id)"
+        }
+      ],
+      "source_file": "core/grammar.json"
+    },
+    {
+      "name": "vocabulary",
+      "primary_key": "vocabulary_id",
+      "foreign_keys": [
+        {
+          "column": "lesson_id",
+          "references": "lessons(lesson_id)"
+        }
+      ],
+      "source_file": "core/vocabulary.json"
+    },
+    {
+      "name": "questions",
+      "primary_key": "id",
+      "source_files": [
+        "question_bank/lesson_001/questions.json",
+        "question_bank/lesson_002/questions.json",
+        "question_bank/lesson_003/questions.json",
+        "question_bank/lesson_004/questions.json",
+        "question_bank/lesson_005/questions.json"
+      ]
+    },
+    {
+      "name": "question_traceability",
+      "primary_key": "question_id",
+      "foreign_keys": [
+        {
+          "column": "question_id",
+          "references": "questions(id)"
+        },
+        {
+          "column": "lesson_id",
+          "references": "lessons(lesson_id)"
+        }
+      ],
+      "source_files": [
+        "question_bank/lesson_001/traceability.json",
+        "question_bank/lesson_002/traceability.json",
+        "question_bank/lesson_003/traceability.json",
+        "question_bank/lesson_004/traceability.json",
+        "question_bank/lesson_005/traceability.json"
+      ]
+    }
+  ]
+}

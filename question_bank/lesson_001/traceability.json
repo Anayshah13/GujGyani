@@ -1,0 +1,1728 @@
+[
+  {
+    "question_id": "QST-0001",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [
+      "VOC-0005",
+      "VOC-0023",
+      "VOC-0024"
+    ],
+    "example_ids": [
+      "EXS-0048",
+      "EXS-0049",
+      "EXS-0050"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-PRONOUN-USAGE",
+      "SKL-GRAMMAR-VERB-CONJUGATION"
+    ],
+    "learning_objectives": [
+      "Identify each Gujarati personal pronoun and select the matching present-tense form of 'to be' to make a correct statement about yourself or others."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0048",
+      "EXS-0049"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0002",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0002"
+    ],
+    "vocabulary_ids": [
+      "VOC-0003",
+      "VOC-0004",
+      "VOC-0005"
+    ],
+    "example_ids": [
+      "EXS-0056",
+      "EXS-0057",
+      "EXS-0005"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-QUESTION-FORMATION",
+      "SKL-CONVERSATION"
+    ],
+    "learning_objectives": [
+      "Turn a Gujarati statement into a yes/no question and answer it affirmatively or negatively."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0056",
+      "EXS-0057"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Questions and answers"
+    ]
+  },
+  {
+    "question_id": "QST-0003",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0003"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0003",
+      "EXS-0075",
+      "EXS-0079"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-CONVERSATION",
+      "SKL-SPEAKING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Greet someone, take leave and address a person by name at the right level of respect."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0003",
+      "EXS-0075"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Good manners: greetings, address and the -જી / -ભાઈ / -બેન suffixes"
+    ]
+  },
+  {
+    "question_id": "QST-0004",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0004"
+    ],
+    "vocabulary_ids": [
+      "VOC-0011",
+      "VOC-0034"
+    ],
+    "example_ids": [
+      "EXS-0061",
+      "EXS-0062",
+      "EXS-0063"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-NOUN-GENDER",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "State the gender of a Gujarati noun from its ending and form its plural."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0061",
+      "EXS-0062"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Nouns: gender and number"
+    ]
+  },
+  {
+    "question_id": "QST-0005",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0005"
+    ],
+    "vocabulary_ids": [
+      "VOC-0007",
+      "VOC-0009",
+      "VOC-0011"
+    ],
+    "example_ids": [
+      "EXS-0068",
+      "EXS-0069",
+      "EXS-0070"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-ADJECTIVE-AGREEMENT",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Choose the correct adjective ending to agree with a noun's gender and number, and recognise which adjectives never change."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0068",
+      "EXS-0069"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Adjectives: variable and invariable, and agreement"
+    ]
+  },
+  {
+    "question_id": "QST-0006",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0006"
+    ],
+    "vocabulary_ids": [
+      "VOC-0009",
+      "VOC-0028",
+      "VOC-0054"
+    ],
+    "example_ids": [
+      "EXS-0004",
+      "EXS-0082",
+      "EXS-0083"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Assemble a correct Gujarati sentence with the verb in final position and modifiers before their heads."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0004",
+      "EXS-0082"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Basic sentence patterns"
+    ]
+  },
+  {
+    "question_id": "QST-0007",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0007"
+    ],
+    "vocabulary_ids": [
+      "VOC-0007",
+      "VOC-0010"
+    ],
+    "example_ids": [
+      "EXS-0086",
+      "EXS-0087",
+      "EXS-0088"
+    ],
+    "dialogue_ids": [
+      "DLG-0001"
+    ],
+    "reading_ids": [
+      "RDG-0001"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-WORD-ORDER",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Use પણ correctly in both its meanings and place it so that the intended meaning is clear."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0086",
+      "EXS-0087"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: પણ paṇ: 'but' and 'also'"
+    ]
+  },
+  {
+    "question_id": "QST-0008",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Identify each Gujarati personal pronoun and select the matching present-tense form of 'to be' to make a correct statement about yourself or others."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0009",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0002"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Turn a Gujarati statement into a yes/no question and answer it affirmatively or negatively."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Questions and answers"
+    ]
+  },
+  {
+    "question_id": "QST-0010",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0003"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Greet someone, take leave and address a person by name at the right level of respect."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Good manners: greetings, address and the -જી / -ભાઈ / -બેન suffixes"
+    ]
+  },
+  {
+    "question_id": "QST-0011",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0004"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "State the gender of a Gujarati noun from its ending and form its plural."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Nouns: gender and number"
+    ]
+  },
+  {
+    "question_id": "QST-0012",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0005"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Choose the correct adjective ending to agree with a noun's gender and number, and recognise which adjectives never change."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Adjectives: variable and invariable, and agreement"
+    ]
+  },
+  {
+    "question_id": "QST-0013",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0006"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Assemble a correct Gujarati sentence with the verb in final position and modifiers before their heads."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Basic sentence patterns"
+    ]
+  },
+  {
+    "question_id": "QST-0014",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0007"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use પણ correctly in both its meanings and place it so that the intended meaning is clear."
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: પણ paṇ: 'but' and 'also'"
+    ]
+  },
+  {
+    "question_id": "QST-0015",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0001"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Understand meaning of 'નમસ્તે!'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0016",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0001"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'નમસ્તે!' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0017",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0002"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'મજામાં' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0018",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0003"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'ના' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0019",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0004"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'નથી' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0020",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0005"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'અંગ્રેજ' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0021",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0006"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'અમેરિકન' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0022",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0007"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'અને' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0023",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0008"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'અહીં' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0024",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0009"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'નાનો' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0025",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0010"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'પણ' accurately"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0026",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0001"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I'm fine'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0001"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0027",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0002"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I'm Deepak.'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0002"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0028",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0003"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'are you Neelaben?'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0003"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0029",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0004"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'this is Neela'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0004"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0030",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0005"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'are you Indian?'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0005"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0031",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0006"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'we are Gujarati'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0006"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0032",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0007"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'are those people Indian?'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0007"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0033",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0008"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'no, they are not Indian'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0008"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0034",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0009"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'they are Pakistani'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0009"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0035",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0045"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'we are Indian (exclusive)'"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0045"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0036",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0001",
+      "EXS-0002"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0001",
+      "EXS-0002"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0037",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0003",
+      "EXS-0004"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0003",
+      "EXS-0004"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0038",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0005",
+      "EXS-0006"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0005",
+      "EXS-0006"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0039",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0007",
+      "EXS-0008"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0007",
+      "EXS-0008"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0040",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0009",
+      "EXS-0045"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0009",
+      "EXS-0045"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0041",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0046",
+      "EXS-0047"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0046",
+      "EXS-0047"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0042",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0048",
+      "EXS-0049"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0048",
+      "EXS-0049"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0043",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0050",
+      "EXS-0051"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0050",
+      "EXS-0051"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0044",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0052",
+      "EXS-0053"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0052",
+      "EXS-0053"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0045",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0054",
+      "EXS-0055"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0054",
+      "EXS-0055"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0046",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0056",
+      "EXS-0057"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0056",
+      "EXS-0057"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0047",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0058",
+      "EXS-0059"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0058",
+      "EXS-0059"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0048",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0060",
+      "EXS-0061"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0060",
+      "EXS-0061"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0049",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0062",
+      "EXS-0063"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0062",
+      "EXS-0063"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0050",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0064",
+      "EXS-0065"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0064",
+      "EXS-0065"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0051",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0052",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0053",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0054",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0055",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0048"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0048"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0056",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0049"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0049"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0057",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0050"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0050"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0058",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0051"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0051"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0059",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0006"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0006"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  },
+  {
+    "question_id": "QST-0060",
+    "lesson_id": "LSN-001",
+    "grammar_ids": [
+      "GRM-0001"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0052"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 1.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0052"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 1, grammar topic: Personal pronouns and the present tense of હોવું (to be)"
+    ]
+  }
+]

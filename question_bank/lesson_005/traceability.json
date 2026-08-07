@@ -1,0 +1,1753 @@
+[
+  {
+    "question_id": "QST-0241",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [
+      "VOC-0004",
+      "VOC-0072",
+      "VOC-0075"
+    ],
+    "example_ids": [
+      "EXS-0037",
+      "EXS-0276",
+      "EXS-0275"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-CONVERSATION"
+    ],
+    "learning_objectives": [
+      "Say that you need or want something, using જોઈએ or જરૂર with the correct agreement."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0037",
+      "EXS-0276"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0242",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0034"
+    ],
+    "vocabulary_ids": [
+      "VOC-0044",
+      "VOC-0065",
+      "VOC-0072"
+    ],
+    "example_ids": [
+      "EXS-0039",
+      "EXS-0040",
+      "EXS-0044"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-PRONOUN-USAGE",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Use the agent forms મારે, તારે, એણે and their equivalents in the constructions that require them."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0039",
+      "EXS-0040"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Pronouns and nouns as agents"
+    ]
+  },
+  {
+    "question_id": "QST-0243",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0035"
+    ],
+    "vocabulary_ids": [
+      "VOC-0004",
+      "VOC-0043"
+    ],
+    "example_ids": [
+      "EXS-0285",
+      "EXS-0281",
+      "EXS-0281"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-TENSE-USAGE",
+      "SKL-GRAMMAR-VERB-CONJUGATION"
+    ],
+    "learning_objectives": [
+      "Distinguish a current state from a habitual or general one using the હોય છે forms."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0285",
+      "EXS-0281"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: The habitual present with હોવું"
+    ]
+  },
+  {
+    "question_id": "QST-0244",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0036"
+    ],
+    "vocabulary_ids": [
+      "VOC-0024",
+      "VOC-0038",
+      "VOC-0048"
+    ],
+    "example_ids": [
+      "EXS-0294",
+      "EXS-0295",
+      "EXS-0298"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-ADJECTIVE-AGREEMENT"
+    ],
+    "learning_objectives": [
+      "Use નું to build descriptive phrases beyond simple possession."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0294",
+      "EXS-0295"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Further uses of નું nũ"
+    ]
+  },
+  {
+    "question_id": "QST-0245",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0037"
+    ],
+    "vocabulary_ids": [
+      "VOC-0004",
+      "VOC-0044",
+      "VOC-0056"
+    ],
+    "example_ids": [
+      "EXS-0039",
+      "EXS-0307",
+      "EXS-0309"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-VERB-CONJUGATION"
+    ],
+    "learning_objectives": [
+      "Distinguish obligation, desire and necessity using જોઈએ, છે and પડવું with the infinitive."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0039",
+      "EXS-0307"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: More on need, necessity and wanting: the જવું જોઈએ family"
+    ]
+  },
+  {
+    "question_id": "QST-0246",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0038"
+    ],
+    "vocabulary_ids": [
+      "VOC-0044",
+      "VOC-0046",
+      "VOC-0056"
+    ],
+    "example_ids": [
+      "EXS-0304",
+      "EXS-0305",
+      "EXS-0306"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-VERB-CONJUGATION",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Identify whether a verb takes an object and mark that object correctly with ને."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0304",
+      "EXS-0305"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Transitive and intransitive verbs"
+    ]
+  },
+  {
+    "question_id": "QST-0247",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0039"
+    ],
+    "vocabulary_ids": [
+      "VOC-0044",
+      "VOC-0045",
+      "VOC-0111"
+    ],
+    "example_ids": [
+      "EXS-0319",
+      "EXS-0320",
+      "EXS-0321"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-ADJECTIVE-AGREEMENT",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Decide whether a word such as વહેલું agrees with the subject or with the object when it modifies a verb."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0319",
+      "EXS-0320"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Agreement of adjectives functioning as adverbs"
+    ]
+  },
+  {
+    "question_id": "QST-0248",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0040"
+    ],
+    "vocabulary_ids": [
+      "VOC-0007",
+      "VOC-0072",
+      "VOC-0080"
+    ],
+    "example_ids": [
+      "EXS-0284",
+      "EXS-0075",
+      "EXS-0079"
+    ],
+    "dialogue_ids": [
+      "DLG-0009"
+    ],
+    "reading_ids": [
+      "RDG-0005"
+    ],
+    "skill_ids": [
+      "SKL-VOCABULARY",
+      "SKL-CONVERSATION",
+      "SKL-SPEAKING"
+    ],
+    "learning_objectives": [
+      "Use the correct kinship term for a specific relative and apply honorific agreement."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0284",
+      "EXS-0075"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Kinship terms and politeness"
+    ]
+  },
+  {
+    "question_id": "QST-0249",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Say that you need or want something, using જોઈએ or જરૂર with the correct agreement."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0250",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0034"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use the agent forms મારે, તારે, એણે and their equivalents in the constructions that require them."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Pronouns and nouns as agents"
+    ]
+  },
+  {
+    "question_id": "QST-0251",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0035"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Distinguish a current state from a habitual or general one using the હોય છે forms."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: The habitual present with હોવું"
+    ]
+  },
+  {
+    "question_id": "QST-0252",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0036"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use નું to build descriptive phrases beyond simple possession."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Further uses of નું nũ"
+    ]
+  },
+  {
+    "question_id": "QST-0253",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0037"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Distinguish obligation, desire and necessity using જોઈએ, છે and પડવું with the infinitive."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: More on need, necessity and wanting: the જવું જોઈએ family"
+    ]
+  },
+  {
+    "question_id": "QST-0254",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0038"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Identify whether a verb takes an object and mark that object correctly with ને."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Transitive and intransitive verbs"
+    ]
+  },
+  {
+    "question_id": "QST-0255",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0039"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Decide whether a word such as વહેલું agrees with the subject or with the object when it modifies a verb."
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Agreement of adjectives functioning as adverbs"
+    ]
+  },
+  {
+    "question_id": "QST-0256",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0152"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'જોડો' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0257",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0153"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'કદાચ' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0258",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0154"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'મદદ' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0259",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0155"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'હોટેલ' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0260",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0156"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'બોલાવવું' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0261",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0157"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'માબાપ' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0262",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0158"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'તો' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0263",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0159"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'ઊઠવું' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0264",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0160"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'વિમાનમથક' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0265",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0161"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'થાળી' accurately"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0266",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0037"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I want some new clothes'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0037"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0267",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0038"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'the things which I need'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0038"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0268",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0039"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I should go home'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0039"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0269",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0040"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I have a lot of work I must do'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0040"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0270",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0041"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'they will come back'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0041"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0271",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0042"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I shall have to get up early'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0042"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0272",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0043"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I don't have time'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0043"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0273",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0044"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'then what work is there for you to do at home?'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0044"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0274",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0274"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I want (need) some new clothes'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0274"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0275",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0275"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I don't want new clothes'"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0275"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0276",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0037",
+      "EXS-0038"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0037",
+      "EXS-0038"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0277",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0039",
+      "EXS-0040"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0039",
+      "EXS-0040"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0278",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0041",
+      "EXS-0042"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0041",
+      "EXS-0042"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0279",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0043",
+      "EXS-0044"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0043",
+      "EXS-0044"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0280",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0274",
+      "EXS-0275"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0274",
+      "EXS-0275"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0281",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0276",
+      "EXS-0277"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0276",
+      "EXS-0277"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0282",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0278",
+      "EXS-0279"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0278",
+      "EXS-0279"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0283",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0280",
+      "EXS-0281"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0280",
+      "EXS-0281"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0284",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0282",
+      "EXS-0283"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0282",
+      "EXS-0283"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0285",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0284",
+      "EXS-0285"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0284",
+      "EXS-0285"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0286",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0286",
+      "EXS-0287"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0286",
+      "EXS-0287"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0287",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0288",
+      "EXS-0289"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0288",
+      "EXS-0289"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0288",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0290",
+      "EXS-0291"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0290",
+      "EXS-0291"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0289",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0292",
+      "EXS-0293"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0292",
+      "EXS-0293"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0290",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0294",
+      "EXS-0295"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0294",
+      "EXS-0295"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0291",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0292",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0293",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0294",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0037"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0037"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0295",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0276"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0276"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0296",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0275"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0275"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0297",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0278"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0278"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0298",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0279"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0279"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0299",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0038"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0038"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  },
+  {
+    "question_id": "QST-0300",
+    "lesson_id": "LSN-005",
+    "grammar_ids": [
+      "GRM-0033"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0277"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 5.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0277"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 5, grammar topic: Need, necessity and wanting: જોઈએ and જરૂર"
+    ]
+  }
+]

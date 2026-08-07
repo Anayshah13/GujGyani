@@ -1,0 +1,1741 @@
+[
+  {
+    "question_id": "QST-0181",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [
+      "VOC-0044",
+      "VOC-0111",
+      "VOC-0172"
+    ],
+    "example_ids": [
+      "EXS-0216",
+      "EXS-0217",
+      "EXS-0218"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-TENSE-USAGE",
+      "SKL-GRAMMAR-VERB-CONJUGATION"
+    ],
+    "learning_objectives": [
+      "Conjugate a verb in the future tense for all persons and use it to talk about future plans."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0216",
+      "EXS-0217"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0182",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0027"
+    ],
+    "vocabulary_ids": [
+      "VOC-0048",
+      "VOC-0072",
+      "VOC-0078"
+    ],
+    "example_ids": [
+      "EXS-0240",
+      "EXS-0239",
+      "EXS-0036"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-VERB-CONJUGATION"
+    ],
+    "learning_objectives": [
+      "Say why an action is being done, using the -વા form with or without માટે."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0240",
+      "EXS-0239"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Expressions of purpose"
+    ]
+  },
+  {
+    "question_id": "QST-0183",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0028"
+    ],
+    "vocabulary_ids": [
+      "VOC-0064",
+      "VOC-0096",
+      "VOC-0111"
+    ],
+    "example_ids": [
+      "EXS-0242",
+      "EXS-0243",
+      "EXS-0245"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-SENTENCE-FORMATION",
+      "SKL-CONVERSATION"
+    ],
+    "learning_objectives": [
+      "Report what someone says, knows or thinks using કે or એમ."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0242",
+      "EXS-0243"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: કે ke and એમ em: reporting speech and thought"
+    ]
+  },
+  {
+    "question_id": "QST-0184",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0029"
+    ],
+    "vocabulary_ids": [
+      "VOC-0008",
+      "VOC-0082",
+      "VOC-0096"
+    ],
+    "example_ids": [
+      "EXS-0246",
+      "EXS-0247",
+      "EXS-0253"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-VOCABULARY",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Use reduplication to intensify an adjective or distribute a quantity."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0246",
+      "EXS-0247"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Repetition (reduplication)"
+    ]
+  },
+  {
+    "question_id": "QST-0185",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0030"
+    ],
+    "vocabulary_ids": [
+      "VOC-0126",
+      "VOC-0128",
+      "VOC-0132"
+    ],
+    "example_ids": [
+      "EXS-0248",
+      "EXS-0249",
+      "EXS-0250"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-PRONOUN-USAGE",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Use પોતે for emphasis and પોતાનું for reflexive possession."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0248",
+      "EXS-0249"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The reflexive pronoun પોતે"
+    ]
+  },
+  {
+    "question_id": "QST-0186",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0031"
+    ],
+    "vocabulary_ids": [
+      "VOC-0043",
+      "VOC-0050",
+      "VOC-0062"
+    ],
+    "example_ids": [
+      "EXS-0259",
+      "EXS-0260",
+      "EXS-0262"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-GRAMMAR-VERB-CONJUGATION",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Use the extended set of impersonal verbs to talk about hunger, thirst, liking food, and what is acceptable."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0259",
+      "EXS-0260"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: More impersonal verbs: લાગવું, ભાવવું, ફાવવું, પડવું, ચાલવું"
+    ]
+  },
+  {
+    "question_id": "QST-0187",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0032"
+    ],
+    "vocabulary_ids": [
+      "VOC-0004",
+      "VOC-0010",
+      "VOC-0064"
+    ],
+    "example_ids": [
+      "EXS-0271",
+      "EXS-0269",
+      "EXS-0270"
+    ],
+    "dialogue_ids": [
+      "DLG-0007"
+    ],
+    "reading_ids": [
+      "RDG-0004"
+    ],
+    "skill_ids": [
+      "SKL-VOCABULARY",
+      "SKL-SENTENCE-FORMATION"
+    ],
+    "learning_objectives": [
+      "Select the correct Gujarati verb for 'to know' according to what is known."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0271",
+      "EXS-0269"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Expressing 'to know': જાણવું, ખબર છે, આવડવું and ઓળખવું"
+    ]
+  },
+  {
+    "question_id": "QST-0188",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Conjugate a verb in the future tense for all persons and use it to talk about future plans."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0189",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0027"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Say why an action is being done, using the -વા form with or without માટે."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Expressions of purpose"
+    ]
+  },
+  {
+    "question_id": "QST-0190",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0028"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Report what someone says, knows or thinks using કે or એમ."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: કે ke and એમ em: reporting speech and thought"
+    ]
+  },
+  {
+    "question_id": "QST-0191",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0029"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use reduplication to intensify an adjective or distribute a quantity."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Repetition (reduplication)"
+    ]
+  },
+  {
+    "question_id": "QST-0192",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0030"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use પોતે for emphasis and પોતાનું for reflexive possession."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The reflexive pronoun પોતે"
+    ]
+  },
+  {
+    "question_id": "QST-0193",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0031"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Use the extended set of impersonal verbs to talk about hunger, thirst, liking food, and what is acceptable."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: More impersonal verbs: લાગવું, ભાવવું, ફાવવું, પડવું, ચાલવું"
+    ]
+  },
+  {
+    "question_id": "QST-0194",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0032"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Select the correct Gujarati verb for 'to know' according to what is known."
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Analyze",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: Expressing 'to know': જાણવું, ખબર છે, આવડવું and ઓળખવું"
+    ]
+  },
+  {
+    "question_id": "QST-0195",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0109"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Understand meaning of 'રજા'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0196",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0109"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'રજા' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0197",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0110"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'ટ્રેનમાં' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0198",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0111"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'આવશે' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0199",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0112"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'સાથે' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0200",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0113"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'માસી' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0201",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0114"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'મામા' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0202",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0115"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'વગેરે' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0203",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0116"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'નદી' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0204",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0117"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'સાબરમતી' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0205",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [],
+    "vocabulary_ids": [
+      "VOC-0118"
+    ],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-PRONUNCIATION"
+    ],
+    "learning_objectives": [
+      "Pronounce 'ગાંધીજી' accurately"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 30,
+    "cognitive_level": "Remember",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0206",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0028"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'we shall go'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0028"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0207",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0029"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'what shall we do?'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0029"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0208",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0030"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'shall we stay?'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0030"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0209",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0031"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I shall show you'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0031"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0210",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0032"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'do you know its name?'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0032"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0211",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0033"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'will you take me there?'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0033"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0212",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0034"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I shall take you!'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0034"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0213",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0035"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'she has a little work left in the hospital'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0035"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0214",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0036"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'we shall tour around'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0036"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0215",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0216"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR-SENTENCE-FORMATION",
+      "SKL-GRAMMAR-WORD-ORDER"
+    ],
+    "learning_objectives": [
+      "Construct sentence: 'I shall do, make'"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 50,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0216"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0216",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0028",
+      "EXS-0029"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0028",
+      "EXS-0029"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0217",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0030",
+      "EXS-0031"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0030",
+      "EXS-0031"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0218",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0032",
+      "EXS-0033"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0032",
+      "EXS-0033"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0219",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0034",
+      "EXS-0035"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0034",
+      "EXS-0035"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0220",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0036",
+      "EXS-0216"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0036",
+      "EXS-0216"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, vocabulary list"
+    ]
+  },
+  {
+    "question_id": "QST-0221",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0217",
+      "EXS-0218"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0217",
+      "EXS-0218"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0222",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0219",
+      "EXS-0220"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0219",
+      "EXS-0220"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0223",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0221",
+      "EXS-0222"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0221",
+      "EXS-0222"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0224",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0223",
+      "EXS-0224"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0223",
+      "EXS-0224"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0225",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0225",
+      "EXS-0226"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0225",
+      "EXS-0226"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0226",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0227",
+      "EXS-0228"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0227",
+      "EXS-0228"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0227",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0229",
+      "EXS-0230"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0229",
+      "EXS-0230"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0228",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0231",
+      "EXS-0232"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0231",
+      "EXS-0232"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0229",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0233",
+      "EXS-0234"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0233",
+      "EXS-0234"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0230",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0235",
+      "EXS-0236"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-READING",
+      "SKL-VOCABULARY"
+    ],
+    "learning_objectives": [
+      "Translate expressions accurately between English and Gujarati"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 45,
+    "cognitive_level": "Understand",
+    "hint_examples": [
+      "EXS-0235",
+      "EXS-0236"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar examples"
+    ]
+  },
+  {
+    "question_id": "QST-0231",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0232",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0233",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0216"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0216"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0234",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0217"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0217"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0235",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0218"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0218"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0236",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0219"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0219"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0237",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0220"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0220"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0238",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0221"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0221"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0239",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0222"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0222"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  },
+  {
+    "question_id": "QST-0240",
+    "lesson_id": "LSN-004",
+    "grammar_ids": [
+      "GRM-0026"
+    ],
+    "vocabulary_ids": [],
+    "example_ids": [
+      "EXS-0223"
+    ],
+    "dialogue_ids": [],
+    "reading_ids": [],
+    "skill_ids": [
+      "SKL-GRAMMAR"
+    ],
+    "learning_objectives": [
+      "Supply accurate inflected word forms in sentence contexts"
+    ],
+    "difficulty": 4.0,
+    "estimated_time": 40,
+    "cognitive_level": "Apply",
+    "hint_examples": [
+      "EXS-0223"
+    ],
+    "source_references": [
+      "Teach Yourself Gujarati, Unit 4, grammar topic: The future tense"
+    ]
+  }
+]
