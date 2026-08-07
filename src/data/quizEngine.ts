@@ -19,6 +19,7 @@ import {
 } from './questions';
 import { isPronunciationAlmost, isPronunciationCorrect, scorePronunciation } from './speech';
 import type { Question } from './types';
+import { toLearnerTip } from '@/utils/learnerCopy';
 
 export const QUESTIONS_PER_SESSION = 5;
 
@@ -167,7 +168,7 @@ export type UserAnswer =
   | { kind: 'pairs-complete'; allCorrect: boolean };
 
 export function checkQuestionAnswer(question: Question, answer: UserAnswer): AnswerResult {
-  const explanation = question.explanation;
+  const explanation = toLearnerTip(question.explanation);
 
   switch (question.type) {
     case 'theory': {

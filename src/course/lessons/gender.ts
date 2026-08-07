@@ -38,7 +38,7 @@ export const LESSON_GENDER: CourseLesson = {
       teachCard: {
         gujarati: '-ો / -ી / -ું',
         english: 'masculine / feminine / neuter noun endings (typical pattern)',
-        note: 'GRM-0004: છોકરો (m), છોકરી (f), છોકરું (n). Grammar is derived pedagogy from textbook topics; examples are textbook-attested.',
+        note: 'Many nouns follow this pattern: છોકરો (boy), છોકરી (girl), છોકરું (child).',
         entityIds: ['GRM-0004', 'EXS-0061'],
         provenanceKind: 'derived-pedagogical',
       },
@@ -51,7 +51,7 @@ export const LESSON_GENDER: CourseLesson = {
       teachCard: {
         gujarati: 'છોકરો મોટો છે',
         english: 'the boy is big',
-        note: 'Textbook example EXS-0068 — masculine agreement -ો.',
+        note: 'Masculine noun → adjective ends in -ો.',
         entityIds: ['EXS-0068', 'GRM-0005'],
         provenanceKind: 'source-attested',
       },
@@ -64,7 +64,7 @@ export const LESSON_GENDER: CourseLesson = {
       teachCard: {
         gujarati: 'છોકરી મોટી છે',
         english: 'the girl is big',
-        note: 'Textbook example EXS-0070 — feminine agreement -ી.',
+        note: 'Feminine noun → adjective ends in -ી.',
         entityIds: ['EXS-0070', 'GRM-0005'],
         provenanceKind: 'source-attested',
       },
@@ -77,7 +77,7 @@ export const LESSON_GENDER: CourseLesson = {
       teachCard: {
         gujarati: 'છોકરું મોટું છે',
         english: 'the child is big',
-        note: 'Textbook example EXS-0072 — neuter agreement -ું. Same pattern as મારું (VOC-0072).',
+        note: 'Neuter noun → adjective ends in -ું. Possessives like મારું follow the same pattern.',
         entityIds: ['EXS-0072', 'VOC-0072', 'GRM-0005'],
         provenanceKind: 'source-attested',
       },
@@ -115,8 +115,7 @@ export const LESSON_GENDER: CourseLesson = {
         gujarati: 'મારી બહેનો માંદી છે',
         english: 'my sisters are ill',
         transliteration: 'mārī baheno māṁdī che',
-        note:
-          'Textbook EXS-0078. Feminine agreement on મારી / માંદી. મારો is not separately attested in the bank — possessives follow the same -ો/-ી/-ું pattern as મોટો/-ી/-ું.',
+        note: 'મારી and માંદી both take the feminine -ી ending — same idea as મોટી.',
         entityIds: ['EXS-0078', 'VOC-0072', 'GRM-0005'],
         provenanceKind: 'source-attested',
       },

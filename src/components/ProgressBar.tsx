@@ -22,8 +22,8 @@ type ProgressBarProps = {
 export function ProgressBar({
   progress,
   height = 10,
-  color = Colors.kesar,
-  trackColor = Colors.kesarSoft,
+  color = Colors.accent,
+  trackColor = Colors.accentSoft,
   label,
   showPercent = false,
   style,

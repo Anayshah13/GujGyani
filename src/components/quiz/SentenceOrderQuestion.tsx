@@ -4,7 +4,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SpeakButton } from '@/components/SpeakButton';
 import type { SentenceQuestion } from '@/data/types';
 import { useTts } from '@/hooks/useTts';
+import { playTap } from '@/services/audio/sfx';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+
+const GUJARATI_RE = /[\u0A80-\u0AFF]/;
 
 type Props = {
   question: SentenceQuestion;
@@ -21,6 +24,13 @@ export function SentenceOrderRenderer({
 }: Props) {
   const { speak, status: ttsStatus, error: ttsError } = useTts();
 
+  /** English gloss only — never show the Gujarati answer under the prompt. */
+  const gloss = useMemo(() => {
+    const text = question.spokenText?.trim();
+    if (!text || GUJARATI_RE.test(text)) return null;
+    return text;
+  }, [question.spokenText]);
+
   const availableWords = useMemo(() => {
     const used = [...selectedWords];
     return question.wordBlocks.filter((w) => {
@@ -35,14 +45,20 @@ export function SentenceOrderRenderer({
 
   const handleTapAvailable = useCallback(
     (word: string) => {
-      if (!revealed) onTapWord(word, false);
+      if (!revealed) {
+        void playTap();
+        onTapWord(word, false);
+      }
     },
     [revealed, onTapWord]
   );
 
   const handleTapSelected = useCallback(
     (word: string) => {
-      if (!revealed) onTapWord(word, true);
+      if (!revealed) {
+        void playTap();
+        onTapWord(word, true);
+      }
     },
     [revealed, onTapWord]
   );
@@ -57,9 +73,7 @@ export function SentenceOrderRenderer({
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
 
-      {question.spokenText ? (
-        <Text style={styles.meaning}>{question.spokenText}</Text>
-      ) : null}
+      {gloss ? <Text style={styles.meaning}>{gloss}</Text> : null}
 
       <SpeakButton
         onPress={handleListen}
@@ -136,6 +150,7 @@ const styles = StyleSheet.create({
   meaning: {
     ...Typography.body,
     fontStyle: 'italic',
+    color: Colors.muted,
   },
   error: {
     ...Typography.caption,

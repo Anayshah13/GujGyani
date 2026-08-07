@@ -1,6 +1,6 @@
 /**
- * Gamification pure helpers — ported from old_website/gujarati-tutor2/lib/gamification.ts
- * Persistence (localStorage / AsyncStorage) deferred to a later iteration.
+ * Gamification pure helpers.
+ * Persistence (AsyncStorage) deferred to a later iteration.
  * In-memory state lives in progressStore.
  */
 
@@ -26,7 +26,7 @@ export const defaultGameState = (): GameState => ({
   xpHistory: [],
 });
 
-/** XP for a correct answer, with combo bonuses matching the web prototype. */
+/** XP for a correct answer, with combo bonuses. */
 export const awardXP = (correct: boolean, currentStreak: number): number => {
   if (!correct) return 0;
   const bonus = currentStreak >= 5 ? 5 : currentStreak >= 3 ? 2 : 0;

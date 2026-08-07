@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CoreLessonRunner } from '@/components/quiz/CoreLessonRunner';
 import { QuizRunner } from '@/components/quiz/QuizRunner';
 import { getCoreLessonById } from '@/course/coreCourse';
-import { getLevelStatus, hasHearts } from '@/data/progressStore';
+import { getLevelStatus } from '@/data/progressStore';
 
 /**
  * Routes:
@@ -51,6 +51,5 @@ export default function LessonScreen() {
   if (!Number.isFinite(levelNum) || levelNum < 1 || levelNum > 40) return null;
   if (getLevelStatus(levelNum) === 'locked') return null;
 
-  void hasHearts;
   return <QuizRunner config={{ kind: 'level', level: levelNum }} />;
 }

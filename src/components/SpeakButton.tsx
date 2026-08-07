@@ -37,13 +37,13 @@ export function SpeakButton({
         style,
       ]}>
       {loading ? (
-        <ActivityIndicator size="small" color={Colors.accent} />
+        <ActivityIndicator size="small" color={Colors.teal} />
       ) : (
         <Icon
           ios={playing ? 'speaker.wave.3.fill' : 'speaker.wave.2.fill'}
           android={playing ? 'volume-up' : 'volume-up'}
           size={20}
-          color={Colors.accent}
+          color={Colors.teal}
         />
       )}
       <Text style={styles.label}>{loading ? 'Loading…' : playing ? 'Playing…' : label}</Text>
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
     paddingVertical: Spacing.sm,
     borderRadius: Radii.full,
-    backgroundColor: Colors.accentSoft,
+    backgroundColor: Colors.tealSoft,
   },
   btnActive: {
     opacity: 0.92,
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   label: {
     ...Typography.subtitle,
-    color: Colors.accent,
+    color: Colors.teal,
     fontSize: 15,
   },
 });

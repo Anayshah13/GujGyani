@@ -77,7 +77,7 @@ export default function SpeakScreen() {
 
       <View style={styles.promptCard}>
         <View style={styles.promptTop}>
-          <Mascot size="sm" variant="face" animated={false} />
+          <Mascot size="md" variant="speak" animated={false} />
           <Text style={Typography.label}>TRY THIS PHRASE</Text>
         </View>
 
@@ -107,7 +107,7 @@ export default function SpeakScreen() {
             (pressed || isRecording) && styles.micPressed,
             (ttsBusy || isTranscribing) && styles.micDisabled,
           ]}>
-          <Icon ios="mic.fill" android="mic" size={36} color={Colors.accentDeep} />
+          <Icon ios="mic.fill" android="mic" size={36} color={Colors.white} />
           <Text style={styles.micLabel}>
             {isTranscribing ? 'Scoring…' : isRecording ? 'Recording…' : 'Hold to Speak'}
           </Text>
@@ -189,14 +189,14 @@ const styles = StyleSheet.create({
     width: 148,
     height: 148,
     borderRadius: 74,
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.xs,
     ...Shadows.soft,
   },
   micPressed: {
-    backgroundColor: Colors.kesarDeep,
+    backgroundColor: Colors.accentDeep,
     transform: [{ scale: 0.97 }],
   },
   micDisabled: {
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   micLabel: {
     ...Typography.caption,
-    color: Colors.accentDeep,
+    color: Colors.white,
     fontWeight: '700',
     fontSize: 13,
   },
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   },
   tipLabel: {
     ...Typography.label,
-    color: Colors.kesarDeep,
+    color: Colors.tealMid,
   },
   tip: {
     ...Typography.body,

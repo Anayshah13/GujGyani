@@ -65,10 +65,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="tutor"
         options={{
-          title: 'Tutor',
-          tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="forum" size={size} color={color} />
-          ),
+          href: null,
         }}
       />
     </Tabs>

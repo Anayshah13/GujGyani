@@ -96,7 +96,7 @@ export function LessonNode({ level, isLast, onPress }: LevelNodeProps) {
           ) : isLocked ? (
             <Icon ios="lock.fill" android="lock" size={14} color={Colors.muted} />
           ) : (
-            <Icon ios="play.fill" android="play_arrow" size={16} color={Colors.accentDeep} />
+            <Icon ios="play.fill" android="play_arrow" size={16} color={Colors.white} />
           )}
         </View>
 
@@ -139,13 +139,13 @@ const styles = StyleSheet.create({
     minHeight: 60,
   },
   nodeCurrent: {
-    borderColor: Colors.kesar,
+    borderColor: Colors.accent,
     borderWidth: 2.5,
     backgroundColor: Colors.white,
     ...Shadows.card,
   },
   nodeCompleted: {
-    borderColor: '#A8D9CB',
+    borderColor: '#C8E6C9',
     backgroundColor: Colors.successSoft,
   },
   nodeLocked: {
@@ -157,18 +157,18 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: Radii.full,
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeCurrent: {
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.accent,
   },
   badgeCompleted: {
     backgroundColor: Colors.success,
   },
   badgeLocked: {
-    backgroundColor: '#D5E0DE',
+    backgroundColor: '#E8E0D6',
   },
   copy: {
     flex: 1,
@@ -187,14 +187,14 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   currentChip: {
-    backgroundColor: Colors.kesarSoft,
+    backgroundColor: Colors.tealSoft,
     paddingHorizontal: Spacing.md,
     paddingVertical: 4,
     borderRadius: Radii.full,
   },
   currentText: {
     ...Typography.caption,
-    color: Colors.kesarDeep,
+    color: Colors.teal,
     fontWeight: '800',
     fontSize: 11,
     letterSpacing: 0.6,

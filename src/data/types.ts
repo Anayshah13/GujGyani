@@ -1,11 +1,19 @@
-/** Canonical GujGyani question types — ported from old_website/gujarati-tutor2/data/types.ts */
+/** Canonical GujGyani question types. */
 
+/**
+ * Multiple-choice.
+ *
+ * Recognize (Gujarati → meaning): set `gujaratiText` to the stimulus (shown + Hear).
+ * Recall (meaning → Gujarati): leave `gujaratiText` empty — never put the answer
+ * (or candidate forms) under the prompt; options alone carry the Gujarati.
+ */
 export interface TheoryQuestion {
   id: string;
   level: number;
   type: 'theory';
   question: string;
-  gujaratiText: string;
+  /** Stimulus for recognize items only. Empty/omitted for recall (EN→GU) items. */
+  gujaratiText?: string;
   options: [string, string, string, string];
   answer: string;
   explanation: string;
@@ -21,12 +29,18 @@ export interface PronunciationQuestion {
   explanation: string;
 }
 
+/**
+ * Listen → arrange word chips.
+ * `gujaratiText` is TTS only (never shown as the assembled answer).
+ * `spokenText` is an optional English gloss — not the Gujarati sentence.
+ */
 export interface SentenceQuestion {
   id: string;
   level: number;
   type: 'sentence';
   question: string;
   gujaratiText: string;
+  /** English gloss under the prompt. Do not put the Gujarati answer here. */
   spokenText: string;
   wordBlocks: string[];
   correctOrder: string[];
@@ -47,12 +61,17 @@ export interface TranslationQuestion {
   explanation: string;
 }
 
+/**
+ * Fill-in-the-blank. Show `sentenceWithBlank` only.
+ * `gujaratiText` is the completed sentence for reference/feedback — not pre-answer TTS.
+ */
 export interface BlanksQuestion {
   id: string;
   level: number;
   type: 'blanks';
   question: string;
   sentenceWithBlank: string;
+  /** Full sentence after the blank is filled (feedback / authoring). Not spoken before answer. */
   gujaratiText: string;
   answer: string;
   hints: string[];

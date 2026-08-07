@@ -1,8 +1,8 @@
 /**
- * Adaptive engine — ported from old_website/gujarati-tutor2/lib/adaptiveEngine.ts
+ * Adaptive engine.
  *
- * DELIBERATE MOBILE BUG FIX:
- * Original checkLevelUp used `state.score > 50`.
+ * DELIBERATE BUG FIX:
+ * Earlier checkLevelUp used `state.score > 50`.
  * Five correct hardcoded answers yield exactly score 50, so learners could never
  * level up on a perfect run. Changed to `state.score >= 50`.
  */
@@ -101,7 +101,7 @@ export const processAnswer = (
 };
 
 export const checkLevelUp = (state: LevelState): boolean => {
-  // MOBILE FIX: was `state.score > 50` in the web prototype
+  // Level-up requires score ≥ 50 (not strict > 50)
   if (state.score < 50) return false;
   const skillValues = Object.values(state.skills);
   const avg = skillValues.reduce((a, b) => a + b, 0) / skillValues.length;

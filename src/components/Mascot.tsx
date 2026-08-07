@@ -15,7 +15,15 @@ import Animated, {
 import { Colors, Radii, Shadows } from '@/constants/theme';
 
 type MascotSize = 'sm' | 'md' | 'lg' | 'hero';
-type MascotVariant = 'face' | 'hero';
+
+/** Approved mascot art only — do not add other asset files here. */
+export type MascotVariant =
+  | 'hero'
+  | 'profile'
+  | 'complete'
+  | 'teach'
+  | 'practice'
+  | 'speak';
 
 type MascotProps = {
   size?: MascotSize;
@@ -31,20 +39,28 @@ const SIZES: Record<MascotSize, number> = {
   hero: 200,
 };
 
-const FACE = require('../../assets/images/brand-mark.png');
-const HERO = require('../../assets/images/mascot-hero.png');
+const ASSETS: Record<MascotVariant, number> = {
+  hero: require('../../assets/images/hero.png'),
+  profile: require('../../assets/images/4.png'),
+  complete: require('../../assets/images/5.png'),
+  teach: require('../../assets/images/3.png'),
+  practice: require('../../assets/images/7.png'),
+  speak: require('../../assets/images/flamingo.png'),
+};
 
-/** Brand presence — ગ mark for chrome, standing hero for placement. */
+/** Circular crop only for the close-up profile pose. */
+const CIRCULAR: ReadonlySet<MascotVariant> = new Set(['profile']);
+
+/** Brand mascot — use the variant that matches the screen context. */
 export function Mascot({
   size = 'md',
-  variant,
+  variant = 'hero',
   animated = true,
   style,
 }: MascotProps) {
   const dim = SIZES[size];
-  const resolvedVariant: MascotVariant =
-    variant ?? (size === 'hero' || size === 'lg' ? 'hero' : 'face');
-  const isHero = resolvedVariant === 'hero';
+  const isCircular = CIRCULAR.has(variant);
+  const isHeroScale = size === 'hero' || size === 'lg';
 
   const floatY = useSharedValue(0);
   const scale = useSharedValue(animated ? 0.86 : 1);
@@ -74,7 +90,7 @@ export function Mascot({
       )
     );
 
-    if (isHero) {
+    if (isHeroScale && !isCircular) {
       glow.value = withRepeat(
         withSequence(
           withTiming(0.55, { duration: 1800, easing: Easing.inOut(Easing.quad) }),
@@ -84,7 +100,7 @@ export function Mascot({
         false
       );
     }
-  }, [animated, floatY, glow, isHero, opacity, scale]);
+  }, [animated, floatY, glow, isCircular, isHeroScale, opacity, scale]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: floatY.value }, { scale: scale.value }],
@@ -100,24 +116,26 @@ export function Mascot({
       style={[
         styles.wrap,
         {
-          width: isHero ? dim * 1.05 : dim,
-          height: isHero ? dim * 0.95 : dim,
+          width: isCircular ? dim : dim * 1.05,
+          height: isCircular ? dim : dim * 0.95,
         },
         animatedStyle,
         style,
       ]}
       accessibilityRole="image"
       accessibilityLabel="GujGyani mascot">
-      {isHero ? <Animated.View pointerEvents="none" style={[styles.glow, glowStyle]} /> : null}
+      {!isCircular && isHeroScale ? (
+        <Animated.View pointerEvents="none" style={[styles.glow, glowStyle]} />
+      ) : null}
       <View
         style={[
-          isHero ? styles.heroFrame : styles.faceFrame,
-          !isHero && { width: dim, height: dim, borderRadius: dim / 2 },
+          isCircular ? styles.faceFrame : styles.heroFrame,
+          isCircular && { width: dim, height: dim, borderRadius: dim / 2 },
         ]}>
         <Image
-          source={isHero ? HERO : FACE}
-          style={isHero ? styles.heroImage : styles.faceImage}
-          contentFit={isHero ? 'contain' : 'contain'}
+          source={ASSETS[variant]}
+          style={isCircular ? styles.faceImage : styles.heroImage}
+          contentFit="contain"
           transition={200}
         />
       </View>
@@ -136,15 +154,15 @@ const styles = StyleSheet.create({
     height: '55%',
     bottom: '6%',
     borderRadius: Radii.full,
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.accent,
     ...Shadows.soft,
   },
   faceFrame: {
     overflow: 'hidden',
-    backgroundColor: Colors.accent,
-    borderWidth: 2,
-    borderColor: Colors.kesar,
-    padding: 6,
+    backgroundColor: Colors.bgSoft,
+    borderWidth: 1.5,
+    borderColor: Colors.borderStrong,
+    padding: 2,
   },
   faceImage: {
     width: '100%',

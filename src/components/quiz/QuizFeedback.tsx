@@ -1,10 +1,12 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { SpeakButton } from '@/components/SpeakButton';
 import type { AnswerResult } from '@/data/quizEngine';
 import { useTts } from '@/hooks/useTts';
+import { playCorrect, playIncorrect } from '@/services/audio/sfx';
+import { toLearnerTip } from '@/utils/learnerCopy';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
 
 const GUJARATI_RE = /[\u0A80-\u0AFF]/
@@ -17,6 +19,11 @@ export function QuizFeedback({ result }: QuizFeedbackProps) {
   const { correct, xpEarned, correctAnswer, explanation } = result;
   const { speak, status: ttsStatus } = useTts();
   const canSpeakAnswer = GUJARATI_RE.test(correctAnswer);
+  const tip = useMemo(() => toLearnerTip(explanation), [explanation]);
+
+  useEffect(() => {
+    void (correct ? playCorrect() : playIncorrect());
+  }, [correct, correctAnswer]);
 
   const handleListen = useCallback(() => {
     if (!canSpeakAnswer) return;
@@ -60,7 +67,7 @@ export function QuizFeedback({ result }: QuizFeedbackProps) {
         </View>
       ) : null}
 
-      <Text style={styles.explanation}>{explanation}</Text>
+      {tip ? <Text style={styles.explanation}>{tip}</Text> : null}
     </View>
   );
 }

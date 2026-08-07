@@ -13,7 +13,6 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { Icon } from '@/components/Icon';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -21,14 +20,12 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 type PrimaryButtonProps = PressableProps & {
   label: string;
   variant?: 'primary' | 'secondary' | 'ghost';
-  showStar?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
 export function PrimaryButton({
   label,
   variant = 'primary',
-  showStar = false,
   style,
   disabled,
   onPressIn,
@@ -67,22 +64,17 @@ export function PrimaryButton({
           animatedStyle,
         ]}
         {...rest}>
-        <View style={styles.inner}>
-          {showStar && variant === 'primary' ? (
-            <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.accentDeep} />
-          ) : null}
-          <Text
-            style={[
-              styles.label,
-              variant === 'secondary' && styles.secondaryLabel,
-              variant === 'ghost' && styles.ghostLabel,
-            ]}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.75}>
-            {label}
-          </Text>
-        </View>
+        <Text
+          style={[
+            styles.label,
+            variant === 'secondary' && styles.secondaryLabel,
+            variant === 'ghost' && styles.ghostLabel,
+          ]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}>
+          {label}
+        </Text>
       </AnimatedPressable>
     </View>
   );
@@ -91,7 +83,7 @@ export function PrimaryButton({
 const styles = StyleSheet.create({
   shadowLip: {
     borderRadius: Radii.xl,
-    backgroundColor: Colors.kesarDeep,
+    backgroundColor: Colors.accentDeep,
     paddingBottom: 4,
   },
   base: {
@@ -103,12 +95,12 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   primary: {
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.accent,
   },
   secondary: {
     backgroundColor: Colors.card,
     borderWidth: 2,
-    borderColor: Colors.accent,
+    borderColor: Colors.teal,
   },
   ghost: {
     backgroundColor: 'transparent',
@@ -116,25 +108,20 @@ const styles = StyleSheet.create({
   disabled: {
     opacity: 0.45,
   },
-  inner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.sm,
-  },
   label: {
     ...Typography.subtitle,
-    color: Colors.accentDeep,
+    color: Colors.white,
     fontSize: 15,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
   secondaryLabel: {
-    color: Colors.accent,
+    color: Colors.teal,
     textTransform: 'none',
     letterSpacing: 0,
   },
   ghostLabel: {
-    color: Colors.accentMid,
+    color: Colors.tealMid,
     textTransform: 'none',
     letterSpacing: 0,
   },

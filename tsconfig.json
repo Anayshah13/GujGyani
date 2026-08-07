@@ -18,7 +18,6 @@
     "expo-env.d.ts"
   ],
   "exclude": [
-    "old_website",
     "node_modules"
   ]
 }

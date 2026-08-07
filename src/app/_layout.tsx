@@ -1,3 +1,5 @@
+import { Sora_800ExtraBold } from '@expo-google-fonts/sora/800ExtraBold';
+import { useFonts } from '@expo-google-fonts/sora/useFonts';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -13,21 +15,27 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 });
 
 export default function RootLayout() {
-  const [ready, setReady] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({ Sora_800ExtraBold });
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       await Promise.all([hydrateProgress(), hydrateMastery()]);
-      if (!cancelled) {
-        setReady(true);
-        SplashScreen.hideAsync().catch(() => undefined);
-      }
+      if (!cancelled) setHydrated(true);
     })();
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const ready = hydrated && (fontsLoaded || !!fontError);
+
+  useEffect(() => {
+    if (ready) {
+      SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [ready]);
 
   if (!ready) {
     return <View style={{ flex: 1, backgroundColor: Colors.bg }} />;

@@ -34,8 +34,7 @@ export const LESSON_PRONOUNS: CourseLesson = {
       teachCard: {
         gujarati: 'હું … છું',
         english: 'I am … (હું takes છું)',
-        note:
-          'From GRM-0001: હું→છું, તું→છે, તમે→છો, અમે/આપણે→છીએ. Person/number — not gender.',
+        note: 'હું takes છું, તું/તે take છે, તમે takes છો, અમે/આપણે take છીએ. The verb follows the person — not gender.',
         entityIds: ['GRM-0001'],
         provenanceKind: 'derived-pedagogical',
       },
@@ -49,7 +48,7 @@ export const LESSON_PRONOUNS: CourseLesson = {
         gujarati: 'હું ગુજરાતી છું',
         english: 'I am Gujarati',
         transliteration: 'huṁ gujarātī chuṁ',
-        note: 'Textbook example EXS-0048.',
+        note: 'Same pattern: હું … છું.',
         entityIds: ['EXS-0048', 'GRM-0001'],
         provenanceKind: 'source-attested',
       },

@@ -1,8 +1,5 @@
 /**
- * GujGyani brand system — "Kesar Tide"
- *
- * Coastal teal ink + kesar gold, inspired by Gujarat's coastline and
- * the Gujarati letter ગ (Ga) as the brand mark. Cool mist paper, not cream.
+ * GujGyani brand system — warm saffron on skin paper, teal as accent.
  */
 
 import '@/global.css';
@@ -16,50 +13,54 @@ export const Brand = {
 } as const;
 
 export const Colors = {
-  /** Cool mist paper — slight blue-green undertone */
-  bg: '#EEF4F3',
-  bg2: '#E2ECEA',
-  bgSoft: '#F5F9F8',
+  /** Soft skin / warm paper */
+  bg: '#FFF8F0',
+  bg2: '#F7EBD3',
+  bgSoft: '#FEF9ED',
   card: '#FFFFFF',
-  cardMuted: '#E8F1EF',
+  cardMuted: '#F7F0E4',
 
-  border: '#D2E0DD',
-  borderStrong: '#B7CBC7',
+  border: '#EDE0D0',
+  borderStrong: '#E5D5C0',
 
-  /** Coastal teal — primary brand */
-  accent: '#0C4A52',
-  accentDeep: '#08383E',
-  accentSoft: '#D6EEEC',
-  accentMid: '#14707A',
+  /** Warm orange — primary actions & emphasis */
+  accent: '#D87D4A',
+  accentDeep: '#C86F35',
+  accentSoft: '#F5E6D4',
+  accentMid: '#E08A55',
 
-  /** Kesar gold — energy / CTAs / XP */
-  kesar: '#E8A317',
-  kesarDeep: '#C4840A',
+  /** Teal — brand mark, secondary, gems, accents */
+  teal: '#0C4A52',
+  tealDeep: '#08383E',
+  tealSoft: '#D6EEEC',
+  tealMid: '#14707A',
+
+  /** Kesar / gold — XP & streaks */
+  kesar: '#E8A04A',
+  kesarDeep: '#D4890A',
   kesarSoft: '#FBF0D4',
-  gold: '#E8A317',
+  gold: '#E8A04A',
 
-  /** Warm coral for urgency (hearts, weak skills) */
-  burnt: '#C45A3A',
-  amber: '#D4890A',
+  burnt: '#C86F35',
+  amber: '#D97706',
 
-  success: '#1F8A70',
-  successSoft: '#DDF3EC',
-  error: '#C53B3B',
-  errorSoft: '#FCECEC',
+  success: '#2E7D32',
+  successSoft: '#E8F5E9',
+  error: '#C62828',
+  errorSoft: '#FDECEA',
 
-  text: '#12262C',
-  textSecondary: '#4A6368',
-  muted: '#7A9196',
-  locked: '#B8C8C5',
+  text: '#4A2C2A',
+  textSecondary: '#7D6E6A',
+  muted: '#9A8B84',
+  locked: '#D4C8BE',
 
   white: '#FFFFFF',
-  overlay: 'rgba(12, 74, 82, 0.05)',
-  pathLine: '#BFD4D1',
-  navTrack: '#E4EEEC',
+  overlay: 'rgba(74, 44, 42, 0.04)',
+  pathLine: '#E8C9A8',
+  navTrack: '#F5EFE6',
 
-  streak: '#E07A1F',
-  gem: '#1A8F9C',
-  heart: '#E24B4A',
+  streak: '#E85D04',
+  gem: '#0C4A52',
 } as const;
 
 export const Spacing = {
@@ -87,13 +88,13 @@ export const Typography = {
   hero: {
     fontSize: 28,
     fontWeight: '800' as const,
-    letterSpacing: -0.5,
+    letterSpacing: -0.4,
     color: Colors.text,
   },
   title: {
     fontSize: 22,
     fontWeight: '800' as const,
-    letterSpacing: -0.35,
+    letterSpacing: -0.3,
     color: Colors.text,
   },
   subtitle: {
@@ -108,9 +109,9 @@ export const Typography = {
     lineHeight: 22,
   },
   label: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700' as const,
-    letterSpacing: 1.1,
+    letterSpacing: 0.8,
     textTransform: 'uppercase' as const,
     color: Colors.muted,
   },
@@ -130,10 +131,10 @@ export const Typography = {
     color: Colors.accent,
   },
   brand: {
-    fontSize: 20,
-    fontWeight: '800' as const,
-    letterSpacing: -0.4,
-    color: Colors.accent,
+    fontFamily: 'Sora_800ExtraBold',
+    fontSize: 22,
+    letterSpacing: -0.6,
+    color: Colors.accentDeep,
   },
 };
 
@@ -141,29 +142,29 @@ export const Shadows = {
   soft: Platform.select({
     ios: {
       shadowColor: Colors.accentDeep,
-      shadowOffset: { width: 0, height: 10 },
-      shadowOpacity: 0.16,
-      shadowRadius: 20,
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.18,
+      shadowRadius: 16,
     },
     android: {
       elevation: 3,
     },
     default: {
-      boxShadow: '0 10px 28px rgba(8, 56, 62, 0.14)',
+      boxShadow: '0 8px 24px rgba(200, 111, 53, 0.18)',
     },
   }),
   card: Platform.select({
     ios: {
-      shadowColor: Colors.accentDeep,
+      shadowColor: '#4A2C2A',
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.07,
-      shadowRadius: 14,
+      shadowOpacity: 0.06,
+      shadowRadius: 12,
     },
     android: {
       elevation: 2,
     },
     default: {
-      boxShadow: '0 4px 18px rgba(8, 56, 62, 0.07)',
+      boxShadow: '0 4px 16px rgba(74, 44, 42, 0.06)',
     },
   }),
   button: Platform.select({
@@ -184,7 +185,7 @@ export const Shadows = {
     ios: {
       shadowColor: Colors.kesarDeep,
       shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.4,
+      shadowOpacity: 0.35,
       shadowRadius: 0,
     },
     android: {

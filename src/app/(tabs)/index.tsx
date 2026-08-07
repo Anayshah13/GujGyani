@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import Animated, {
   Easing,
@@ -12,7 +12,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { AppHeader } from '@/components/AppHeader';
-import { BrandMark } from '@/components/BrandMark';
 import { LessonNode } from '@/components/LessonNode';
 import { Mascot } from '@/components/Mascot';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -25,30 +24,49 @@ import {
   isLessonUnlocked,
 } from '@/course/coreCourse';
 import {
-  ALL_CONTEXT_PATHS,
   getCompletedCoreLessons,
   subscribeMastery,
 } from '@/course';
-import type { CourseLesson } from '@/course/types';
+import type { CourseLesson, CourseStage, CourseUnit } from '@/course/types';
 import type { LevelStatus } from '@/data/progressStore';
 import {
   getDailyGoal,
-  getStreak,
   getTotalXP,
   getXPTitle,
   hasCompletedPretest,
-  hasHearts,
   subscribe,
 } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
 import { Brand, Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+
+function isPlayableLesson(lesson: CourseLesson): boolean {
+  return lesson.activities.length > 0 && lesson.contentStatus !== 'planned';
+}
+
+function visibleUnits(stage: CourseStage): CourseUnit[] {
+  return stage.units
+    .map((unit) => ({
+      ...unit,
+      lessons: unit.lessons.filter(isPlayableLesson),
+    }))
+    .filter((unit) => unit.lessons.length > 0);
+}
+
+function visibleStages(): CourseStage[] {
+  return CORE_COURSE.stages
+    .map((stage) => ({
+      ...stage,
+      units: visibleUnits(stage),
+    }))
+    .filter((stage) => stage.units.length > 0);
+}
 
 function lessonStatus(
   lesson: CourseLesson,
   completed: Set<string>,
   currentId: string | undefined
 ): LevelStatus {
-  if (lesson.activities.length === 0 || lesson.contentStatus === 'planned') {
+  if (!isPlayableLesson(lesson)) {
     return 'locked';
   }
   if (completed.has(lesson.id)) return 'completed';
@@ -86,22 +104,15 @@ export default function LearnScreen() {
 
   const pretestDone = hasCompletedPretest();
   const totalXP = getTotalXP();
-  const streak = getStreak();
   const xpTitle = getXPTitle();
   const dailyGoal = getDailyGoal();
   const completed = getCompletedCoreLessons();
   const nextLesson = getNextPlayableLesson(completed);
   const completedCount = completed.size;
+  const stages = visibleStages();
 
   const startLesson = useCallback(
     (lessonId: string) => {
-      if (!hasHearts()) {
-        Alert.alert(
-          'Out of hearts',
-          'Hearts refill tomorrow. You can also refill with gems after earning some.'
-        );
-        return;
-      }
       router.push(`/lesson/${lessonId}` as Href);
     },
     [router]
@@ -123,13 +134,10 @@ export default function LearnScreen() {
         </Animated.View>
 
         <Animated.View style={[styles.welcomeCard, isCompact && styles.welcomeCardCompact, cardStyle]}>
-          <View style={styles.brandStamp}>
-            <BrandMark size="md" />
-            <Text style={styles.brandTagline}>{Brand.tagline}</Text>
-          </View>
           <View style={styles.heroGlow}>
             <Mascot size={isCompact ? 'lg' : 'hero'} variant="hero" />
           </View>
+          <Text style={styles.brandTagline}>{Brand.tagline}</Text>
           <Text style={[styles.welcomeTitle, isCompact && styles.welcomeTitleCompact]}>
             Find your starting point
           </Text>
@@ -138,7 +146,6 @@ export default function LearnScreen() {
           </Text>
           <PrimaryButton
             label="Take Placement Test"
-            showStar
             onPress={handlePretest}
             style={styles.welcomeCta}
           />
@@ -151,13 +158,7 @@ export default function LearnScreen() {
   return (
     <Screen>
       <Animated.View entering={FadeInDown.duration(400)}>
-        <AppHeader
-          greeting={`નમસ્તે, ${MOCK_USER.name}!`}
-          title="Your learning path"
-          showStats
-          streak={streak}
-          xp={totalXP}
-        />
+        <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Your learning path" />
       </Animated.View>
 
       <Animated.View style={[styles.levelCard, isCompact && styles.levelCardCompact, cardStyle]}>
@@ -174,7 +175,7 @@ export default function LearnScreen() {
               {completedCount} lessons completed · {xpTitle.label}
             </Text>
           </View>
-          <Mascot size={isCompact ? 'sm' : 'md'} variant="face" />
+          <Mascot size={isCompact ? 'sm' : 'md'} variant="teach" />
         </View>
         <ProgressBar
           progress={xpTitle.progress / 100}
@@ -189,7 +190,7 @@ export default function LearnScreen() {
             progress={dailyGoal.progress}
             label={`${dailyGoal.count} / ${dailyGoal.target} questions`}
             showPercent
-            color={dailyGoal.done ? Colors.success : Colors.kesar}
+            color={dailyGoal.done ? Colors.success : Colors.accent}
           />
         </View>
       </Animated.View>
@@ -208,14 +209,14 @@ export default function LearnScreen() {
         </Animated.View>
       ) : null}
 
-      {CORE_COURSE.stages.map((stage, stageIndex) => (
+      {stages.map((stage, stageIndex) => (
         <Animated.View
           key={stage.id}
           entering={FadeInUp.delay(220 + stageIndex * 80).duration(450)}
           style={styles.unitSection}>
           <View style={styles.sectionHeader}>
             <View style={styles.rail}>
-                <View style={[styles.sectionDot, { backgroundColor: Colors.kesar }]} />
+              <View style={[styles.sectionDot, { backgroundColor: Colors.accent }]} />
               <View style={styles.railLine} />
             </View>
             <View style={styles.sectionCopy}>
@@ -226,10 +227,7 @@ export default function LearnScreen() {
 
           {stage.units.map((unit) => (
             <View key={unit.id} style={styles.unitBlock}>
-              <Text style={styles.unitName}>
-                {unit.title}
-                {unit.contentStatus === 'planned' ? ' · planned' : ''}
-              </Text>
+              <Text style={styles.unitName}>{unit.title}</Text>
               <View style={styles.path}>
                 <View style={styles.pathRail}>
                   <View style={styles.pathLine} />
@@ -259,19 +257,6 @@ export default function LearnScreen() {
           ))}
         </Animated.View>
       ))}
-
-      <Animated.View entering={FadeInUp.delay(500).duration(420)} style={styles.goalsCard}>
-        <Text style={styles.goalsTitle}>Learning goals</Text>
-        <Text style={styles.goalsBody}>
-          Same Core Gujarati model, specialized later for real-world roles.
-        </Text>
-        {ALL_CONTEXT_PATHS.filter((p) => p.goal !== 'general').map((path) => (
-          <View key={path.id} style={styles.goalRow}>
-            <Text style={styles.goalName}>{path.title}</Text>
-            <Text style={styles.goalStatus}>Architecture ready · content planned</Text>
-          </View>
-        ))}
-      </Animated.View>
     </Screen>
   );
 }
@@ -293,18 +278,14 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.xxl,
     paddingHorizontal: Spacing.lg,
   },
-  brandStamp: {
-    alignItems: 'center',
-    gap: Spacing.sm,
-    marginBottom: Spacing.xs,
-  },
   brandTagline: {
     ...Typography.caption,
-    color: Colors.accentMid,
+    color: Colors.tealMid,
     fontWeight: '600',
+    textAlign: 'center',
   },
   heroGlow: {
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.xs,
   },
   welcomeTitle: {
     ...Typography.title,
@@ -335,8 +316,6 @@ const styles = StyleSheet.create({
     borderRadius: Radii.xxl,
     borderWidth: 1,
     borderColor: Colors.border,
-    borderLeftWidth: 4,
-    borderLeftColor: Colors.kesar,
     padding: Spacing.xl,
     gap: Spacing.lg,
     marginBottom: Spacing.md,
@@ -378,7 +357,7 @@ const styles = StyleSheet.create({
   },
   dailyLabel: {
     ...Typography.label,
-    color: Colors.kesarDeep,
+    color: Colors.tealMid,
   },
   cta: {
     marginBottom: Spacing.xl,
@@ -451,37 +430,5 @@ const styles = StyleSheet.create({
   pathNodes: {
     flex: 1,
     minWidth: 0,
-  },
-  goalsCard: {
-    backgroundColor: Colors.card,
-    borderRadius: Radii.xxl,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: Spacing.xl,
-    gap: Spacing.sm,
-    marginBottom: Spacing.huge,
-    ...Shadows.soft,
-  },
-  goalsTitle: {
-    ...Typography.subtitle,
-    fontSize: 18,
-  },
-  goalsBody: {
-    ...Typography.caption,
-    marginBottom: Spacing.sm,
-  },
-  goalRow: {
-    paddingVertical: Spacing.sm,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    gap: 2,
-  },
-  goalName: {
-    ...Typography.body,
-    fontWeight: '700',
-  },
-  goalStatus: {
-    ...Typography.caption,
-    color: Colors.muted,
   },
 });

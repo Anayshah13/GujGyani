@@ -13,6 +13,7 @@ import { easyPretest, hardPretest, mediumPretest } from '@/data/pretest';
 import { completePretest, skipPretest } from '@/data/progressStore';
 import type { TheoryQuestion } from '@/data/types';
 import { useLayout } from '@/hooks/useLayout';
+import { playComplete, playCorrect, playIncorrect } from '@/services/audio/sfx';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 type Phase = 'intro' | 'quiz' | 'result';
@@ -83,6 +84,7 @@ export default function PretestScreen() {
   const handleCheck = useCallback(() => {
     if (!current || !mode || selectedAnswer == null) return;
     const correct = selectedAnswer === current.answer;
+    void (correct ? playCorrect() : playIncorrect());
     const nextScore = score + (correct ? 1 : 0);
 
     if (index + 1 >= questions.length) {
@@ -90,6 +92,7 @@ export default function PretestScreen() {
       setScore(nextScore);
       setPlacedLevel(level);
       completePretest(mode, level);
+      void playComplete();
       setPhase('result');
     } else {
       setScore(nextScore);

@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { SpeakButton } from '@/components/SpeakButton';
@@ -7,12 +7,30 @@ import { useTts } from '@/hooks/useTts';
 import { AnswerOption } from './AnswerOption';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 
+const GUJARATI_RE = /[\u0A80-\u0AFF]/;
+
 type Props = {
   question: TheoryQuestion;
   selectedIndex: number | null;
   revealed: boolean;
   onSelect: (answer: string) => void;
 };
+
+/**
+ * Show Gujarati + Hear only for recognize (stimulus) items.
+ * Hide when the stimulus would reveal a Gujarati answer among the options.
+ */
+function theoryStimulus(question: TheoryQuestion): string | null {
+  const text = question.gujaratiText?.trim();
+  if (!text) return null;
+  if (!GUJARATI_RE.test(question.answer)) return text;
+
+  const parts = text.split(/\s*\/\s*/).map((p) => p.trim()).filter(Boolean);
+  const revealsAnswer = parts.some(
+    (p) => p === question.answer || question.options.includes(p)
+  );
+  return revealsAnswer ? null : text;
+}
 
 export function TheoryQuestionRenderer({
   question,
@@ -22,19 +40,20 @@ export function TheoryQuestionRenderer({
 }: Props) {
   const correctIndex = question.options.indexOf(question.answer);
   const { speak, status: ttsStatus, error: ttsError } = useTts();
+  const stimulus = useMemo(() => theoryStimulus(question), [question]);
 
   const handleListen = useCallback(() => {
-    if (!question.gujaratiText) return;
-    void speak(question.gujaratiText, 'gu');
-  }, [question.gujaratiText, speak]);
+    if (!stimulus) return;
+    void speak(stimulus, 'gu');
+  }, [stimulus, speak]);
 
   return (
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
 
-      {question.gujaratiText ? (
+      {stimulus ? (
         <View style={styles.listenRow}>
-          <Text style={styles.gujarati}>{question.gujaratiText}</Text>
+          <Text style={styles.gujarati}>{stimulus}</Text>
           <SpeakButton
             onPress={handleListen}
             loading={ttsStatus === 'loading'}

@@ -2,7 +2,7 @@
 
 **Learn Gujarati. The smart way.**
 
-Adaptive Gujarati learning app built with Expo / React Native. Curriculum, skills model, adaptive engine, pretest, and alphabet data come from the original web prototype; the mobile UI is new.
+Adaptive Gujarati learning app built with Expo / React Native.
 
 ## Features
 
@@ -41,7 +41,6 @@ client bundle — use a server proxy before production.
 src/app/           # Expo Router screens (tabs, lesson, pretest, alphabet, profile)
 src/components/    # UI + quiz renderers
 src/data/          # Canonical curriculum, adaptive engine, progress (in-memory)
-old_website/       # Original web prototype (reference; do not treat as runtime)
 ```
 
 ## Scripts

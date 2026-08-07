@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
+import { playTap } from '@/services/audio/sfx';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type AnswerOptionProps = {
@@ -30,7 +31,10 @@ function AnswerOptionInner({
     <Pressable
       accessibilityRole="button"
       disabled={revealed}
-      onPress={() => onPress(index)}
+      onPress={() => {
+        void playTap();
+        onPress(index);
+      }}
       style={({ pressed }) => [
         styles.option,
         selected && !revealed && styles.selected,

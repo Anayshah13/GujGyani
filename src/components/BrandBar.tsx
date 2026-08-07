@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { BrandMark } from '@/components/BrandMark';
+import { Image } from 'expo-image';
+
 import { Icon } from '@/components/Icon';
-import { MOCK_USER } from '@/constants/mockData';
-import { getGems, getHearts, getStreak, subscribe } from '@/data/progressStore';
+import {
+  DAILY_GOAL_QUESTIONS,
+  getDailyGoal,
+  getGems,
+  getStreak,
+  subscribe,
+} from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
 import { Brand, Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+
+const PROFILE_PHOTO = require('../../assets/images/4.png');
 
 type BrandBarProps = {
   showStats?: boolean;
@@ -15,34 +23,60 @@ type BrandBarProps = {
 
 export function BrandBar({ showStats = true }: BrandBarProps) {
   const router = useRouter();
-  const { isCompact, isNarrow } = useLayout();
+  const { isCompact } = useLayout();
   const [, tick] = useState(0);
 
   useEffect(() => subscribe(() => tick((n) => n + 1)), []);
 
   const streak = getStreak();
   const gems = getGems();
-  const hearts = getHearts();
+  const daily = getDailyGoal();
 
   return (
     <View style={[styles.row, isCompact && styles.rowCompact]}>
-      <View style={styles.brand}>
-        <BrandMark size={isCompact ? 'xs' : 'sm'} />
-        {!isNarrow ? (
-          <Text style={[styles.brandName, isCompact && styles.brandNameCompact]} numberOfLines={1}>
-            {Brand.name}
-          </Text>
-        ) : null}
+      <View style={styles.brand} accessibilityRole="header" accessibilityLabel={Brand.name}>
+        <Text style={[styles.brandName, isCompact && styles.brandNameCompact]} numberOfLines={1}>
+          {Brand.name}
+        </Text>
       </View>
 
       <View style={styles.right}>
         {showStats ? (
           <View style={styles.stats}>
-            <StatChip icon="flame" value={streak} color={Colors.streak} compact={isCompact} />
-            {!isNarrow ? (
-              <StatChip icon="gem" value={gems} color={Colors.gem} compact={isCompact} />
-            ) : null}
-            <StatChip icon="heart" value={hearts} color={Colors.heart} compact={isCompact} />
+            <StatChip
+              icon="flame"
+              value={streak}
+              color={Colors.streak}
+              compact={isCompact}
+              accessibilityLabel={`${streak} day streak`}
+              onPress={() =>
+                Alert.alert(
+                  'Daily streak',
+                  streak > 0
+                    ? `You're on a ${streak}-day streak. Answer any question today to keep it going.${
+                        daily.done
+                          ? ''
+                          : `\n\nToday's goal: ${daily.count} / ${DAILY_GOAL_QUESTIONS} questions.`
+                      }`
+                    : `Practice today to start a streak.\n\nToday's goal: ${daily.count} / ${DAILY_GOAL_QUESTIONS} questions.`
+                )
+              }
+            />
+            <StatChip
+              icon="gem"
+              value={gems}
+              color={Colors.gem}
+              compact={isCompact}
+              accessibilityLabel={`${gems} gems`}
+              onPress={() =>
+                Alert.alert(
+                  'Gems',
+                  gems > 0
+                    ? `You have ${gems} gems. Complete lessons to earn more.`
+                    : 'Complete lessons to earn gems.'
+                )
+              }
+            />
           </View>
         ) : null}
 
@@ -53,7 +87,12 @@ export function BrandBar({ showStats = true }: BrandBarProps) {
           onPress={() => router.push('/profile')}
           style={({ pressed }) => [styles.avatarBtn, pressed && styles.pressed]}>
           <View style={[styles.avatar, isCompact && styles.avatarCompact]}>
-            <Text style={styles.avatarLetter}>{MOCK_USER.name.charAt(0)}</Text>
+            <Image
+              source={PROFILE_PHOTO}
+              style={styles.avatarImage}
+              contentFit="cover"
+              transition={0}
+            />
           </View>
         </Pressable>
       </View>
@@ -66,24 +105,30 @@ function StatChip({
   value,
   color,
   compact,
+  onPress,
+  accessibilityLabel,
 }: {
-  icon: 'flame' | 'gem' | 'heart';
+  icon: 'flame' | 'gem';
   value: number;
   color: string;
   compact?: boolean;
+  onPress?: () => void;
+  accessibilityLabel?: string;
 }) {
   const symbol =
     icon === 'flame'
       ? { ios: 'flame.fill' as const, android: 'local_fire_department' as const }
-      : icon === 'gem'
-        ? { ios: 'diamond.fill' as const, android: 'hexagon' as const }
-        : { ios: 'heart.fill' as const, android: 'favorite' as const };
+      : { ios: 'diamond.fill' as const, android: 'hexagon' as const };
 
   return (
-    <View style={[styles.chip, compact && styles.chipCompact]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      style={({ pressed }) => [styles.chip, compact && styles.chipCompact, pressed && styles.pressed]}>
       <Icon ios={symbol.ios} android={symbol.android} size={compact ? 14 : 16} color={color} />
       <Text style={[styles.chipValue, compact && styles.chipValueCompact]}>{value}</Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -102,18 +147,14 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.sm,
     minWidth: 0,
     flexShrink: 1,
   },
   brandName: {
     ...Typography.brand,
-    fontSize: 20,
   },
   brandNameCompact: {
-    fontSize: 17,
+    fontSize: 19,
   },
   right: {
     flexDirection: 'row',
@@ -162,19 +203,21 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.bgSoft,
+    borderWidth: 1.5,
+    borderColor: Colors.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
   avatarCompact: {
     width: 34,
     height: 34,
     borderRadius: 17,
   },
-  avatarLetter: {
-    color: Colors.accentDeep,
-    fontWeight: '800',
-    fontSize: 16,
+  avatarImage: {
+    width: '100%',
+    height: '100%',
   },
   pressed: {
     opacity: 0.85,

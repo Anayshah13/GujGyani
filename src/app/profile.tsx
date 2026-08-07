@@ -13,7 +13,6 @@ import {
   getCompletedCount,
   getCurrentLevel,
   getGems,
-  getHearts,
   getLearnerBand,
   getSkills,
   getStreak,
@@ -39,7 +38,6 @@ export default function ProfileScreen() {
   const xpTitle = getXPTitle();
   const completed = getCompletedCount();
   const avg = getAverageSkill(skills);
-  const hearts = getHearts();
   const gems = getGems();
 
   const achievements = ACHIEVEMENTS.map((a) => {
@@ -52,7 +50,7 @@ export default function ProfileScreen() {
   return (
     <Screen tabBarSpacing={false}>
       <View style={styles.hero}>
-        <Mascot size="lg" variant="face" />
+        <Mascot size="lg" variant="profile" />
         <Text style={styles.name}>{MOCK_USER.name}</Text>
         <Text style={styles.level}>{xpTitle.label}</Text>
         <Text style={styles.meta}>
@@ -69,9 +67,6 @@ export default function ProfileScreen() {
           tone="gold"
           style={styles.stat}
         />
-      </View>
-      <View style={styles.stats}>
-        <StatPill icon="❤️" label="Hearts" value={hearts} tone="accent" style={styles.stat} />
         <StatPill icon="💎" label="Gems" value={gems} tone="gold" style={styles.stat} />
       </View>
 
@@ -104,7 +99,7 @@ export default function ProfileScreen() {
       <Pressable
         style={styles.resetBtn}
         onPress={() => {
-          Alert.alert('Reset progress?', 'This clears XP, levels, hearts, and placement.', [
+          Alert.alert('Reset progress?', 'This clears XP, levels, gems, and placement.', [
             { text: 'Cancel', style: 'cancel' },
             {
               text: 'Reset',

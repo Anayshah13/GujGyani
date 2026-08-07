@@ -12,7 +12,7 @@ export default function TutorScreen() {
       <AppHeader title="AI Tutor" greeting="Coming in a later phase" />
 
       <View style={styles.card}>
-        <Mascot size="lg" variant="face" animated={false} />
+        <Mascot size="lg" variant="teach" animated={false} />
         <Text style={styles.title}>Tutor is on the way</Text>
         <Text style={styles.body}>
           Level-aware explanations and offline LLM tips are planned after the core habit loop is

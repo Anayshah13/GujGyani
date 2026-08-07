@@ -1,6 +1,5 @@
 /**
  * 40-level path metadata derived from curriculum comments in questions.ts.
- * Topics match the original web prototype's level themes.
  */
 
 import type { CourseSection, LevelMeta } from './types';

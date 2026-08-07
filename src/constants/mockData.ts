@@ -30,7 +30,6 @@ export const MOCK_USER = {
 export const HEADER_STATS = {
   streak: 0,
   gems: 0,
-  hearts: 5,
 } as const;
 
 export const PRACTICE_ITEMS: PracticeItem[] = [

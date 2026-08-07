@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import type { TranslationPair, TranslationQuestion } from '@/data/types';
 import { useTts } from '@/hooks/useTts';
+import { playCorrect, playIncorrect, playTap } from '@/services/audio/sfx';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type Props = {
@@ -67,14 +68,18 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
       if (expected === gu) {
         const next = new Set(matched);
         next.add(en);
+        const done = next.size === question.pairs.length;
+        // Final pair lets QuizFeedback play the full correct chime
+        if (!done) void playCorrect();
         setMatched(next);
         setSelectedEnglish(null);
         setSelectedGujarati(null);
-        if (next.size === question.pairs.length && !completedRef.current) {
+        if (done && !completedRef.current) {
           completedRef.current = true;
           onComplete(true);
         }
       } else {
+        void playIncorrect();
         setWrongPair({ en, gu });
         if (wrongTimer.current) clearTimeout(wrongTimer.current);
         wrongTimer.current = setTimeout(() => {
@@ -93,6 +98,7 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
       if (selectedGujarati) {
         tryMatch(en, selectedGujarati);
       } else {
+        void playTap();
         setSelectedEnglish(en);
       }
     },
@@ -107,6 +113,7 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
       if (selectedEnglish) {
         tryMatch(selectedEnglish, gu);
       } else {
+        void playTap();
         setSelectedGujarati(gu);
       }
     },

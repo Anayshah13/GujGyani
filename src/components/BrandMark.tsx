@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Brand, Colors, Radii, Typography } from '@/constants/theme';
+import { Brand, Colors, Typography } from '@/constants/theme';
 
-const MARK = require('../../assets/images/brand-mark.png');
+const MARK = require('../../assets/images/hero.png');
 
 type BrandMarkSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -17,11 +17,11 @@ type BrandMarkProps = {
 const DIM: Record<BrandMarkSize, number> = {
   xs: 28,
   sm: 36,
-  md: 48,
+  md: 52,
   lg: 72,
 };
 
-/** ગ mark — primary GujGyani brand glyph. */
+/** Lion mascot mark — primary GujGyani brand glyph. */
 export function BrandMark({ size = 'sm', withWordmark = false, style }: BrandMarkProps) {
   const dim = DIM[size];
 
@@ -33,12 +33,14 @@ export function BrandMark({ size = 'sm', withWordmark = false, style }: BrandMar
           {
             width: dim,
             height: dim,
-            borderRadius: dim * 0.28,
+            borderRadius: dim / 2,
           },
         ]}>
         <Image source={MARK} style={styles.image} contentFit="contain" transition={0} />
       </View>
-      {withWordmark ? <Text style={[styles.wordmark, size === 'xs' && styles.wordmarkXs]}>{Brand.name}</Text> : null}
+      {withWordmark ? (
+        <Text style={[styles.wordmark, size === 'xs' && styles.wordmarkXs]}>{Brand.name}</Text>
+      ) : null}
     </View>
   );
 }
@@ -50,11 +52,13 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   badge: {
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.bgSoft,
+    borderWidth: 1.5,
+    borderColor: Colors.borderStrong,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    padding: 4,
+    padding: 2,
   },
   image: {
     width: '100%',
@@ -62,7 +66,6 @@ const styles = StyleSheet.create({
   },
   wordmark: {
     ...Typography.brand,
-    fontSize: 20,
   },
   wordmarkXs: {
     fontSize: 16,

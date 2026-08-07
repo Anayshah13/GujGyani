@@ -1,25 +1,15 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { StatPill } from '@/components/StatPill';
 import { useLayout } from '@/hooks/useLayout';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 
 type AppHeaderProps = {
   greeting?: string;
   title?: string;
-  showStats?: boolean;
-  streak?: number;
-  xp?: number;
 };
 
-/** Page title block under the global chrome (greeting + heading + optional chips). */
-export function AppHeader({
-  greeting,
-  title,
-  showStats = false,
-  streak = 0,
-  xp = 0,
-}: AppHeaderProps) {
+/** Page title block under the global chrome. */
+export function AppHeader({ greeting, title }: AppHeaderProps) {
   const { isCompact } = useLayout();
 
   return (
@@ -33,13 +23,6 @@ export function AppHeader({
           minimumFontScale={0.85}>
           {title}
         </Text>
-      ) : null}
-
-      {showStats ? (
-        <View style={styles.stats}>
-          <StatPill icon="🔥" label="Streak" value={`${streak} days`} tone="gold" style={styles.stat} />
-          <StatPill icon="⚡" label="XP" value={xp} tone="accent" style={styles.stat} />
-        </View>
       ) : null}
     </View>
   );
@@ -55,7 +38,7 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...Typography.body,
-    color: Colors.accentMid,
+    color: Colors.tealMid,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -67,15 +50,5 @@ const styles = StyleSheet.create({
   titleCompact: {
     fontSize: 24,
     letterSpacing: -0.3,
-  },
-  stats: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.sm,
-    marginTop: Spacing.md,
-  },
-  stat: {
-    flexGrow: 1,
-    flexBasis: '40%',
   },
 });

@@ -3,6 +3,7 @@ import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 
 import { AppHeader } from '@/components/AppHeader';
+import { Mascot } from '@/components/Mascot';
 import { PracticeCard } from '@/components/PracticeCard';
 import { Screen } from '@/components/Screen';
 import type { PracticeItem } from '@/constants/mockData';
@@ -11,7 +12,6 @@ import {
   getSkills,
   getWeakestSkill,
   hasCompletedPretest,
-  hasHearts,
   subscribe,
 } from '@/data/progressStore';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
@@ -42,7 +42,7 @@ export default function PracticeScreen() {
         description: 'Mixed drills from levels you have unlocked',
         meta: '5 QUESTIONS · SPACED MIX',
         icon: 'revision',
-        accent: Colors.accentMid,
+        accent: Colors.tealMid,
       },
       {
         id: 'alphabet',
@@ -50,7 +50,7 @@ export default function PracticeScreen() {
         description: 'Browse ક ખ ગ ઘ and more',
         meta: 'KAKKO · TAP TO EXPLORE',
         icon: 'alphabet',
-        accent: Colors.kesarDeep,
+        accent: Colors.accentDeep,
       },
     ],
     [weakest, skills]
@@ -61,10 +61,6 @@ export default function PracticeScreen() {
       Alert.alert('Take the placement test first', 'Find your level on the Learn tab.');
       return;
     }
-    if (!hasHearts()) {
-      Alert.alert('Out of hearts', 'Hearts refill tomorrow, or refill with gems from a lesson.');
-      return;
-    }
     router.push(`/drill?mode=${mode}` as Href);
   };
 
@@ -73,6 +69,7 @@ export default function PracticeScreen() {
       <AppHeader title="Practice" greeting="Sharpen what you've learned" />
 
       <View style={styles.banner}>
+        <Mascot size="lg" variant="practice" animated={false} style={styles.bannerMascot} />
         <Text style={styles.bannerEyebrow}>TODAY'S FOCUS</Text>
         <Text style={styles.bannerTitle}>Build retention with short drills</Text>
         <Text style={styles.bannerBody}>
@@ -104,19 +101,26 @@ const styles = StyleSheet.create({
     padding: Spacing.xl,
     gap: Spacing.xs,
     marginBottom: Spacing.xl,
+    alignItems: 'center',
+  },
+  bannerMascot: {
+    marginBottom: Spacing.sm,
   },
   bannerEyebrow: {
     ...Typography.label,
-    color: Colors.kesarDeep,
+    color: Colors.tealMid,
+    alignSelf: 'flex-start',
   },
   bannerTitle: {
     ...Typography.subtitle,
     fontSize: 20,
     color: Colors.text,
+    alignSelf: 'stretch',
   },
   bannerBody: {
     ...Typography.body,
     marginTop: 2,
+    alignSelf: 'stretch',
   },
   list: {
     gap: Spacing.md,

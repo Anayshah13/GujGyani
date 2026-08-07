@@ -29,8 +29,8 @@ import {
   type CoreSessionState,
 } from '@/course/lessonEngine';
 import type { CourseLesson } from '@/course/types';
-import { getConceptMastery } from '@/course/masteryStore';
 import { recordQuestionResult } from '@/data/progressStore';
+import { playComplete } from '@/services/audio/sfx';
 import { useTts } from '@/hooks/useTts';
 import type {
   BlanksQuestion,
@@ -40,6 +40,7 @@ import type {
   TranslationQuestion,
 } from '@/data/types';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { toLearnerTip } from '@/utils/learnerCopy';
 
 type Props = {
   lesson: CourseLesson;
@@ -60,6 +61,12 @@ export function CoreLessonRunner({ lesson }: Props) {
   const current = getCurrentActivity(session);
   const total = session.queue.length;
   const progressIndex = Math.min(session.index + 1, total);
+
+  useEffect(() => {
+    if (session.phase === 'complete') {
+      void playComplete();
+    }
+  }, [session.phase]);
 
   const resetAnswerState = useCallback(() => {
     setSelectedIndex(null);
@@ -113,27 +120,18 @@ export function CoreLessonRunner({ lesson }: Props) {
   }, []);
 
   if (session.phase === 'complete') {
-    const weak = lesson.concepts.map((c) => getConceptMastery(c));
     return (
       <View
         style={[
           styles.completeWrap,
           { paddingTop: insets.top + Spacing.xxl, paddingBottom: insets.bottom + Spacing.xl },
         ]}>
-        <Mascot size="hero" variant="hero" />
+        <Mascot size="hero" variant="complete" />
         <Text style={styles.completeEyebrow}>Lesson complete</Text>
         <Text style={styles.completeTitle}>{lesson.title}</Text>
         <Text style={styles.completeBody}>
           {session.correctCount} correct · {session.incorrectCount} to review
         </Text>
-        <View style={styles.masteryCard}>
-          <Text style={styles.masteryLabel}>Concept mastery</Text>
-          {weak.map((m) => (
-            <Text key={m.conceptId} style={styles.masteryRow}>
-              {m.conceptId.replace(/\./g, ' · ')} · {Math.round(m.score)}%
-            </Text>
-          ))}
-        </View>
         <PrimaryButton label="Back to path" onPress={() => router.replace('/(tabs)')} />
       </View>
     );
@@ -166,27 +164,20 @@ export function CoreLessonRunner({ lesson }: Props) {
         {current?.kind === 'question' && current.isExtraPractice ? (
           <View style={styles.extraBanner}>
             <Text style={styles.extraText}>Extra practice</Text>
-            <Text style={styles.extraSub}>
-              Targeting: {current.activity.concepts[0]?.replace(/\./g, ' · ')}
-            </Text>
+            <Text style={styles.extraSub}>A little more on what you just missed</Text>
           </View>
         ) : null}
 
         {current?.kind === 'teach' ? (
           <View style={styles.teachCard}>
-            <Text style={styles.teachEyebrow}>
-              {current.card.provenanceKind === 'source-attested'
-                ? 'Source-attested'
-                : current.card.provenanceKind === 'derived-pedagogical'
-                  ? 'Guided explanation'
-                  : 'Generated'}
-            </Text>
             <Text style={styles.teachGuj}>{current.card.gujarati}</Text>
             {current.card.transliteration ? (
               <Text style={styles.teachTrans}>{current.card.transliteration}</Text>
             ) : null}
             <Text style={styles.teachEn}>{current.card.english}</Text>
-            {current.card.note ? <Text style={styles.teachNote}>{current.card.note}</Text> : null}
+            {toLearnerTip(current.card.note) ? (
+              <Text style={styles.teachNote}>{toLearnerTip(current.card.note)}</Text>
+            ) : null}
             <SpeakButton
               onPress={() => void speak(current.card.gujarati, 'gu')}
               loading={ttsStatus === 'loading'}
@@ -199,9 +190,6 @@ export function CoreLessonRunner({ lesson }: Props) {
 
         {current?.kind === 'question' ? (
           <View style={styles.questionWrap}>
-            {current.activity.label ? (
-              <Text style={styles.activityLabel}>{current.activity.label}</Text>
-            ) : null}
             {current.question.type === 'theory' ? (
               <TheoryQuestionRenderer
                 question={current.question as TheoryQuestion}
@@ -274,12 +262,6 @@ export function CoreLessonRunner({ lesson }: Props) {
         {session.phase === 'feedback' && session.lastResult ? (
           <View style={styles.feedbackBlock}>
             <QuizFeedback result={session.lastResult} />
-            {session.groundedExplanation ? (
-              <View style={styles.groundedCard}>
-                <Text style={styles.groundedTitle}>Why (source-grounded)</Text>
-                <Text style={styles.groundedBody}>{session.groundedExplanation}</Text>
-              </View>
-            ) : null}
           </View>
         ) : null}
       </ScrollView>
@@ -335,13 +317,6 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
     ...Shadows.card,
   },
-  teachEyebrow: {
-    ...Typography.caption,
-    color: Colors.muted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    fontWeight: '700',
-  },
   teachGuj: {
     ...Typography.gujaratiLg,
     color: Colors.burnt,
@@ -352,28 +327,7 @@ const styles = StyleSheet.create({
   teachNote: { ...Typography.caption, color: Colors.textSecondary, marginTop: Spacing.xs },
   listenBtn: { alignSelf: 'flex-start', marginTop: Spacing.sm },
   questionWrap: { gap: Spacing.md },
-  activityLabel: {
-    ...Typography.label,
-    color: Colors.amber,
-  },
   feedbackBlock: { gap: Spacing.md },
-  groundedCard: {
-    backgroundColor: Colors.cardMuted,
-    borderRadius: Radii.xl,
-    padding: Spacing.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    gap: Spacing.xs,
-  },
-  groundedTitle: {
-    ...Typography.label,
-    color: Colors.accent,
-  },
-  groundedBody: {
-    ...Typography.body,
-    fontSize: 14,
-    lineHeight: 20,
-  },
   footer: {
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.sm,
@@ -391,16 +345,4 @@ const styles = StyleSheet.create({
   completeEyebrow: { ...Typography.label, color: Colors.muted },
   completeTitle: { ...Typography.title, color: Colors.accent, textAlign: 'center' },
   completeBody: { ...Typography.body, textAlign: 'center' },
-  masteryCard: {
-    alignSelf: 'stretch',
-    backgroundColor: Colors.card,
-    borderRadius: Radii.xl,
-    padding: Spacing.lg,
-    gap: Spacing.xs,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginVertical: Spacing.md,
-  },
-  masteryLabel: { ...Typography.label, color: Colors.muted, marginBottom: 4 },
-  masteryRow: { ...Typography.body, fontSize: 14, textTransform: 'capitalize' },
 });

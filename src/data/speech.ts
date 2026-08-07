@@ -1,5 +1,5 @@
 /**
- * Pronunciation scoring — ported from old_website/gujarati-tutor2/lib/speech.ts
+ * Pronunciation scoring helpers.
  * Gemini TTS/STT live in src/services/gemini and the useTts / useStt hooks.
  */
 
@@ -23,7 +23,7 @@ export const scorePronunciation = (expected: string, got: string): number => {
   return matches / longer.length;
 };
 
-/** Correct if similarity ≥ 0.75 (same threshold as the web prototype). */
+/** Correct if similarity ≥ 0.75. */
 export const isPronunciationCorrect = (expected: string, got: string): boolean =>
   scorePronunciation(expected, got) >= 0.75;
 

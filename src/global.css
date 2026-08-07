@@ -1,10 +1,10 @@
 :root {
-  /* GujGyani — Kesar Tide */
+  /* GujGyani — warm saffron + teal accent */
+  --gg-orange: #d87d4a;
+  --gg-orange-deep: #c86f35;
   --gg-teal: #0c4a52;
-  --gg-teal-deep: #08383e;
-  --gg-kesar: #e8a317;
-  --gg-mist: #eef4f3;
-  --gg-ink: #12262c;
+  --gg-skin: #fff8f0;
+  --gg-ink: #4a2c2a;
 
   --font-display:
     'Segoe UI', 'Noto Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
@@ -17,12 +17,12 @@
   --font-serif: Georgia, 'Times New Roman', serif;
 
   color-scheme: light;
-  background-color: var(--gg-mist);
+  background-color: var(--gg-skin);
   color: var(--gg-ink);
 }
 
 html,
 body,
 #root {
-  background-color: var(--gg-mist);
+  background-color: var(--gg-skin);
 }

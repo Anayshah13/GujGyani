@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandBar } from '@/components/BrandBar';
 import { Colors } from '@/constants/theme';
 
-/** Persistent top chrome: brand + live streak/gems/hearts. Tabs live at the bottom. */
+/** Persistent top chrome: brand + live streak / gems. */
 export function AppChrome() {
   const insets = useSafeAreaInsets();
 
@@ -24,6 +24,6 @@ const styles = StyleSheet.create({
   },
   accentRail: {
     height: 3,
-    backgroundColor: Colors.kesar,
+    backgroundColor: Colors.teal,
   },
 });

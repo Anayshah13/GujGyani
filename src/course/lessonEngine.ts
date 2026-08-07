@@ -5,7 +5,6 @@
  */
 
 import { getQuestionBank, type BankQuestion } from '@/knowledge/questionBank';
-import { getKnowledgeRetriever } from '@/knowledge/retriever';
 import type { ConceptId } from '@/knowledge/types';
 import {
   getWeakestConcept,
@@ -21,6 +20,7 @@ import {
 } from '@/data/speech';
 import type { Question } from '@/data/types';
 import { awardXP } from '@/data/gamification';
+import { toLearnerTip } from '@/utils/learnerCopy';
 
 export type ResolvedActivity =
   | {
@@ -115,7 +115,7 @@ function gradeQuestion(
         correct,
         xpEarned: awardXP(correct, 0),
         correctAnswer: question.answer,
-        explanation: question.explanation,
+        explanation: toLearnerTip(question.explanation),
       };
     }
     case 'sentence': {
@@ -126,7 +126,7 @@ function gradeQuestion(
         correct: ok,
         xpEarned: awardXP(ok, 0),
         correctAnswer: question.correctOrder.join(' '),
-        explanation: question.explanation,
+        explanation: toLearnerTip(question.explanation),
       };
     }
     case 'pronunciation': {
@@ -141,7 +141,7 @@ function gradeQuestion(
         pronunciationScore: score,
         xpEarned: awardXP(correct, 0),
         correctAnswer: question.targetRomanized,
-        explanation: question.explanation,
+        explanation: toLearnerTip(question.explanation),
       };
     }
     case 'translation': {
@@ -150,7 +150,7 @@ function gradeQuestion(
         correct,
         xpEarned: awardXP(correct, 0),
         correctAnswer: question.pairs.map((p) => `${p.english} → ${p.gujarati}`).join('; '),
-        explanation: question.explanation,
+        explanation: toLearnerTip(question.explanation),
       };
     }
     default:
@@ -161,35 +161,6 @@ function gradeQuestion(
         explanation: '',
       };
   }
-}
-
-function buildGroundedExplanation(
-  concepts: ConceptId[],
-  bankQuestion?: BankQuestion
-): string | null {
-  const retriever = getKnowledgeRetriever();
-  const entityIds = [
-    ...(bankQuestion?.trace.grammarIds ?? []),
-    ...(bankQuestion?.trace.exampleIds ?? []).slice(0, 2),
-    ...(bankQuestion?.trace.hintExamples ?? []).slice(0, 2),
-  ];
-  const grounding = retriever.explainGrounding(entityIds);
-  const grammar = grounding.entities.find((e) => e.entityType === 'grammar');
-  const chunk = entityIds.map((id) => retriever.getChunkByEntityId(id)).find(Boolean);
-
-  const parts: string[] = [];
-  if (concepts.length) {
-    parts.push(`Focus concept: ${concepts.join(', ')}`);
-  }
-  if (grammar && 'explanation' in grammar && grammar.explanation) {
-    parts.push(String(grammar.explanation).slice(0, 280));
-  } else if (chunk?.text) {
-    parts.push(chunk.text.slice(0, 280));
-  }
-  if (grounding.sourceReferences[0]) {
-    parts.push(`Source: ${grounding.sourceReferences[0]}`);
-  }
-  return parts.length ? parts.join('\n\n') : null;
 }
 
 function maybeInjectAdaptive(
@@ -260,16 +231,11 @@ export function submitCoreAnswer(
     recordConceptResult(c, result.correct);
   }
 
-  let grounded: string | null = null;
-  if (!result.correct) {
-    grounded = buildGroundedExplanation(concepts, current.bankQuestion);
-  }
-
   let next: CoreSessionState = {
     ...session,
     lastResult: result,
     phase: 'feedback',
-    groundedExplanation: grounded,
+    groundedExplanation: null,
     correctCount: session.correctCount + (result.correct ? 1 : 0),
     incorrectCount: session.incorrectCount + (result.correct ? 0 : 1),
   };

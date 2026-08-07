@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { EdgeInsets } from 'react-native-safe-area-context';
 
@@ -8,6 +9,7 @@ import { SKILL_LABELS, type SkillKey, type SkillScores } from '@/data/adaptiveEn
 import { getLevelMeta } from '@/data/course';
 import type { LevelCompletionResult } from '@/data/progressStore';
 import type { LevelSessionState } from '@/data/quizEngine';
+import { playComplete, playLevelUp } from '@/services/audio/sfx';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
 
 type Props = {
@@ -38,6 +40,10 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
   );
   const isPractice = completion.isPractice;
 
+  useEffect(() => {
+    void (completion.leveledUp ? playLevelUp() : playComplete());
+  }, [completion.leveledUp]);
+
   return (
     <View
       style={[
@@ -45,7 +51,7 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
         { paddingTop: insets.top + Spacing.xxl, paddingBottom: insets.bottom + Spacing.xl },
       ]}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <Mascot size="hero" variant="hero" />
+        <Mascot size="hero" variant="complete" />
 
         <Text style={styles.eyebrow}>
           {isPractice
