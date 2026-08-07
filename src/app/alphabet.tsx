@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import * as Speech from 'expo-speech';
 import { SpeakButton } from '@/components/SpeakButton';
 import {
   GUJARATI_ALPHABET_ROWS,
@@ -33,18 +33,27 @@ export default function AlphabetScreen() {
     else router.replace('/(tabs)/practice');
   }, [router]);
 
+  const speakTile = useCallback((char: string) => {
+    Speech.speak(char, {
+      language: 'gu-IN',
+    });
+  }, []);
+
   const handleSelect = useCallback(
     (tile: AlphabetTile) => {
       setSelected(tile);
-      void speak(tile.char, 'gu');
+
+      Speech.speak(tile.char, {
+        language: 'gu-IN',
+      });
     },
-    [speak]
+    []
   );
 
   const handleListen = useCallback(() => {
     if (!selected) return;
-    void speak(selected.char, 'gu');
-  }, [selected, speak]);
+    speakTile(selected.char);
+  }, [selected, speakTile]);
 
   return (
     <View
@@ -121,9 +130,7 @@ export default function AlphabetScreen() {
           ))}
         </View>
 
-        <Text style={styles.footnote}>
-          Tap a letter to hear Gemini TTS. Requires EXPO_PUBLIC_GEMINI_API_KEY.
-        </Text>
+        
       </ScrollView>
     </View>
   );
