@@ -36,6 +36,7 @@ import {
   recordQuestionResult,
 } from '@/data/progressStore';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
+import { useLayout } from '@/hooks/useLayout';
 
 const QUESTIONS_PER_LEVEL = 5;
 
@@ -43,6 +44,7 @@ export default function LevelScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { screenPad, isCompact } = useLayout();
 
   const levelNum = useMemo(() => {
     const n = parseInt(id ?? '', 10);
@@ -246,7 +248,11 @@ export default function LevelScreen() {
       <View
         style={[
           styles.container,
-          { paddingTop: insets.top + Spacing.sm, paddingBottom: insets.bottom + Spacing.sm },
+          {
+            paddingTop: insets.top + Spacing.sm,
+            paddingBottom: Math.max(insets.bottom, Spacing.sm) + Spacing.sm,
+            paddingHorizontal: screenPad,
+          },
         ]}>
         <View style={styles.header}>
           <QuizProgress
@@ -257,7 +263,7 @@ export default function LevelScreen() {
         </View>
 
         {session.isAdaptivePractice || session.rescueMessage ? (
-          <View style={styles.adaptiveBanner}>
+          <View style={[styles.adaptiveBanner, isCompact && styles.adaptiveBannerCompact]}>
             <Text style={styles.adaptiveLabel}>Adaptive Practice</Text>
             <Text style={styles.adaptiveText}>
               {session.rescueMessage ?? "Let's practice this a little more."}
@@ -378,7 +384,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.bg,
-    paddingHorizontal: Spacing.xl,
   },
   header: {
     marginBottom: Spacing.sm,
@@ -392,6 +397,10 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.md,
     marginBottom: Spacing.md,
     gap: 2,
+  },
+  adaptiveBannerCompact: {
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
   },
   adaptiveLabel: {
     ...Typography.label,

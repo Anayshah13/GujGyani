@@ -135,8 +135,8 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Colors.border,
     paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    minHeight: 64,
+    paddingHorizontal: Spacing.md,
+    minHeight: 60,
   },
   nodeCurrent: {
     borderColor: Colors.accent,

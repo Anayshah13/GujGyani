@@ -152,6 +152,7 @@ export const Shadows = {
   }),
 };
 
-export const BottomTabInset = 0;
+/** Approximate tab bar content height (safe-area added at runtime). */
+export const BottomTabInset = 56;
 export const MaxContentWidth = 720;
 export const TouchTarget = 44;

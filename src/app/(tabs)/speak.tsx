@@ -5,21 +5,31 @@ import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { Screen } from '@/components/Screen';
 import { SPEAK_PROMPT } from '@/constants/mockData';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 export default function SpeakScreen() {
+  const { isCompact, isShort } = useLayout();
+  const micSize = isShort || isCompact ? 120 : 148;
+
   return (
     <Screen>
       <AppHeader title="Speaking Practice" greeting="Listen, then speak aloud" />
 
-      <View style={styles.promptCard}>
+      <View style={[styles.promptCard, isCompact && styles.promptCardCompact]}>
         <View style={styles.promptTop}>
           <Mascot size="sm" variant="face" animated={false} />
           <Text style={Typography.label}>TRY THIS PHRASE</Text>
         </View>
 
-        <Text style={styles.gujarati}>{SPEAK_PROMPT.gujarati}</Text>
-        <Text style={styles.roman}>{SPEAK_PROMPT.romanization}</Text>
+        <Text
+          style={[styles.gujarati, isCompact && styles.gujaratiCompact]}
+          adjustsFontSizeToFit
+          numberOfLines={2}
+          minimumFontScale={0.7}>
+          {SPEAK_PROMPT.gujarati}
+        </Text>
+        <Text style={[styles.roman, isCompact && styles.romanCompact]}>{SPEAK_PROMPT.romanization}</Text>
         <Text style={styles.meaning}>{SPEAK_PROMPT.meaning}</Text>
 
         <Pressable
@@ -35,8 +45,12 @@ export default function SpeakScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Hold to speak"
-          style={({ pressed }) => [styles.micBtn, pressed && styles.micPressed]}>
-          <Icon ios="mic.fill" android="mic" size={36} color={Colors.white} />
+          style={({ pressed }) => [
+            styles.micBtn,
+            { width: micSize, height: micSize, borderRadius: micSize / 2 },
+            pressed && styles.micPressed,
+          ]}>
+          <Icon ios="mic.fill" android="mic" size={isCompact ? 30 : 36} color={Colors.white} />
           <Text style={styles.micLabel}>Hold to Speak</Text>
         </Pressable>
         <Text style={styles.scoreHint}>{SPEAK_PROMPT.scoreHint}</Text>
@@ -62,6 +76,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxl,
     ...Shadows.card,
   },
+  promptCardCompact: {
+    padding: Spacing.lg,
+    marginBottom: Spacing.xl,
+  },
   promptTop: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -72,10 +90,16 @@ const styles = StyleSheet.create({
     ...Typography.gujaratiLg,
     textAlign: 'center',
   },
+  gujaratiCompact: {
+    fontSize: 32,
+  },
   roman: {
     ...Typography.subtitle,
     color: Colors.text,
     fontSize: 20,
+  },
+  romanCompact: {
+    fontSize: 17,
   },
   meaning: {
     ...Typography.body,
@@ -105,9 +129,6 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxl,
   },
   micBtn: {
-    width: 148,
-    height: 148,
-    borderRadius: 74,
     backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
@@ -128,6 +149,7 @@ const styles = StyleSheet.create({
     ...Typography.caption,
     color: Colors.textSecondary,
     textAlign: 'center',
+    paddingHorizontal: Spacing.md,
   },
   pressed: {
     opacity: 0.88,

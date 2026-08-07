@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,14 +7,23 @@ import {
   GUJARATI_ALPHABET_ROWS,
   type AlphabetTile,
 } from '@/data/gujaratiAlphabet';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 export default function AlphabetScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { width, screenPad, isCompact } = useLayout();
   const [selected, setSelected] = useState<AlphabetTile | null>(
     GUJARATI_ALPHABET_ROWS[0]?.[0] ?? null
   );
+
+  const tileSize = useMemo(() => {
+    const maxInRow = Math.max(...GUJARATI_ALPHABET_ROWS.map((r) => r.length), 5);
+    const gaps = (maxInRow - 1) * Spacing.sm;
+    const available = width - screenPad * 2 - gaps;
+    return Math.max(36, Math.min(48, Math.floor(available / maxInRow)));
+  }, [width, screenPad]);
 
   const handleClose = useCallback(() => {
     if (router.canGoBack()) router.back();
@@ -25,50 +34,74 @@ export default function AlphabetScreen() {
     <View
       style={[
         styles.container,
-        { paddingTop: insets.top + Spacing.md, paddingBottom: insets.bottom + Spacing.lg },
+        {
+          paddingTop: insets.top + Spacing.md,
+          paddingBottom: insets.bottom + Spacing.md,
+          paddingHorizontal: screenPad,
+        },
       ]}>
       <View style={styles.header}>
-        <Pressable onPress={handleClose} hitSlop={12}>
+        <Pressable
+          onPress={handleClose}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Close alphabet"
+          style={styles.closeHit}>
           <Text style={styles.close}>Close</Text>
         </Pressable>
         <Text style={styles.title}>Gujarati Alphabet</Text>
         <Text style={styles.subtitle}>Kakko · classroom order</Text>
       </View>
 
-      {selected ? (
-        <View style={styles.detail}>
-          <Text style={styles.detailChar}>{selected.char}</Text>
-          <Text style={styles.detailLabel}>{selected.label}</Text>
-        </View>
-      ) : null}
-
-      <View style={styles.rows}>
-        {GUJARATI_ALPHABET_ROWS.map((row, rowIdx) => (
-          <View key={`row-${rowIdx}`} style={styles.row}>
-            {row.map((tile) => {
-              const isSelected = selected?.char === tile.char;
-              return (
-                <Pressable
-                  key={tile.char}
-                  onPress={() => setSelected(tile)}
-                  style={({ pressed }) => [
-                    styles.tile,
-                    isSelected && styles.tileSelected,
-                    pressed && styles.tilePressed,
-                  ]}>
-                  <Text style={[styles.tileChar, isSelected && styles.tileCharSelected]}>
-                    {tile.char}
-                  </Text>
-                </Pressable>
-              );
-            })}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled">
+        {selected ? (
+          <View style={[styles.detail, isCompact && styles.detailCompact]}>
+            <Text style={[styles.detailChar, isCompact && styles.detailCharCompact]}>
+              {selected.char}
+            </Text>
+            <Text style={styles.detailLabel}>{selected.label}</Text>
           </View>
-        ))}
-      </View>
+        ) : null}
 
-      <Text style={styles.footnote}>
-        Data from the original GujGyani alphabet set. Listen / TTS coming later.
-      </Text>
+        <View style={styles.rows}>
+          {GUJARATI_ALPHABET_ROWS.map((row, rowIdx) => (
+            <View key={`row-${rowIdx}`} style={styles.row}>
+              {row.map((tile) => {
+                const isSelected = selected?.char === tile.char;
+                return (
+                  <Pressable
+                    key={tile.char}
+                    onPress={() => setSelected(tile)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${tile.char}, ${tile.label}`}
+                    style={({ pressed }) => [
+                      styles.tile,
+                      { width: tileSize, height: tileSize },
+                      isSelected && styles.tileSelected,
+                      pressed && styles.tilePressed,
+                    ]}>
+                    <Text
+                      style={[
+                        styles.tileChar,
+                        { fontSize: Math.round(tileSize * 0.45) },
+                        isSelected && styles.tileCharSelected,
+                      ]}>
+                      {tile.char}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+        </View>
+
+        <Text style={styles.footnote}>
+          Data from the original GujGyani alphabet set. Listen / TTS coming later.
+        </Text>
+      </ScrollView>
     </View>
   );
 }
@@ -77,23 +110,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.bg,
-    paddingHorizontal: Spacing.xl,
   },
   header: {
     gap: 2,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
+  },
+  closeHit: {
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    justifyContent: 'center',
   },
   close: {
     ...Typography.body,
     fontWeight: '700',
     color: Colors.accent,
-    marginBottom: Spacing.sm,
   },
   title: {
     ...Typography.title,
   },
   subtitle: {
     ...Typography.caption,
+  },
+  scroll: {
+    paddingBottom: Spacing.xl,
   },
   detail: {
     backgroundColor: Colors.card,
@@ -106,14 +145,22 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xl,
     ...Shadows.card,
   },
+  detailCompact: {
+    padding: Spacing.lg,
+    marginBottom: Spacing.lg,
+  },
   detailChar: {
     fontSize: 64,
     fontWeight: '700',
     color: Colors.burnt,
   },
+  detailCharCompact: {
+    fontSize: 48,
+  },
   detailLabel: {
     ...Typography.subtitle,
     color: Colors.accent,
+    textAlign: 'center',
   },
   rows: {
     gap: Spacing.sm,
@@ -124,8 +171,6 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   tile: {
-    width: 44,
-    height: 44,
     borderRadius: Radii.md,
     backgroundColor: Colors.card,
     borderWidth: 1.5,
@@ -141,7 +186,6 @@ const styles = StyleSheet.create({
     opacity: 0.9,
   },
   tileChar: {
-    fontSize: 20,
     fontWeight: '700',
     color: Colors.text,
   },

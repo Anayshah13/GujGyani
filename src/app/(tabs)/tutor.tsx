@@ -3,6 +3,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -23,8 +24,8 @@ export default function TutorScreen() {
     <KeyboardAvoidingView
       style={styles.flex}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}>
-      <Screen contentStyle={styles.screenContent}>
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
+      <Screen scroll={false} contentStyle={styles.screenContent}>
         <AppHeader title="AI Tutor" greeting="Ask anything about Gujarati" />
 
         <View style={styles.intro}>
@@ -34,7 +35,12 @@ export default function TutorScreen() {
           </Text>
         </View>
 
-        <View style={styles.thread}>
+        <ScrollView
+          style={styles.threadScroll}
+          contentContainerStyle={styles.thread}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive">
           {TUTOR_MESSAGES.map((message) => {
             const isUser = message.role === 'user';
             return (
@@ -50,7 +56,7 @@ export default function TutorScreen() {
               </View>
             );
           })}
-        </View>
+        </ScrollView>
 
         <View style={styles.suggestions}>
           {TUTOR_SUGGESTIONS.map((prompt) => (
@@ -59,7 +65,9 @@ export default function TutorScreen() {
               accessibilityRole="button"
               onPress={() => setDraft(prompt)}
               style={({ pressed }) => [styles.suggestion, pressed && styles.pressed]}>
-              <Text style={styles.suggestionText}>{prompt}</Text>
+              <Text style={styles.suggestionText} numberOfLines={1}>
+                {prompt}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -92,7 +100,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.bg,
   },
   screenContent: {
-    paddingBottom: Spacing.lg,
+    paddingBottom: Spacing.sm,
+    flex: 1,
   },
   intro: {
     flexDirection: 'row',
@@ -101,17 +110,20 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.accentSoft,
     borderRadius: Radii.xl,
     padding: Spacing.md,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
   introText: {
     ...Typography.body,
     flex: 1,
     color: Colors.text,
   },
+  threadScroll: {
+    flex: 1,
+    minHeight: 120,
+  },
   thread: {
     gap: Spacing.md,
-    flexGrow: 1,
-    marginBottom: Spacing.lg,
+    paddingBottom: Spacing.md,
   },
   bubbleRow: {
     flexDirection: 'row',
@@ -178,7 +190,6 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
-    marginTop: 'auto',
     ...Shadows.card,
   },
   input: {

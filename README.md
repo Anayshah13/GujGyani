@@ -14,8 +14,8 @@ Adaptive Gujarati learning app built with Expo / React Native. Curriculum, skill
 
 ## Stack
 
-- Expo ~57 + Expo Router
-- React Native / React 19
+- Expo SDK **54** + Expo Router (matches Expo Go 54.x on Android)
+- React Native 0.81 / React 19.1
 - TypeScript
 
 ## Setup

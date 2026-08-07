@@ -77,7 +77,10 @@ export function PrimaryButton({
               styles.label,
               variant === 'secondary' && styles.secondaryLabel,
               variant === 'ghost' && styles.ghostLabel,
-            ]}>
+            ]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}>
             {label}
           </Text>
         </View>
@@ -95,9 +98,10 @@ const styles = StyleSheet.create({
   base: {
     minHeight: TouchTarget + 12,
     borderRadius: Radii.xl,
-    paddingHorizontal: Spacing.xxl,
+    paddingHorizontal: Spacing.xl,
     alignItems: 'center',
     justifyContent: 'center',
+    width: '100%',
   },
   primary: {
     backgroundColor: Colors.accent,

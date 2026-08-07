@@ -56,6 +56,8 @@ const styles = StyleSheet.create({
   gujarati: {
     ...Typography.gujaratiLg,
     color: Colors.burnt,
+    fontSize: 32,
+    flexShrink: 1,
   },
   options: {
     gap: Spacing.sm,

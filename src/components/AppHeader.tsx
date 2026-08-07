@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { StatPill } from '@/components/StatPill';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 
 type AppHeaderProps = {
@@ -19,15 +20,25 @@ export function AppHeader({
   streak = 0,
   xp = 0,
 }: AppHeaderProps) {
+  const { isCompact } = useLayout();
+
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, isCompact && styles.wrapCompact]}>
       {greeting ? <Text style={styles.greeting}>{greeting}</Text> : null}
-      {title ? <Text style={styles.title}>{title}</Text> : null}
+      {title ? (
+        <Text
+          style={[styles.title, isCompact && styles.titleCompact]}
+          numberOfLines={2}
+          adjustsFontSizeToFit
+          minimumFontScale={0.85}>
+          {title}
+        </Text>
+      ) : null}
 
       {showStats ? (
         <View style={styles.stats}>
-          <StatPill icon="🔥" label="Streak" value={`${streak} days`} tone="gold" />
-          <StatPill icon="⚡" label="XP" value={xp} tone="accent" />
+          <StatPill icon="🔥" label="Streak" value={`${streak} days`} tone="gold" style={styles.stat} />
+          <StatPill icon="⚡" label="XP" value={xp} tone="accent" style={styles.stat} />
         </View>
       ) : null}
     </View>
@@ -39,20 +50,31 @@ const styles = StyleSheet.create({
     gap: Spacing.xs,
     marginBottom: Spacing.lg,
   },
+  wrapCompact: {
+    marginBottom: Spacing.md,
+  },
   greeting: {
     ...Typography.body,
     color: Colors.textSecondary,
-    fontSize: 15,
+    fontSize: 14,
   },
   title: {
     ...Typography.hero,
-    fontSize: 30,
+    fontSize: 28,
     color: Colors.text,
+  },
+  titleCompact: {
+    fontSize: 24,
+    letterSpacing: -0.3,
   },
   stats: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.sm,
     marginTop: Spacing.md,
+  },
+  stat: {
+    flexGrow: 1,
+    flexBasis: '40%',
   },
 });

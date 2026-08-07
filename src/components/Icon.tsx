@@ -1,22 +1,40 @@
-import { SymbolView, type AndroidSymbol, type SFSymbol } from 'expo-symbols';
-import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { SymbolView, type SFSymbol } from 'expo-symbols';
+import { Platform, type ColorValue, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 type IconProps = {
+  /** SF Symbol name (iOS). */
   ios: SFSymbol;
-  android: AndroidSymbol;
+  /** Material Icons name (Android / web). Use underscores or hyphens. */
+  android: string;
   size?: number;
   color?: ColorValue;
-  style?: StyleProp<ViewStyle>;
+  style?: StyleProp<ViewStyle | TextStyle>;
 };
 
-/** Cross-platform icon via expo-symbols (SF Symbols + Material Symbols). */
+/** Cross-platform icon: SF Symbols on iOS, Material Icons elsewhere (SDK 54). */
 export function Icon({ ios, android, size = 22, color, style }: IconProps) {
+  if (Platform.OS === 'ios') {
+    return (
+      <SymbolView
+        name={ios}
+        size={size}
+        tintColor={color}
+        style={style as StyleProp<ViewStyle>}
+      />
+    );
+  }
+
+  const materialName = android.replace(/_/g, '-') as React.ComponentProps<
+    typeof MaterialIcons
+  >['name'];
+
   return (
-    <SymbolView
-      name={{ ios, android, web: android }}
+    <MaterialIcons
+      name={materialName}
       size={size}
-      tintColor={color}
-      style={style}
+      color={typeof color === 'string' ? color : undefined}
+      style={style as StyleProp<TextStyle>}
     />
   );
 }

@@ -30,10 +30,12 @@ import {
   hasCompletedPretest,
   subscribe,
 } from '@/data/progressStore';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 export default function LearnScreen() {
   const router = useRouter();
+  const { isCompact } = useLayout();
   const [, forceUpdate] = useState(0);
   const cardEnter = useSharedValue(0);
 
@@ -84,11 +86,13 @@ export default function LearnScreen() {
           <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Welcome to GujGyani" />
         </Animated.View>
 
-        <Animated.View style={[styles.welcomeCard, cardStyle]}>
+        <Animated.View style={[styles.welcomeCard, isCompact && styles.welcomeCardCompact, cardStyle]}>
           <View style={styles.heroGlow}>
-            <Mascot size="hero" variant="hero" />
+            <Mascot size={isCompact ? 'lg' : 'hero'} variant="hero" />
           </View>
-          <Text style={styles.welcomeTitle}>Find your starting point</Text>
+          <Text style={[styles.welcomeTitle, isCompact && styles.welcomeTitleCompact]}>
+            Find your starting point
+          </Text>
           <Text style={styles.welcomeBody}>
             We will find the right starting point for your Gujarati with a quick placement test.
           </Text>
@@ -116,19 +120,21 @@ export default function LearnScreen() {
         />
       </Animated.View>
 
-      <Animated.View style={[styles.levelCard, cardStyle]}>
+      <Animated.View style={[styles.levelCard, isCompact && styles.levelCardCompact, cardStyle]}>
         <View style={styles.levelTop}>
           <View style={styles.levelCopy}>
             <Text style={styles.bandLabel}>{band.label}</Text>
-            <Text style={styles.levelName}>
+            <Text
+              style={[styles.levelName, isCompact && styles.levelNameCompact]}
+              numberOfLines={2}>
               Level {currentLevel}
               {currentMeta ? ` — ${currentMeta.title}` : ''}
             </Text>
-            <Text style={styles.levelMeta}>
+            <Text style={styles.levelMeta} numberOfLines={2}>
               {completedCount} levels completed · {xpTitle.label}
             </Text>
           </View>
-          <Mascot size="md" variant="face" />
+          <Mascot size={isCompact ? 'sm' : 'md'} variant="face" />
         </View>
         <ProgressBar
           progress={xpTitle.progress / 100}
@@ -139,7 +145,11 @@ export default function LearnScreen() {
 
       <Animated.View entering={FadeInUp.delay(180).duration(420)}>
         <PrimaryButton
-          label={`Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`}
+          label={
+            isCompact
+              ? `Continue · L${currentLevel}`
+              : `Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`
+          }
           style={styles.cta}
           onPress={handleContinue}
         />
@@ -207,6 +217,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...Shadows.card,
   },
+  welcomeCardCompact: {
+    paddingVertical: Spacing.xxl,
+    paddingHorizontal: Spacing.lg,
+  },
   heroGlow: {
     marginBottom: Spacing.sm,
   },
@@ -216,6 +230,9 @@ const styles = StyleSheet.create({
     color: Colors.accent,
     fontSize: 24,
     marginTop: Spacing.sm,
+  },
+  welcomeTitleCompact: {
+    fontSize: 20,
   },
   welcomeBody: {
     ...Typography.body,
@@ -241,6 +258,10 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
     ...Shadows.card,
   },
+  levelCardCompact: {
+    padding: Spacing.lg,
+    gap: Spacing.md,
+  },
   levelTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -250,6 +271,7 @@ const styles = StyleSheet.create({
   levelCopy: {
     flex: 1,
     gap: 3,
+    minWidth: 0,
   },
   bandLabel: {
     ...Typography.label,
@@ -260,12 +282,15 @@ const styles = StyleSheet.create({
     color: Colors.accent,
     fontSize: 22,
   },
+  levelNameCompact: {
+    fontSize: 18,
+  },
   levelMeta: {
     ...Typography.caption,
     color: Colors.textSecondary,
   },
   cta: {
-    marginBottom: Spacing.xxl,
+    marginBottom: Spacing.xl,
   },
   unitSection: {
     marginBottom: Spacing.xl,
@@ -295,6 +320,7 @@ const styles = StyleSheet.create({
   sectionCopy: {
     flex: 1,
     gap: 2,
+    minWidth: 0,
   },
   unitTitle: {
     ...Typography.label,
@@ -303,14 +329,14 @@ const styles = StyleSheet.create({
   },
   unitDesc: {
     ...Typography.subtitle,
-    fontSize: 20,
+    fontSize: 18,
   },
   path: {
     flexDirection: 'row',
-    gap: Spacing.md,
+    gap: Spacing.sm,
   },
   pathRail: {
-    width: 14,
+    width: 12,
     alignItems: 'center',
   },
   pathLine: {
@@ -323,5 +349,6 @@ const styles = StyleSheet.create({
   },
   pathNodes: {
     flex: 1,
+    minWidth: 0,
   },
 });

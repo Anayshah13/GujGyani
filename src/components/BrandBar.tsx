@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { HEADER_STATS, MOCK_USER } from '@/constants/mockData';
+import { getStreak, subscribe } from '@/data/progressStore';
+import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type BrandBarProps = {
@@ -12,20 +15,30 @@ type BrandBarProps = {
 
 export function BrandBar({ showStats = true }: BrandBarProps) {
   const router = useRouter();
+  const { isCompact, isNarrow } = useLayout();
+  const [streak, setStreak] = useState(getStreak);
+
+  useEffect(() => subscribe(() => setStreak(getStreak())), []);
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, isCompact && styles.rowCompact]}>
       <View style={styles.brand}>
-          <Mascot size="sm" variant="face" animated={false} />
-        <Text style={styles.brandName}>GujGyani</Text>
+        <Mascot size="sm" variant="face" animated={false} />
+        {!isNarrow ? (
+          <Text style={[styles.brandName, isCompact && styles.brandNameCompact]} numberOfLines={1}>
+            GujGyani
+          </Text>
+        ) : null}
       </View>
 
       <View style={styles.right}>
         {showStats ? (
           <View style={styles.stats}>
-            <StatChip icon="flame" value={HEADER_STATS.streak} color={Colors.streak} />
-            <StatChip icon="gem" value={HEADER_STATS.gems} color={Colors.gem} />
-            <StatChip icon="heart" value={HEADER_STATS.hearts} color={Colors.heart} />
+            <StatChip icon="flame" value={streak} color={Colors.streak} compact={isCompact} />
+            {!isNarrow ? (
+              <StatChip icon="gem" value={HEADER_STATS.gems} color={Colors.gem} compact={isCompact} />
+            ) : null}
+            <StatChip icon="heart" value={HEADER_STATS.hearts} color={Colors.heart} compact={isCompact} />
           </View>
         ) : null}
 
@@ -35,7 +48,7 @@ export function BrandBar({ showStats = true }: BrandBarProps) {
           hitSlop={8}
           onPress={() => router.push('/profile')}
           style={({ pressed }) => [styles.avatarBtn, pressed && styles.pressed]}>
-          <View style={styles.avatar}>
+          <View style={[styles.avatar, isCompact && styles.avatarCompact]}>
             <Text style={styles.avatarLetter}>{MOCK_USER.name.charAt(0)}</Text>
           </View>
         </Pressable>
@@ -48,10 +61,12 @@ function StatChip({
   icon,
   value,
   color,
+  compact,
 }: {
   icon: 'flame' | 'gem' | 'heart';
   value: number;
   color: string;
+  compact?: boolean;
 }) {
   const symbol =
     icon === 'flame'
@@ -61,9 +76,9 @@ function StatChip({
         : { ios: 'heart.fill' as const, android: 'favorite' as const };
 
   return (
-    <View style={styles.chip}>
-      <Icon ios={symbol.ios} android={symbol.android} size={16} color={color} />
-      <Text style={styles.chipValue}>{value}</Text>
+    <View style={[styles.chip, compact && styles.chipCompact]}>
+      <Icon ios={symbol.ios} android={symbol.android} size={compact ? 14 : 16} color={color} />
+      <Text style={[styles.chipValue, compact && styles.chipValueCompact]}>{value}</Text>
     </View>
   );
 }
@@ -73,35 +88,45 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: Spacing.md,
+    gap: Spacing.sm,
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.sm,
+    minHeight: 48,
+  },
+  rowCompact: {
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 6,
   },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
     minWidth: 0,
+    flexShrink: 1,
   },
   brandName: {
     ...Typography.title,
     fontSize: 20,
     color: Colors.accentDeep,
   },
+  brandNameCompact: {
+    fontSize: 17,
+  },
   right: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    gap: Spacing.xs,
+    flexShrink: 0,
   },
   stats: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    gap: 6,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 4,
     backgroundColor: Colors.white,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -110,15 +135,23 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     minHeight: 34,
   },
+  chipCompact: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    minHeight: 30,
+  },
   chipValue: {
     ...Typography.subtitle,
     fontSize: 14,
     color: Colors.text,
     fontVariant: ['tabular-nums'],
   },
+  chipValueCompact: {
+    fontSize: 12,
+  },
   avatarBtn: {
-    minWidth: TouchTarget,
-    minHeight: TouchTarget,
+    minWidth: TouchTarget - 4,
+    minHeight: TouchTarget - 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -129,6 +162,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  avatarCompact: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
   },
   avatarLetter: {
     color: Colors.white,
