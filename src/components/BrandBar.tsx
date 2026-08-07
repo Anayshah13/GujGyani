@@ -4,8 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
-import { HEADER_STATS, MOCK_USER } from '@/constants/mockData';
-import { getStreak, subscribe } from '@/data/progressStore';
+import { MOCK_USER } from '@/constants/mockData';
+import { getGems, getHearts, getStreak, subscribe } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
@@ -16,9 +16,13 @@ type BrandBarProps = {
 export function BrandBar({ showStats = true }: BrandBarProps) {
   const router = useRouter();
   const { isCompact, isNarrow } = useLayout();
-  const [streak, setStreak] = useState(getStreak);
+  const [, tick] = useState(0);
 
-  useEffect(() => subscribe(() => setStreak(getStreak())), []);
+  useEffect(() => subscribe(() => tick((n) => n + 1)), []);
+
+  const streak = getStreak();
+  const gems = getGems();
+  const hearts = getHearts();
 
   return (
     <View style={[styles.row, isCompact && styles.rowCompact]}>
@@ -36,9 +40,9 @@ export function BrandBar({ showStats = true }: BrandBarProps) {
           <View style={styles.stats}>
             <StatChip icon="flame" value={streak} color={Colors.streak} compact={isCompact} />
             {!isNarrow ? (
-              <StatChip icon="gem" value={HEADER_STATS.gems} color={Colors.gem} compact={isCompact} />
+              <StatChip icon="gem" value={gems} color={Colors.gem} compact={isCompact} />
             ) : null}
-            <StatChip icon="heart" value={HEADER_STATS.hearts} color={Colors.heart} compact={isCompact} />
+            <StatChip icon="heart" value={hearts} color={Colors.heart} compact={isCompact} />
           </View>
         ) : null}
 

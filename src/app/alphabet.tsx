@@ -3,17 +3,20 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SpeakButton } from '@/components/SpeakButton';
 import {
   GUJARATI_ALPHABET_ROWS,
   type AlphabetTile,
 } from '@/data/gujaratiAlphabet';
 import { useLayout } from '@/hooks/useLayout';
+import { useTts } from '@/hooks/useTts';
 import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 
 export default function AlphabetScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width, screenPad, isCompact } = useLayout();
+  const { speak, status: ttsStatus, error: ttsError } = useTts();
   const [selected, setSelected] = useState<AlphabetTile | null>(
     GUJARATI_ALPHABET_ROWS[0]?.[0] ?? null
   );
@@ -29,6 +32,19 @@ export default function AlphabetScreen() {
     if (router.canGoBack()) router.back();
     else router.replace('/(tabs)/practice');
   }, [router]);
+
+  const handleSelect = useCallback(
+    (tile: AlphabetTile) => {
+      setSelected(tile);
+      void speak(tile.char, 'gu');
+    },
+    [speak]
+  );
+
+  const handleListen = useCallback(() => {
+    if (!selected) return;
+    void speak(selected.char, 'gu');
+  }, [selected, speak]);
 
   return (
     <View
@@ -63,6 +79,13 @@ export default function AlphabetScreen() {
               {selected.char}
             </Text>
             <Text style={styles.detailLabel}>{selected.label}</Text>
+            <SpeakButton
+              onPress={handleListen}
+              loading={ttsStatus === 'loading'}
+              playing={ttsStatus === 'playing'}
+              label="Hear sound"
+            />
+            {ttsError ? <Text style={styles.ttsError}>{ttsError}</Text> : null}
           </View>
         ) : null}
 
@@ -74,9 +97,9 @@ export default function AlphabetScreen() {
                 return (
                   <Pressable
                     key={tile.char}
-                    onPress={() => setSelected(tile)}
+                    onPress={() => handleSelect(tile)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${tile.char}, ${tile.label}`}
+                    accessibilityLabel={`${tile.char}, ${tile.label}. Tap to hear.`}
                     style={({ pressed }) => [
                       styles.tile,
                       { width: tileSize, height: tileSize },
@@ -99,7 +122,7 @@ export default function AlphabetScreen() {
         </View>
 
         <Text style={styles.footnote}>
-          Data from the original GujGyani alphabet set. Listen / TTS coming later.
+          Tap a letter to hear Gemini TTS. Requires EXPO_PUBLIC_GEMINI_API_KEY.
         </Text>
       </ScrollView>
     </View>
@@ -160,6 +183,11 @@ const styles = StyleSheet.create({
   detailLabel: {
     ...Typography.subtitle,
     color: Colors.accent,
+    textAlign: 'center',
+  },
+  ttsError: {
+    ...Typography.caption,
+    color: Colors.error,
     textAlign: 'center',
   },
   rows: {

@@ -1,18 +1,36 @@
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
+import { hydrateProgress } from '@/data/progressStore';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
   /* already prevented */
 });
 
 export default function RootLayout() {
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
-    SplashScreen.hideAsync().catch(() => undefined);
+    let cancelled = false;
+    (async () => {
+      await hydrateProgress();
+      if (!cancelled) {
+        setReady(true);
+        SplashScreen.hideAsync().catch(() => undefined);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  if (!ready) {
+    return <View style={{ flex: 1, backgroundColor: Colors.bg }} />;
+  }
 
   return (
     <>
@@ -26,6 +44,14 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen
           name="lesson/[id]"
+          options={{
+            headerShown: false,
+            animation: 'slide_from_bottom',
+            gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen
+          name="drill"
           options={{
             headerShown: false,
             animation: 'slide_from_bottom',

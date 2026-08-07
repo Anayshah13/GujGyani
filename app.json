@@ -34,6 +34,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow GujGyani to use the microphone for speaking practice."
+        }
       ]
     ],
     "experiments": {

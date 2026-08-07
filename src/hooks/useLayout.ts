@@ -16,7 +16,6 @@ export function useLayout() {
     isNarrow,
     isShort,
     contentPad: isCompact ? Spacing.md : Spacing.lg,
-    /** Horizontal gutter for full-bleed screens (lesson, pretest, alphabet). */
     screenPad: isCompact ? Spacing.lg : Spacing.xl,
   };
 }

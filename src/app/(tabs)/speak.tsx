@@ -1,60 +1,143 @@
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader } from '@/components/AppHeader';
 import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { Screen } from '@/components/Screen';
+import { SpeakButton } from '@/components/SpeakButton';
 import { SPEAK_PROMPT } from '@/constants/mockData';
-import { useLayout } from '@/hooks/useLayout';
-import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { useStt } from '@/hooks/useStt';
+import { useTts } from '@/hooks/useTts';
+import {
+  isPronunciationAlmost,
+  isPronunciationCorrect,
+  scorePronunciation,
+} from '@/data/speech';
+
+type ScoreState = {
+  transcript: string;
+  score: number;
+  correct: boolean;
+  almost: boolean;
+};
 
 export default function SpeakScreen() {
-  const { isCompact, isShort } = useLayout();
-  const micSize = isShort || isCompact ? 120 : 148;
+  const {
+    speak,
+    status: ttsStatus,
+    error: ttsError,
+    isBusy: ttsBusy,
+  } = useTts();
+  const {
+    startRecording,
+    stopRecording,
+    status: sttStatus,
+    error: sttError,
+    isRecording,
+    isTranscribing,
+    isBusy: sttBusy,
+  } = useStt({ mode: 'gujarati', lang: 'gu' });
+  const [scoreState, setScoreState] = useState<ScoreState | null>(null);
+
+  const handleListen = useCallback(() => {
+    void speak(SPEAK_PROMPT.gujarati, 'gu');
+  }, [speak]);
+
+  const handleMicPressIn = useCallback(() => {
+    setScoreState(null);
+    void startRecording();
+  }, [startRecording]);
+
+  const handleMicPressOut = useCallback(async () => {
+    const transcript = await stopRecording();
+    if (!transcript) return;
+    const score = scorePronunciation(SPEAK_PROMPT.gujarati, transcript);
+    setScoreState({
+      transcript,
+      score,
+      correct: isPronunciationCorrect(SPEAK_PROMPT.gujarati, transcript),
+      almost: isPronunciationAlmost(SPEAK_PROMPT.gujarati, transcript),
+    });
+  }, [stopRecording]);
+
+  const statusLine =
+    sttError ||
+    ttsError ||
+    (isTranscribing
+      ? 'Transcribing with Gemini…'
+      : isRecording || sttStatus === 'recording'
+        ? 'Listening… release when done'
+        : SPEAK_PROMPT.scoreHint);
 
   return (
     <Screen>
       <AppHeader title="Speaking Practice" greeting="Listen, then speak aloud" />
 
-      <View style={[styles.promptCard, isCompact && styles.promptCardCompact]}>
+      <View style={styles.promptCard}>
         <View style={styles.promptTop}>
           <Mascot size="sm" variant="face" animated={false} />
           <Text style={Typography.label}>TRY THIS PHRASE</Text>
         </View>
 
-        <Text
-          style={[styles.gujarati, isCompact && styles.gujaratiCompact]}
-          adjustsFontSizeToFit
-          numberOfLines={2}
-          minimumFontScale={0.7}>
-          {SPEAK_PROMPT.gujarati}
-        </Text>
-        <Text style={[styles.roman, isCompact && styles.romanCompact]}>{SPEAK_PROMPT.romanization}</Text>
+        <Text style={styles.gujarati}>{SPEAK_PROMPT.gujarati}</Text>
+        <Text style={styles.roman}>{SPEAK_PROMPT.romanization}</Text>
         <Text style={styles.meaning}>{SPEAK_PROMPT.meaning}</Text>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Listen to phrase"
-          style={({ pressed }) => [styles.listenBtn, pressed && styles.pressed]}>
-          <Icon ios="speaker.wave.2.fill" android="volume_up" size={20} color={Colors.accent} />
-          <Text style={styles.listenLabel}>Listen</Text>
-        </Pressable>
+        <SpeakButton
+          onPress={handleListen}
+          loading={ttsStatus === 'loading'}
+          playing={ttsStatus === 'playing'}
+          disabled={sttBusy}
+        />
       </View>
 
       <View style={styles.controls}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Hold to speak"
+          onPressIn={handleMicPressIn}
+          onPressOut={() => {
+            void handleMicPressOut();
+          }}
+          disabled={ttsBusy || isTranscribing}
           style={({ pressed }) => [
             styles.micBtn,
-            { width: micSize, height: micSize, borderRadius: micSize / 2 },
-            pressed && styles.micPressed,
+            (pressed || isRecording) && styles.micPressed,
+            (ttsBusy || isTranscribing) && styles.micDisabled,
           ]}>
-          <Icon ios="mic.fill" android="mic" size={isCompact ? 30 : 36} color={Colors.white} />
-          <Text style={styles.micLabel}>Hold to Speak</Text>
+          <Icon ios="mic.fill" android="mic" size={36} color={Colors.white} />
+          <Text style={styles.micLabel}>
+            {isTranscribing ? 'Scoring…' : isRecording ? 'Recording…' : 'Hold to Speak'}
+          </Text>
         </Pressable>
-        <Text style={styles.scoreHint}>{SPEAK_PROMPT.scoreHint}</Text>
+        <Text style={styles.scoreHint}>{statusLine}</Text>
       </View>
+
+      {scoreState ? (
+        <View
+          style={[
+            styles.resultCard,
+            scoreState.correct
+              ? styles.resultCorrect
+              : scoreState.almost
+                ? styles.resultAlmost
+                : styles.resultMiss,
+          ]}>
+          <Text style={styles.resultLabel}>
+            {scoreState.correct
+              ? 'Nice pronunciation'
+              : scoreState.almost
+                ? 'Almost — try again'
+                : 'Keep practising'}
+          </Text>
+          <Text style={styles.resultTranscript}>Heard: {scoreState.transcript}</Text>
+          <Text style={styles.resultScore}>
+            Match {Math.round(scoreState.score * 100)}%
+          </Text>
+        </View>
+      ) : null}
 
       <View style={styles.tipCard}>
         <Text style={styles.tipLabel}>PRONUNCIATION TIP</Text>
@@ -76,10 +159,6 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxl,
     ...Shadows.card,
   },
-  promptCardCompact: {
-    padding: Spacing.lg,
-    marginBottom: Spacing.xl,
-  },
   promptTop: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -90,16 +169,10 @@ const styles = StyleSheet.create({
     ...Typography.gujaratiLg,
     textAlign: 'center',
   },
-  gujaratiCompact: {
-    fontSize: 32,
-  },
   roman: {
     ...Typography.subtitle,
     color: Colors.text,
     fontSize: 20,
-  },
-  romanCompact: {
-    fontSize: 17,
   },
   meaning: {
     ...Typography.body,
@@ -107,28 +180,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: Spacing.md,
   },
-  listenBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.sm,
-    minHeight: TouchTarget,
-    paddingHorizontal: Spacing.xl,
-    paddingVertical: Spacing.sm,
-    borderRadius: Radii.full,
-    backgroundColor: Colors.accentSoft,
-    marginTop: Spacing.sm,
-  },
-  listenLabel: {
-    ...Typography.subtitle,
-    color: Colors.accent,
-    fontSize: 15,
-  },
   controls: {
     alignItems: 'center',
     gap: Spacing.md,
-    marginBottom: Spacing.xxl,
+    marginBottom: Spacing.xl,
   },
   micBtn: {
+    width: 148,
+    height: 148,
+    borderRadius: 74,
     backgroundColor: Colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
@@ -138,6 +198,9 @@ const styles = StyleSheet.create({
   micPressed: {
     backgroundColor: Colors.accentDeep,
     transform: [{ scale: 0.97 }],
+  },
+  micDisabled: {
+    opacity: 0.55,
   },
   micLabel: {
     ...Typography.caption,
@@ -149,10 +212,38 @@ const styles = StyleSheet.create({
     ...Typography.caption,
     color: Colors.textSecondary,
     textAlign: 'center',
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: Spacing.lg,
   },
-  pressed: {
-    opacity: 0.88,
+  resultCard: {
+    borderRadius: Radii.xl,
+    padding: Spacing.lg,
+    gap: Spacing.xs,
+    marginBottom: Spacing.lg,
+    borderWidth: 1,
+  },
+  resultCorrect: {
+    backgroundColor: Colors.successSoft,
+    borderColor: Colors.success,
+  },
+  resultAlmost: {
+    backgroundColor: Colors.accentSoft,
+    borderColor: Colors.amber,
+  },
+  resultMiss: {
+    backgroundColor: Colors.errorSoft,
+    borderColor: Colors.error,
+  },
+  resultLabel: {
+    ...Typography.subtitle,
+    fontSize: 16,
+  },
+  resultTranscript: {
+    ...Typography.body,
+    color: Colors.text,
+  },
+  resultScore: {
+    ...Typography.label,
+    color: Colors.textSecondary,
   },
   tipCard: {
     backgroundColor: Colors.bg2,

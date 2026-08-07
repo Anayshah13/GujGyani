@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import Animated, {
   Easing,
@@ -22,12 +22,14 @@ import { COURSE_SECTIONS, LEVELS, getLevelMeta } from '@/data/course';
 import {
   getCurrentLevel,
   getCompletedCount,
+  getDailyGoal,
   getLearnerBand,
   getLevelStatus,
   getStreak,
   getTotalXP,
   getXPTitle,
   hasCompletedPretest,
+  hasHearts,
   subscribe,
 } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
@@ -63,17 +65,25 @@ export default function LearnScreen() {
   const xpTitle = getXPTitle();
   const band = getLearnerBand();
   const currentMeta = getLevelMeta(currentLevel);
+  const dailyGoal = getDailyGoal();
 
-  const handleLevelPress = useCallback(
+  const startLevel = useCallback(
     (level: number) => {
+      if (!hasHearts()) {
+        Alert.alert(
+          'Out of hearts',
+          'Hearts refill tomorrow. You can also refill with gems after earning some.'
+        );
+        return;
+      }
       router.push(`/lesson/${level}` as Href);
     },
     [router]
   );
 
   const handleContinue = useCallback(() => {
-    router.push(`/lesson/${currentLevel}` as Href);
-  }, [router, currentLevel]);
+    startLevel(currentLevel);
+  }, [startLevel, currentLevel]);
 
   const handlePretest = useCallback(() => {
     router.push('/pretest' as Href);
@@ -141,14 +151,29 @@ export default function LearnScreen() {
           label={`${totalXP} XP · next title at ${xpTitle.nextAt}`}
           showPercent
         />
+        <View style={styles.dailyBlock}>
+          <Text style={styles.dailyLabel}>
+            {`Today's goal${dailyGoal.done ? ' · done' : ''}`}
+          </Text>
+          <ProgressBar
+            progress={dailyGoal.progress}
+            label={`${dailyGoal.count} / ${dailyGoal.target} questions`}
+            showPercent
+            color={dailyGoal.done ? Colors.success : Colors.accent}
+          />
+        </View>
       </Animated.View>
 
       <Animated.View entering={FadeInUp.delay(180).duration(420)}>
         <PrimaryButton
           label={
-            isCompact
-              ? `Continue · L${currentLevel}`
-              : `Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`
+            dailyGoal.done
+              ? isCompact
+                ? `Keep going · L${currentLevel}`
+                : `Keep going: Level ${currentLevel}`
+              : isCompact
+                ? `Continue · L${currentLevel}`
+                : `Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`
           }
           style={styles.cta}
           onPress={handleContinue}
@@ -191,7 +216,7 @@ export default function LearnScreen() {
                       }}
                       isLast={idx === sectionLevels.length - 1}
                       onPress={() => {
-                        if (status !== 'locked') handleLevelPress(level.level);
+                        if (status !== 'locked') startLevel(level.level);
                       }}
                     />
                   );
@@ -288,6 +313,13 @@ const styles = StyleSheet.create({
   levelMeta: {
     ...Typography.caption,
     color: Colors.textSecondary,
+  },
+  dailyBlock: {
+    gap: Spacing.sm,
+  },
+  dailyLabel: {
+    ...Typography.label,
+    color: Colors.amber,
   },
   cta: {
     marginBottom: Spacing.xl,

@@ -26,20 +26,12 @@ export default function TabsLayout() {
           height: TAB_BAR_BASE + bottomInset,
           paddingTop: 6,
           paddingBottom: bottomInset,
-          elevation: 8,
-          shadowColor: Colors.text,
-          shadowOffset: { width: 0, height: -2 },
-          shadowOpacity: 0.06,
-          shadowRadius: 8,
         },
         tabBarLabelStyle: {
           ...Typography.caption,
           fontSize: 11,
           fontWeight: '700',
           marginTop: 2,
-        },
-        tabBarItemStyle: {
-          paddingTop: 2,
         },
         sceneStyle: { backgroundColor: Colors.bg },
       }}>

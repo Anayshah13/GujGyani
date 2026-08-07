@@ -1,11 +1,14 @@
 /**
- * In-memory learner progress. Resets on app restart.
- * AsyncStorage persistence will land in a later iteration.
+ * Learner progress — AsyncStorage-backed with hearts, gems, and daily goal.
  */
+
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
   type LevelState,
+  type SkillKey,
   type SkillScores,
+  ALL_SKILLS,
   applyLevelUp,
   checkLevelUp,
   getBand,
@@ -15,12 +18,16 @@ import { awardXP, computeStreakUpdate, getXPLevel } from './gamification';
 
 export type LevelStatus = 'completed' | 'current' | 'available' | 'locked';
 
-type ProgressSnapshot = {
+const STORAGE_KEY = 'gujgyani.progress.v1';
+export const MAX_HEARTS = 5;
+export const DAILY_GOAL_QUESTIONS = 5;
+
+type PersistedProgress = {
   pretestDone: boolean;
   pretestMode: 'easy' | 'medium' | 'hard' | 'skip' | null;
   currentLevel: number;
   highestUnlocked: number;
-  completedLevels: Set<number>;
+  completedLevels: number[];
   skills: SkillScores;
   totalXP: number;
   streak: number;
@@ -28,7 +35,18 @@ type ProgressSnapshot = {
   lastPlayedDate: string;
   totalQuestionsAnswered: number;
   totalCorrect: number;
+  hearts: number;
+  gems: number;
+  heartsDate: string;
+  dailyGoalDate: string;
+  dailyGoalCount: number;
+  sessionsCompleted: number;
+};
+
+type ProgressSnapshot = Omit<PersistedProgress, 'completedLevels'> & {
+  completedLevels: Set<number>;
   listeners: Array<() => void>;
+  hydrated: boolean;
 };
 
 const initialSkills = (): SkillScores => ({
@@ -38,6 +56,10 @@ const initialSkills = (): SkillScores => ({
   translation: 50,
   blanks: 50,
 });
+
+function todayKey() {
+  return new Date().toDateString();
+}
 
 const state: ProgressSnapshot = {
   pretestDone: false,
@@ -52,8 +74,77 @@ const state: ProgressSnapshot = {
   lastPlayedDate: '',
   totalQuestionsAnswered: 0,
   totalCorrect: 0,
+  hearts: MAX_HEARTS,
+  gems: 0,
+  heartsDate: todayKey(),
+  dailyGoalDate: '',
+  dailyGoalCount: 0,
+  sessionsCompleted: 0,
   listeners: [],
+  hydrated: false,
 };
+
+function toPersisted(): PersistedProgress {
+  return {
+    pretestDone: state.pretestDone,
+    pretestMode: state.pretestMode,
+    currentLevel: state.currentLevel,
+    highestUnlocked: state.highestUnlocked,
+    completedLevels: [...state.completedLevels],
+    skills: { ...state.skills },
+    totalXP: state.totalXP,
+    streak: state.streak,
+    combo: state.combo,
+    lastPlayedDate: state.lastPlayedDate,
+    totalQuestionsAnswered: state.totalQuestionsAnswered,
+    totalCorrect: state.totalCorrect,
+    hearts: state.hearts,
+    gems: state.gems,
+    heartsDate: state.heartsDate,
+    dailyGoalDate: state.dailyGoalDate,
+    dailyGoalCount: state.dailyGoalCount,
+    sessionsCompleted: state.sessionsCompleted,
+  };
+}
+
+function applyPersisted(data: PersistedProgress) {
+  state.pretestDone = Boolean(data.pretestDone);
+  state.pretestMode = data.pretestMode ?? null;
+  state.currentLevel = data.currentLevel ?? 1;
+  state.highestUnlocked = data.highestUnlocked ?? 1;
+  state.completedLevels = new Set(data.completedLevels ?? []);
+  state.skills = { ...initialSkills(), ...data.skills };
+  state.totalXP = data.totalXP ?? 0;
+  state.streak = data.streak ?? 0;
+  state.combo = data.combo ?? 0;
+  state.lastPlayedDate = data.lastPlayedDate ?? '';
+  state.totalQuestionsAnswered = data.totalQuestionsAnswered ?? 0;
+  state.totalCorrect = data.totalCorrect ?? 0;
+  state.hearts = data.hearts ?? MAX_HEARTS;
+  state.gems = data.gems ?? 0;
+  state.heartsDate = data.heartsDate ?? todayKey();
+  state.dailyGoalDate = data.dailyGoalDate ?? '';
+  state.dailyGoalCount = data.dailyGoalCount ?? 0;
+  state.sessionsCompleted = data.sessionsCompleted ?? 0;
+}
+
+let persistTimer: ReturnType<typeof setTimeout> | null = null;
+
+async function flushPersist() {
+  try {
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(toPersisted()));
+  } catch {
+    /* ignore storage failures */
+  }
+}
+
+function schedulePersist() {
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
+    persistTimer = null;
+    void flushPersist();
+  }, 200);
+}
 
 export function subscribe(listener: () => void) {
   state.listeners.push(listener);
@@ -64,6 +155,44 @@ export function subscribe(listener: () => void) {
 
 function notify() {
   state.listeners.forEach((l) => l());
+  if (state.hydrated) schedulePersist();
+}
+
+function ensureDailyHearts() {
+  const today = todayKey();
+  if (state.heartsDate !== today) {
+    state.hearts = MAX_HEARTS;
+    state.heartsDate = today;
+  }
+}
+
+function ensureDailyGoalBucket() {
+  const today = todayKey();
+  if (state.dailyGoalDate !== today) {
+    state.dailyGoalDate = today;
+    state.dailyGoalCount = 0;
+  }
+}
+
+export function isHydrated(): boolean {
+  return state.hydrated;
+}
+
+export async function hydrateProgress(): Promise<void> {
+  if (state.hydrated) return;
+  try {
+    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as PersistedProgress;
+      applyPersisted(parsed);
+    }
+  } catch {
+    /* start fresh */
+  }
+  ensureDailyHearts();
+  ensureDailyGoalBucket();
+  state.hydrated = true;
+  notify();
 }
 
 export function hasCompletedPretest(): boolean {
@@ -94,8 +223,21 @@ export function getCombo(): number {
   return state.combo;
 }
 
+export function getHearts(): number {
+  ensureDailyHearts();
+  return state.hearts;
+}
+
+export function getGems(): number {
+  return state.gems;
+}
+
 export function getCompletedCount(): number {
   return state.completedLevels.size;
+}
+
+export function getSessionsCompleted(): number {
+  return state.sessionsCompleted;
 }
 
 export function getXPTitle() {
@@ -106,7 +248,26 @@ export function getLearnerBand() {
   return getBand(state.currentLevel);
 }
 
-/** Build a LevelState seed for a quiz session at a given level. */
+export function getDailyGoal() {
+  ensureDailyGoalBucket();
+  return {
+    count: state.dailyGoalCount,
+    target: DAILY_GOAL_QUESTIONS,
+    done: state.dailyGoalCount >= DAILY_GOAL_QUESTIONS,
+    progress: Math.min(1, state.dailyGoalCount / DAILY_GOAL_QUESTIONS),
+  };
+}
+
+export function hasHearts(): boolean {
+  return getHearts() > 0;
+}
+
+export function getWeakestSkill(): SkillKey {
+  const entries = ALL_SKILLS.map((k) => [k, state.skills[k]] as const);
+  entries.sort((a, b) => a[1] - b[1]);
+  return entries[0][0];
+}
+
 export function createLevelStateForSession(level: number): LevelState {
   const base = initLevelState(level);
   return {
@@ -139,24 +300,52 @@ export function completePretest(mode: 'easy' | 'medium' | 'hard', placedLevel: n
   notify();
 }
 
-/** Record one answered question for XP / combo / totals. */
-export function recordQuestionResult(correct: boolean): { xpEarned: number; combo: number } {
+export function loseHeart(): number {
+  ensureDailyHearts();
+  if (state.hearts > 0) {
+    state.hearts -= 1;
+    notify();
+  }
+  return state.hearts;
+}
+
+export function refillHeartsWithGems(cost = 10): boolean {
+  ensureDailyHearts();
+  if (state.gems < cost || state.hearts >= MAX_HEARTS) return false;
+  state.gems -= cost;
+  state.hearts = MAX_HEARTS;
+  notify();
+  return true;
+}
+
+export function recordQuestionResult(correct: boolean): {
+  xpEarned: number;
+  combo: number;
+  heartsLeft: number;
+} {
+  ensureDailyHearts();
+  ensureDailyGoalBucket();
+
   if (correct) {
     state.combo += 1;
   } else {
     state.combo = 0;
+    if (state.hearts > 0) state.hearts -= 1;
   }
+
   const xpEarned = awardXP(correct, state.combo);
   state.totalXP += xpEarned;
   state.totalQuestionsAnswered += 1;
   if (correct) state.totalCorrect += 1;
+
+  state.dailyGoalCount += 1;
 
   const streakUpdate = computeStreakUpdate(state.streak, state.lastPlayedDate);
   state.streak = streakUpdate.streak;
   state.lastPlayedDate = streakUpdate.lastPlayedDate;
 
   notify();
-  return { xpEarned, combo: state.combo };
+  return { xpEarned, combo: state.combo, heartsLeft: state.hearts };
 }
 
 export type LevelCompletionResult = {
@@ -167,31 +356,40 @@ export type LevelCompletionResult = {
   skillsAfter: SkillScores;
   sessionScore: number;
   xpEarned: number;
+  gemsEarned: number;
+  dailyGoal: ReturnType<typeof getDailyGoal>;
+  isPractice: boolean;
 };
 
-/**
- * Apply end-of-level adaptive state: sync skills, maybe level up, unlock next.
- */
 export function finishLevelSession(
   levelState: LevelState,
-  sessionXP: number
+  sessionXP: number,
+  options?: { practice?: boolean }
 ): LevelCompletionResult {
   const skillsBefore = { ...state.skills };
   const previousLevel = levelState.currentLevel;
+  const isPractice = Boolean(options?.practice);
 
   state.skills = { ...levelState.skills };
 
   let leveledUp = false;
   let next = { ...levelState, skills: { ...levelState.skills } };
+  let gemsEarned = 0;
 
-  if (checkLevelUp(levelState)) {
+  if (!isPractice && checkLevelUp(levelState)) {
     next = applyLevelUp(levelState);
     leveledUp = true;
     state.completedLevels.add(previousLevel);
     state.currentLevel = next.currentLevel;
     state.highestUnlocked = Math.max(state.highestUnlocked, next.currentLevel);
+    gemsEarned = 5;
+    state.gems += gemsEarned;
+  } else if (isPractice) {
+    gemsEarned = 2;
+    state.gems += gemsEarned;
   }
 
+  state.sessionsCompleted += 1;
   notify();
 
   return {
@@ -202,11 +400,13 @@ export function finishLevelSession(
     skillsAfter: { ...state.skills },
     sessionScore: levelState.score,
     xpEarned: sessionXP,
+    gemsEarned,
+    dailyGoal: getDailyGoal(),
+    isPractice,
   };
 }
 
-/** Dev/helper: reset in-memory progress. */
-export function resetProgress() {
+export async function resetProgress() {
   state.pretestDone = false;
   state.pretestMode = null;
   state.currentLevel = 1;
@@ -219,5 +419,16 @@ export function resetProgress() {
   state.lastPlayedDate = '';
   state.totalQuestionsAnswered = 0;
   state.totalCorrect = 0;
+  state.hearts = MAX_HEARTS;
+  state.gems = 0;
+  state.heartsDate = todayKey();
+  state.dailyGoalDate = '';
+  state.dailyGoalCount = 0;
+  state.sessionsCompleted = 0;
   notify();
+  try {
+    await AsyncStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
 }

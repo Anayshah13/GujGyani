@@ -8,10 +8,11 @@ import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/the
 type QuizProgressProps = {
   current: number;
   total: number;
+  hearts?: number;
   onClose: () => void;
 };
 
-function QuizProgressInner({ current, total, onClose }: QuizProgressProps) {
+function QuizProgressInner({ current, total, hearts, onClose }: QuizProgressProps) {
   const progress = total > 0 ? (current / total) * 100 : 0;
 
   const animatedWidth = useAnimatedStyle(() => ({
@@ -33,9 +34,16 @@ function QuizProgressInner({ current, total, onClose }: QuizProgressProps) {
         <Animated.View style={[styles.barFill, animatedWidth]} />
       </View>
 
-      <Text style={styles.count}>
-        {current}/{total}
-      </Text>
+      {typeof hearts === 'number' ? (
+        <View style={styles.hearts}>
+          <Icon ios="heart.fill" android="favorite" size={16} color={Colors.heart} />
+          <Text style={styles.count}>{hearts}</Text>
+        </View>
+      ) : (
+        <Text style={styles.count}>
+          {current}/{total}
+        </Text>
+      )}
     </View>
   );
 }
@@ -70,11 +78,17 @@ const styles = StyleSheet.create({
     borderRadius: Radii.full,
     backgroundColor: Colors.accent,
   },
+  hearts: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minWidth: 36,
+  },
   count: {
     ...Typography.caption,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
-    minWidth: 36,
+    minWidth: 20,
     textAlign: 'right',
   },
 });

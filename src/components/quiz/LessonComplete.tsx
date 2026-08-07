@@ -3,6 +3,7 @@ import type { EdgeInsets } from 'react-native-safe-area-context';
 
 import { Mascot } from '@/components/Mascot';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { ProgressBar } from '@/components/ProgressBar';
 import { SKILL_LABELS, type SkillKey, type SkillScores } from '@/data/adaptiveEngine';
 import { getLevelMeta } from '@/data/course';
 import type { LevelCompletionResult } from '@/data/progressStore';
@@ -35,6 +36,7 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
   const changedSkills = SKILL_ORDER.filter(
     (k) => skillDelta(completion.skillsBefore, completion.skillsAfter, k) !== 0
   );
+  const isPractice = completion.isPractice;
 
   return (
     <View
@@ -42,22 +44,42 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
         styles.container,
         { paddingTop: insets.top + Spacing.xxl, paddingBottom: insets.bottom + Spacing.xl },
       ]}>
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <Mascot size="hero" variant="hero" />
 
         <Text style={styles.eyebrow}>
-          {completion.leveledUp ? 'Level Complete' : 'Session Complete'}
+          {isPractice
+            ? 'Practice Complete'
+            : completion.leveledUp
+              ? 'Level Complete'
+              : 'Session Complete'}
         </Text>
         <Text style={styles.title}>
-          Level {completion.previousLevel}
-          {meta ? ` — ${meta.title}` : ''}
+          {isPractice
+            ? session.practiceMode === 'weak'
+              ? 'Weak skill drill'
+              : 'Daily revision'
+            : `Level ${completion.previousLevel}${meta ? ` — ${meta.title}` : ''}`}
         </Text>
 
         <View style={styles.xpBadge}>
           <Text style={styles.xpValue}>+{completion.xpEarned}</Text>
           <Text style={styles.xpLabel}>XP earned</Text>
+          {completion.gemsEarned > 0 ? (
+            <Text style={styles.gemsLabel}>+{completion.gemsEarned} gems</Text>
+          ) : null}
+        </View>
+
+        <View style={styles.dailyCard}>
+          <Text style={styles.dailyLabel}>Today's goal</Text>
+          <ProgressBar
+            progress={completion.dailyGoal.progress}
+            showPercent
+            label={`${completion.dailyGoal.count} / ${completion.dailyGoal.target} questions`}
+          />
+          {completion.dailyGoal.done ? (
+            <Text style={styles.dailyDone}>Daily goal complete — streak protected</Text>
+          ) : null}
         </View>
 
         <View style={styles.statsGrid}>
@@ -96,7 +118,7 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
           </View>
         ) : null}
 
-        {completion.leveledUp ? (
+        {!isPractice && completion.leveledUp ? (
           <View style={styles.nextCard}>
             <Text style={styles.nextLabel}>Next</Text>
             <Text style={styles.nextTitle}>
@@ -104,15 +126,21 @@ export function LessonCompleteView({ session, completion, onContinue, insets }: 
               {nextMeta ? ` — ${nextMeta.title}` : ''}
             </Text>
           </View>
-        ) : (
+        ) : !isPractice ? (
           <Text style={styles.retryHint}>
             Keep practicing this level to raise your score and skills.
           </Text>
-        )}
+        ) : null}
       </ScrollView>
 
       <PrimaryButton
-        label={completion.leveledUp ? 'Continue' : 'Back to path'}
+        label={
+          isPractice
+            ? 'Back to Practice'
+            : completion.leveledUp
+              ? 'Continue'
+              : 'Back to path'
+        }
         onPress={onContinue}
       />
     </View>
@@ -159,6 +187,28 @@ const styles = StyleSheet.create({
   xpLabel: {
     ...Typography.label,
     color: Colors.burnt,
+  },
+  gemsLabel: {
+    ...Typography.caption,
+    color: Colors.gem,
+    fontWeight: '700',
+  },
+  dailyCard: {
+    width: '100%',
+    backgroundColor: Colors.card,
+    borderRadius: Radii.xl,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: Spacing.lg,
+    gap: Spacing.sm,
+  },
+  dailyLabel: {
+    ...Typography.label,
+  },
+  dailyDone: {
+    ...Typography.caption,
+    color: Colors.success,
+    fontWeight: '700',
   },
   statsGrid: {
     flexDirection: 'row',
