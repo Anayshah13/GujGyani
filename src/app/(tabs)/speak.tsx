@@ -1,13 +1,12 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-
+import * as Speech from 'expo-speech';
 import { AppHeader } from '@/components/AppHeader';
 import { Icon } from '@/components/Icon';
 import { Mascot } from '@/components/Mascot';
 import { Screen } from '@/components/Screen';
-import { SpeakButton } from '@/components/SpeakButton';
 import { SPEAK_PROMPT } from '@/constants/mockData';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { Colors, Radii, Shadows, Spacing, TouchTarget, Typography } from '@/constants/theme';
 import { useStt } from '@/hooks/useStt';
 import { useTts } from '@/hooks/useTts';
 import {
@@ -41,9 +40,27 @@ export default function SpeakScreen() {
   } = useStt({ mode: 'gujarati', lang: 'gu' });
   const [scoreState, setScoreState] = useState<ScoreState | null>(null);
 
-  const handleListen = useCallback(() => {
-    void speak(SPEAK_PROMPT.gujarati, 'gu');
-  }, [speak]);
+  useEffect(() => {
+    const checkVoices = async () => {
+      try {
+        const voices = await Speech.getAvailableVoicesAsync();
+        const gujaratiVoices = voices.filter(
+          voice => voice.language.includes('gu')
+        );
+        console.log('Available Gujarati voices on device:', gujaratiVoices);
+      } catch (err) {
+        console.error('Error fetching available voices:', err);
+      }
+    };
+
+    void checkVoices();
+  }, []);
+
+  const speakGujarati = () => {
+    Speech.speak(SPEAK_PROMPT.gujarati, {
+      language: 'gu-IN',
+    });
+  };
 
   const handleMicPressIn = useCallback(() => {
     setScoreState(null);
@@ -85,12 +102,17 @@ export default function SpeakScreen() {
         <Text style={styles.roman}>{SPEAK_PROMPT.romanization}</Text>
         <Text style={styles.meaning}>{SPEAK_PROMPT.meaning}</Text>
 
-        <SpeakButton
-          onPress={handleListen}
-          loading={ttsStatus === 'loading'}
-          playing={ttsStatus === 'playing'}
-          disabled={sttBusy}
-        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Listen to phrase"
+          onPress={speakGujarati}
+          style={({ pressed }) => [
+            styles.listenBtn,
+            pressed && styles.pressed,
+          ]}>
+          <Icon ios="speaker.wave.2.fill" android="volume_up" size={22} color={Colors.accent} />
+          <Text style={styles.listenLabel}>Listen</Text>
+        </Pressable>
       </View>
 
       <View style={styles.controls}>
@@ -179,6 +201,26 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 16,
     marginBottom: Spacing.md,
+  },
+  listenBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    minHeight: TouchTarget,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: Spacing.sm,
+    borderRadius: Radii.full,
+    backgroundColor: Colors.accentSoft,
+    borderWidth: 1,
+    borderColor: '#FFCC80',
+  },
+  listenLabel: {
+    ...Typography.subtitle,
+    color: Colors.accent,
+    fontSize: 15,
+  },
+  pressed: {
+    opacity: 0.88,
   },
   controls: {
     alignItems: 'center',
