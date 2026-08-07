@@ -1,0 +1,32 @@
+{
+  "phase": "3b",
+  "errors": [],
+  "warnings": [],
+  "info": [],
+  "coverage": {
+    "grammar_total": 40,
+    "per_lesson": {
+      "LSN-001": 7,
+      "LSN-002": 10,
+      "LSN-003": 8,
+      "LSN-004": 7,
+      "LSN-005": 8
+    },
+    "textbook_examples_total": 377,
+    "derived_examples_total": 5,
+    "correction_examples_total": 97,
+    "common_mistakes_total": 152,
+    "teaching_tips_total": 120,
+    "mastery_criteria_total": 121,
+    "grammar_with_prerequisites": 38,
+    "grammar_without_prerequisites": 2,
+    "avg_explanation_words": 139.2,
+    "examples_linked_to_grammar": 305,
+    "examples_not_linked": 17,
+    "vocab_linked_to_grammar": 68,
+    "phrases_linked_to_grammar": 22,
+    "all_needs_review": true,
+    "all_source_derived": true
+  },
+  "status": "PASS"
+}

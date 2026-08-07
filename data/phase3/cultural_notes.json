@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "cultural_notes",
+  "generated_for": "Offline Gujarati ITS (Flutter + SQLite + Gemma + RAG)",
+  "source_curriculum": "Teach Yourself Gujarati, Units 1-5",
+  "count": 5,
+  "notes": [
+    "Every entity exposes teaches / requires / unlocks directly, duplicating knowledge-graph edges on purpose so SQLite queries stay single-table and RAG chunks carry their own dependency context.",
+    "Source prose is preserved verbatim; titles and topics are derived."
+  ],
+  "cultural_notes": [
+    {
+      "cultural_note_id": "CUL-0001",
+      "entity_type": "cultural_note",
+      "schema_version": "1.0.0",
+      "lesson_id": "LSN-001",
+      "title": "Names, kinship suffixes and religious communities",
+      "topics": [
+        "forms_of_address",
+        "religion",
+        "identity"
+      ],
+      "content": "Daudi Bohras, members of a well-known sect of Shi'a Muslims, live mostly in Bombay and South Gujarat. Since the partition of India, many Gujarati Muslims have gone to live in Pakistan, where they speak Urdu as well as Gujarati. There are many words of Arabic and Persian origin in Gujarati. The malignant effect of the evil eye (najar) is thought to arise when envy occurs. Children are highly susceptible to the evil eye. A black circle of kajal on children's faces protects them. Lemons are effective in warding off the evil eye over doorways and vehicles.",
+      "word_count": 96,
+      "teaches": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "requires": [
+        "LSN-001"
+      ],
+      "unlocks": [
+        "LSN-002"
+      ],
+      "related_vocabulary": [
+        "VOC-0001",
+        "VOC-0002",
+        "VOC-0014",
+        "VOC-0015",
+        "VOC-0016",
+        "VOC-0017",
+        "VOC-0018"
+      ],
+      "related_lessons": [
+        "LSN-001"
+      ],
+      "skills": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "difficulty": 1,
+      "cefr_estimate": "A1.1",
+      "recommended_age": "17-22",
+      "estimated_learning_time_minutes": 5,
+      "estimated_revision_time_minutes": 2,
+      "retrieval_summary_short": "Unit 1 Gujarati cultural note: Names, kinship suffixes and religious communities.",
+      "retrieval_summary_long": "'Names, kinship suffixes and religious communities' is the cultural note accompanying Unit 1 (CEFR A1.1) of the course. It covers forms of address, religion, identity and supplies the background a learner needs to use the unit's language appropriately rather than merely correctly. It is linked to 7 vocabulary item(s) from the same unit.",
+      "search_keywords": [
+        "cultural note",
+        "culture",
+        "forms_of_address",
+        "identity",
+        "lsn-001",
+        "religion",
+        "unit 1"
+      ],
+      "aliases": [
+        "Names, kinship suffixes and religious communities"
+      ],
+      "related_entities": [
+        "LSN-001",
+        "VOC-0001",
+        "VOC-0002",
+        "VOC-0014",
+        "VOC-0015",
+        "VOC-0016",
+        "VOC-0017",
+        "VOC-0018"
+      ],
+      "learning_dependencies": [
+        "LSN-001"
+      ],
+      "source": "textbook",
+      "source_reference": "Teach Yourself Gujarati, Unit 1, cultural notes",
+      "confidence": "high",
+      "needs_review": false,
+      "review_reason": null
+    },
+    {
+      "cultural_note_id": "CUL-0002",
+      "entity_type": "cultural_note",
+      "schema_version": "1.0.0",
+      "lesson_id": "LSN-002",
+      "title": "Student life, family and daily routine in Gujarati communities",
+      "topics": [
+        "daily_life",
+        "family",
+        "education"
+      ],
+      "content": "Leicester is a city in the British Midlands whose population is between a third and a half Gujarati. It is a major cultural centre for Gujaratis in the UK and has a prominent Jain temple. Modern place names in Gujarati are often transcribed phonetically (e.g. Lamdaņ, Lesţar).",
+      "word_count": 47,
+      "teaches": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "requires": [
+        "LSN-002"
+      ],
+      "unlocks": [
+        "LSN-003"
+      ],
+      "related_vocabulary": [
+        "VOC-0040"
+      ],
+      "related_lessons": [
+        "LSN-002"
+      ],
+      "skills": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "difficulty": 2,
+      "cefr_estimate": "A1.1",
+      "recommended_age": "17-22",
+      "estimated_learning_time_minutes": 5,
+      "estimated_revision_time_minutes": 2,
+      "retrieval_summary_short": "Unit 2 Gujarati cultural note: Student life, family and daily routine in Gujarati communities.",
+      "retrieval_summary_long": "'Student life, family and daily routine in Gujarati communities' is the cultural note accompanying Unit 2 (CEFR A1.1) of the course. It covers daily life, family, education and supplies the background a learner needs to use the unit's language appropriately rather than merely correctly. It is linked to 1 vocabulary item(s) from the same unit.",
+      "search_keywords": [
+        "cultural note",
+        "culture",
+        "daily_life",
+        "education",
+        "family",
+        "lsn-002",
+        "unit 2"
+      ],
+      "aliases": [
+        "Student life, family and daily routine in Gujarati communities"
+      ],
+      "related_entities": [
+        "LSN-002",
+        "VOC-0040"
+      ],
+      "learning_dependencies": [
+        "LSN-002"
+      ],
+      "source": "textbook",
+      "source_reference": "Teach Yourself Gujarati, Unit 2, cultural notes",
+      "confidence": "high",
+      "needs_review": false,
+      "review_reason": null
+    },
+    {
+      "cultural_note_id": "CUL-0003",
+      "entity_type": "cultural_note",
+      "schema_version": "1.0.0",
+      "lesson_id": "LSN-003",
+      "title": "Housing, the joint family and the Gujarati diaspora",
+      "topics": [
+        "housing",
+        "family",
+        "diaspora"
+      ],
+      "content": "A traditional Gujarati house uses space differently from a modern house: private rear/inner rooms are used by women and family members, while outsiders stay in public front areas. Family members usually sleep in shared areas rather than individual bedrooms. Many Gujaratis live in joint families where multiple generations live together under one roof, and cousins are addressed as brothers and sisters.",
+      "word_count": 61,
+      "teaches": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "requires": [
+        "LSN-003"
+      ],
+      "unlocks": [
+        "LSN-004"
+      ],
+      "related_vocabulary": [
+        "VOC-0073",
+        "VOC-0081",
+        "VOC-0091",
+        "VOC-0093",
+        "VOC-0094"
+      ],
+      "related_lessons": [
+        "LSN-003"
+      ],
+      "skills": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "difficulty": 3,
+      "cefr_estimate": "A1.2",
+      "recommended_age": "17-22",
+      "estimated_learning_time_minutes": 5,
+      "estimated_revision_time_minutes": 2,
+      "retrieval_summary_short": "Unit 3 Gujarati cultural note: Housing, the joint family and the Gujarati diaspora.",
+      "retrieval_summary_long": "'Housing, the joint family and the Gujarati diaspora' is the cultural note accompanying Unit 3 (CEFR A1.2) of the course. It covers housing, family, diaspora and supplies the background a learner needs to use the unit's language appropriately rather than merely correctly. It is linked to 5 vocabulary item(s) from the same unit.",
+      "search_keywords": [
+        "cultural note",
+        "culture",
+        "diaspora",
+        "family",
+        "housing",
+        "lsn-003",
+        "unit 3"
+      ],
+      "aliases": [
+        "Housing, the joint family and the Gujarati diaspora"
+      ],
+      "related_entities": [
+        "LSN-003",
+        "VOC-0073",
+        "VOC-0081",
+        "VOC-0091",
+        "VOC-0093",
+        "VOC-0094"
+      ],
+      "learning_dependencies": [
+        "LSN-003"
+      ],
+      "source": "textbook",
+      "source_reference": "Teach Yourself Gujarati, Unit 3, cultural notes",
+      "confidence": "high",
+      "needs_review": false,
+      "review_reason": null
+    },
+    {
+      "cultural_note_id": "CUL-0004",
+      "entity_type": "cultural_note",
+      "schema_version": "1.0.0",
+      "lesson_id": "LSN-004",
+      "title": "Food, vegetarianism, dress and places in Gujarat",
+      "topics": [
+        "food",
+        "clothing",
+        "geography",
+        "religion"
+      ],
+      "content": "Ahmadabad was the capital of Gujarat until Gandhinagar was built in the 1960s. Founded in 1411 by Ahmad Shah I, it has significant Islamic architecture and is an important textile center (the 'Manchester of India'). In Gujarat, clothing ranges from traditional village items (ghāgharo, odhaņī, sāđī, dhotiyum) to modern Western wear. Wedding attire features expensive saris and gold jewelry.",
+      "word_count": 59,
+      "teaches": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "requires": [
+        "LSN-004"
+      ],
+      "unlocks": [
+        "LSN-005"
+      ],
+      "related_vocabulary": [
+        "VOC-0113",
+        "VOC-0114",
+        "VOC-0117",
+        "VOC-0119",
+        "VOC-0120",
+        "VOC-0122",
+        "VOC-0123",
+        "VOC-0124",
+        "VOC-0125",
+        "VOC-0129",
+        "VOC-0130",
+        "VOC-0131",
+        "VOC-0132",
+        "VOC-0133",
+        "VOC-0136"
+      ],
+      "related_lessons": [
+        "LSN-004"
+      ],
+      "skills": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "difficulty": 4,
+      "cefr_estimate": "A1.2",
+      "recommended_age": "17-22",
+      "estimated_learning_time_minutes": 5,
+      "estimated_revision_time_minutes": 2,
+      "retrieval_summary_short": "Unit 4 Gujarati cultural note: Food, vegetarianism, dress and places in Gujarat.",
+      "retrieval_summary_long": "'Food, vegetarianism, dress and places in Gujarat' is the cultural note accompanying Unit 4 (CEFR A1.2) of the course. It covers food, clothing, geography, religion and supplies the background a learner needs to use the unit's language appropriately rather than merely correctly. It is linked to 15 vocabulary item(s) from the same unit.",
+      "search_keywords": [
+        "clothing",
+        "cultural note",
+        "culture",
+        "food",
+        "geography",
+        "lsn-004",
+        "religion",
+        "unit 4"
+      ],
+      "aliases": [
+        "Food, vegetarianism, dress and places in Gujarat"
+      ],
+      "related_entities": [
+        "LSN-004",
+        "VOC-0113",
+        "VOC-0114",
+        "VOC-0117",
+        "VOC-0119",
+        "VOC-0120",
+        "VOC-0122",
+        "VOC-0123",
+        "VOC-0124",
+        "VOC-0125",
+        "VOC-0129",
+        "VOC-0130",
+        "VOC-0131",
+        "VOC-0132",
+        "VOC-0133",
+        "VOC-0136"
+      ],
+      "learning_dependencies": [
+        "LSN-004"
+      ],
+      "source": "textbook",
+      "source_reference": "Teach Yourself Gujarati, Unit 4, cultural notes",
+      "confidence": "high",
+      "needs_review": false,
+      "review_reason": null
+    },
+    {
+      "cultural_note_id": "CUL-0005",
+      "entity_type": "cultural_note",
+      "schema_version": "1.0.0",
+      "lesson_id": "LSN-005",
+      "title": "Shopping, work, worship and the extended family",
+      "topics": [
+        "shopping",
+        "work",
+        "religion",
+        "family"
+      ],
+      "content": "Indian kinship terms are highly specific based on exact maternal/paternal relationships (e.g., māśī = mother's sister, kākī = father's brother's wife, māmā = mother's brother). Parents of friends and older acquaintances are addressed politely as Aunt/Uncle with name preceding title (e.g., Rameśkākā). In traditional joint families, a woman moves to her husband's home (sāsariyām) after marriage and leaves her parental home (piyar). Many English loanwords are used naturally in everyday Gujarati speech.",
+      "word_count": 72,
+      "teaches": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "requires": [
+        "LSN-005"
+      ],
+      "unlocks": [],
+      "related_vocabulary": [
+        "VOC-0152",
+        "VOC-0157",
+        "VOC-0161",
+        "VOC-0164",
+        "VOC-0176",
+        "VOC-0180",
+        "VOC-0181"
+      ],
+      "related_lessons": [
+        "LSN-005"
+      ],
+      "skills": [
+        "SKL-CONVERSATION",
+        "SKL-VOCABULARY"
+      ],
+      "difficulty": 5,
+      "cefr_estimate": "A2.1",
+      "recommended_age": "17-22",
+      "estimated_learning_time_minutes": 5,
+      "estimated_revision_time_minutes": 2,
+      "retrieval_summary_short": "Unit 5 Gujarati cultural note: Shopping, work, worship and the extended family.",
+      "retrieval_summary_long": "'Shopping, work, worship and the extended family' is the cultural note accompanying Unit 5 (CEFR A2.1) of the course. It covers shopping, work, religion, family and supplies the background a learner needs to use the unit's language appropriately rather than merely correctly. It is linked to 7 vocabulary item(s) from the same unit.",
+      "search_keywords": [
+        "cultural note",
+        "culture",
+        "family",
+        "lsn-005",
+        "religion",
+        "shopping",
+        "unit 5",
+        "work"
+      ],
+      "aliases": [
+        "Shopping, work, worship and the extended family"
+      ],
+      "related_entities": [
+        "LSN-005",
+        "VOC-0152",
+        "VOC-0157",
+        "VOC-0161",
+        "VOC-0164",
+        "VOC-0176",
+        "VOC-0180",
+        "VOC-0181"
+      ],
+      "learning_dependencies": [
+        "LSN-005"
+      ],
+      "source": "textbook",
+      "source_reference": "Teach Yourself Gujarati, Unit 5, cultural notes",
+      "confidence": "high",
+      "needs_review": false,
+      "review_reason": null
+    }
+  ]
+}

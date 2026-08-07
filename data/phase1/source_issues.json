@@ -1,0 +1,817 @@
+{
+  "phase": "3a",
+  "summary": "Cross-check of every Gujarati string against the book's own transliteration. Most divergences are inconsistencies in the extracted transliteration, not errors in the Gujarati script.",
+  "total_divergences": 78,
+  "by_classification": {
+    "vowel_length_difference": 16,
+    "book_omits_retroflex_diacritic": 4,
+    "book_uses_plain_d_for_retroflex": 26,
+    "unclassified": 28,
+    "sibilant_difference": 2,
+    "candra_vowel_not_marked": 2
+  },
+  "high_severity": [
+    {
+      "lesson_id": "LSN-003",
+      "gujarati": "ઠોક",
+      "book_transliteration": "ţhīk",
+      "english": "OK",
+      "classification": "script_gloss_mismatch",
+      "severity": "high",
+      "assessment": "The Gujarati string reads ṭhok but the gloss and transliteration both point to ઠીક ṭhīk 'OK'. The extracted script is almost certainly wrong.",
+      "suggested_fix": "ઠીક"
+    },
+    {
+      "lesson_id": "ALL",
+      "gujarati": null,
+      "book_transliteration": null,
+      "english": null,
+      "classification": "malformed_unicode_escape",
+      "severity": "high",
+      "assessment": "The uploaded file contained a truncated escape \\u01d in 'dar aţhvā\\u01dye', which made the whole file unparseable. Repaired to đ (ḍ) for this build.",
+      "suggested_fix": "aţhvāđiye"
+    }
+  ],
+  "divergences": [
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "આપણે ગુજરાતી છીએ",
+      "english": "we are Gujarati",
+      "book_transliteration": "āpņe gujarātī chie",
+      "generated_iso": "āpṇe gujarātī chīe",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "પણ",
+      "english": "but, also",
+      "book_transliteration": "pan",
+      "generated_iso": "paṇ",
+      "classification": "book_omits_retroflex_diacritic",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "હોશિયાર",
+      "english": "clever",
+      "book_transliteration": "hośīyār",
+      "generated_iso": "hośiyār",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "ખ્રિસ્તી",
+      "english": "Christian",
+      "book_transliteration": "khrīstī",
+      "generated_iso": "khristī",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "જાડું",
+      "english": "fat",
+      "book_transliteration": "jādum",
+      "generated_iso": "jāḍuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "ઓરડો",
+      "english": "room",
+      "book_transliteration": "ordo",
+      "generated_iso": "orḍo",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "vocabulary",
+      "gujarati": "ડૉક્ટર",
+      "english": "doctor",
+      "book_transliteration": "dokţar",
+      "generated_iso": "ḍôkṭar",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "અમે ભારતીય છીએ",
+      "english": "we are Indian (exclusive)",
+      "book_transliteration": "ame bhāratīy chie",
+      "generated_iso": "ame bhāratīy chīe",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "આપણે ભારતીય છીએ",
+      "english": "we are Indian (inclusive)",
+      "book_transliteration": "āpņe bhāratīy chie",
+      "generated_iso": "āpṇe bhāratīy chīe",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "અમે અંગ્રેજ છીએ",
+      "english": "we are English",
+      "book_transliteration": "ame amgrej chie",
+      "generated_iso": "ame aṁgrej chīe",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "બહેનો હોશિયાર છે",
+      "english": "the sisters are clever",
+      "book_transliteration": "baheno hośīyār che",
+      "generated_iso": "baheno hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "બહેન હોશિયાર છે",
+      "english": "the sister is clever",
+      "book_transliteration": "bahen hośīyār che",
+      "generated_iso": "bahen hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "ચાર બહેન હોશિયાર છે",
+      "english": "the four sisters are clever",
+      "book_transliteration": "cār bahen hośīyār che",
+      "generated_iso": "cār bahen hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરો હોશિયાર છે",
+      "english": "the boy is clever",
+      "book_transliteration": "chokro hośīyār che",
+      "generated_iso": "chokro hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરા હોશિયાર છે",
+      "english": "the boys are clever",
+      "book_transliteration": "chokrā hośīyār che",
+      "generated_iso": "chokrā hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરાઓ હોશિયાર છે",
+      "english": "the boys are clever",
+      "book_transliteration": "chokrāo hośīyār che",
+      "generated_iso": "chokrāo hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરું હોશિયાર છે",
+      "english": "the child is clever",
+      "book_transliteration": "chokrum hośīyār che",
+      "generated_iso": "chokruṁ hośiyār che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરાં હોશિયાર છે",
+      "english": "the children are clever",
+      "book_transliteration": "chokrām hośīyār che",
+      "generated_iso": "chokrāṁ hośiyār che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરાંઓ હોશિયાર છે",
+      "english": "the children are clever",
+      "book_transliteration": "chokrāmo hośīyār che",
+      "generated_iso": "chokrāṁo hośiyār che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-001",
+      "field": "example_sentences",
+      "gujarati": "છોકરી હોશિયાર છે",
+      "english": "the girl is clever",
+      "book_transliteration": "chokrī hośīyār che",
+      "generated_iso": "chokrī hośiyār che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "ન હતું",
+      "english": "was not",
+      "book_transliteration": "na hatam",
+      "generated_iso": "na hatuṁ",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "અહીં જ",
+      "english": "right here",
+      "book_transliteration": "ahīm j",
+      "generated_iso": "ahīṁ ja",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "ઠંડું",
+      "english": "cold",
+      "book_transliteration": "thamdum",
+      "generated_iso": "ṭhaṁḍuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "ચોપડી",
+      "english": "book",
+      "book_transliteration": "copdī",
+      "generated_iso": "copḍī",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "મિત્ર",
+      "english": "friend",
+      "book_transliteration": "mitra",
+      "generated_iso": "mitr",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "ખાસ કંઈ નહિ",
+      "english": "nothing special",
+      "book_transliteration": "khās kamī nahī",
+      "generated_iso": "khās kaṁī nahi",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "vocabulary",
+      "gujarati": "આજે બહુ ઠંડી છે ને?",
+      "english": "it's very cold today, isn't it?",
+      "book_transliteration": "āje bahu thamdī che ne?",
+      "generated_iso": "āje bahu ṭhaṁḍī che ne?",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "ગઈ કાલે અમે ઘેર જ હતાં",
+      "english": "yesterday we were at home",
+      "book_transliteration": "gaī kāle ame gher j hatām",
+      "generated_iso": "gaī kāle ame gher ja hatāṁ",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "આજે તે માંદો છે",
+      "english": "today he is ill",
+      "book_transliteration": "āje te māndo che",
+      "generated_iso": "āje te māṁdo che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "ગઇ કાલે હું ગામ હતી",
+      "english": "yesterday I was in the village",
+      "book_transliteration": "gaī kāle hum gām hatī",
+      "generated_iso": "gai kāle huṁ gām hatī",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "ઓરડામાંથી",
+      "english": "from (out of) the room",
+      "book_transliteration": "ordāmāmthī",
+      "generated_iso": "orḍāmāṁthī",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "મોટો ઓરડો",
+      "english": "a big room",
+      "book_transliteration": "moţo ordo",
+      "generated_iso": "moṭo orḍo",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-002",
+      "field": "example_sentences",
+      "gujarati": "મોટા ઓરડામાં",
+      "english": "in the big room",
+      "book_transliteration": "moţā ordāmām",
+      "generated_iso": "moṭā orḍāmāṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "ઇલિંગ રોડ",
+      "english": "Ealing Road",
+      "book_transliteration": "Īlimg Rođ",
+      "generated_iso": "Iliṁg Roḍ",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "મને મળે છે",
+      "english": "I get",
+      "book_transliteration": "mane male che",
+      "generated_iso": "mane maḷe che",
+      "classification": "book_omits_retroflex_diacritic",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "અમે અમારા મિત્રોને મળીએ છીએ",
+      "english": "we meet our friends",
+      "book_transliteration": "ame amārā mitrone maļīe chie",
+      "generated_iso": "ame amārā mitrone maḷīe chīe",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "સંયુક્ત કુટુંબ",
+      "english": "joint family",
+      "book_transliteration": "samyukta kuţumb",
+      "generated_iso": "saṁyukt kuṭuṁb",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "ઠોક",
+      "english": "OK",
+      "book_transliteration": "ţhīk",
+      "generated_iso": "ṭhok",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "ફાઈન",
+      "english": "fine",
+      "book_transliteration": "phāin",
+      "generated_iso": "phāīn",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "ઓટલો",
+      "english": "verandah at the front of a house",
+      "book_transliteration": "otlo",
+      "generated_iso": "oṭlo",
+      "classification": "book_omits_retroflex_diacritic",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "પડસાળ",
+      "english": "room at the front of a house",
+      "book_transliteration": "padsāļ",
+      "generated_iso": "paḍsāḷ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "સૂવાનો ઓરડો",
+      "english": "bedroom",
+      "book_transliteration": "sūvāno ordo",
+      "generated_iso": "sūvāno orḍo",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "રહેવાનો ઓરડો",
+      "english": "living room",
+      "book_transliteration": "rahevāno ordo",
+      "generated_iso": "rahevāno orḍo",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "રસોડું",
+      "english": "kitchen",
+      "book_transliteration": "rasodum",
+      "generated_iso": "rasoḍuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "vocabulary",
+      "gujarati": "નાહવાનો ઓરડો",
+      "english": "bathroom",
+      "book_transliteration": "nāhvāno ordo",
+      "generated_iso": "nāhvāno orḍo",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "હું ભાઈને ચોપડી આપું છું",
+      "english": "I give the book to my brother",
+      "book_transliteration": "hum bhāīne copdī āpum chum",
+      "generated_iso": "huṁ bhāīne copḍī āpuṁ chuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "હું જગદીશભાઈને સાંભળું છું",
+      "english": "I listen to Jagdishbhai",
+      "book_transliteration": "hum Jagdīśbhāīne sambhaļum chum",
+      "generated_iso": "huṁ Jagdīśbhāīne sāṁbhaḷuṁ chuṁ",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "હું એની વાત સાંભળું છું",
+      "english": "I listen to his speech",
+      "book_transliteration": "hum enī vāt sambhaļum chum",
+      "generated_iso": "huṁ enī vāt sāṁbhaḷuṁ chuṁ",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "હું નાના છોકરાને ચોપડી આપું છું",
+      "english": "I give the book to the small boy",
+      "book_transliteration": "hum nānā chokrāne copdī āpum chum",
+      "generated_iso": "huṁ nānā chokrāne copḍī āpuṁ chuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "આપણે ત્યાં તમને મળીએ છીએ",
+      "english": "we meet you there",
+      "book_transliteration": "āpņe tyām tamne maļīe chie",
+      "generated_iso": "āpṇe tyāṁ tamne maḷīe chīe",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "ચિંતા મા કરો!",
+      "english": "don't worry!",
+      "book_transliteration": "cimtiā mā karo!",
+      "generated_iso": "ciṁtā mā karo!",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "જરા મને ચોપડી આપો!",
+      "english": "just give me the book, won't you?",
+      "book_transliteration": "jarā mane copdī āpo!",
+      "generated_iso": "jarā mane copḍī āpo!",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "આપણે સાથે બજારે જઈએ છીએ",
+      "english": "we are going to the market together",
+      "book_transliteration": "āpņe sāthe bajāre jaīe chie",
+      "generated_iso": "āpṇe sāthe bajāre jaīe chīe",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-003",
+      "field": "example_sentences",
+      "gujarati": "તમારી પાસે કંઈ ચોપડી છે?",
+      "english": "have you got a book with you?",
+      "book_transliteration": "tamārī pāse kamī copdī che?",
+      "generated_iso": "tamārī pāse kaṁī copḍī che?",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "ટ્રેનમાં",
+      "english": "by train",
+      "book_transliteration": "trenmām",
+      "generated_iso": "ṭrenmāṁ",
+      "classification": "book_omits_retroflex_diacritic",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "માસી",
+      "english": "aunt (mother's sister)",
+      "book_transliteration": "māśī",
+      "generated_iso": "māsī",
+      "classification": "sibilant_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "એને ઈસ્પિતાલમાં થોડું કામ રહે છે",
+      "english": "she has a little work left in the hospital",
+      "book_transliteration": "ene ispitālmām thođum kām rahe che",
+      "generated_iso": "ene īspitālmāṁ thoḍuṁ kām rahe che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "સૌરાષ્ટ્ર",
+      "english": "Saurashtra, peninsular Gujarat",
+      "book_transliteration": "Saurāşţra",
+      "generated_iso": "Saurāṣṭr",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "ખાંડ",
+      "english": "sugar",
+      "book_transliteration": "khāmd",
+      "generated_iso": "khāṁḍ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "vocabulary",
+      "gujarati": "ખાંડ વગરનું",
+      "english": "sugarless",
+      "book_transliteration": "khāmd vagarnum",
+      "generated_iso": "khāṁḍ vagarnuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "હું જઇશ",
+      "english": "I shall go",
+      "book_transliteration": "hum jaīś",
+      "generated_iso": "huṁ jaiś",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "હું થઇશ",
+      "english": "I shall be",
+      "book_transliteration": "hum thaīś",
+      "generated_iso": "huṁ thaiś",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "હું જોઇશ",
+      "english": "I shall see",
+      "book_transliteration": "hum joīś",
+      "generated_iso": "huṁ joiś",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "હું લઇશ",
+      "english": "I shall take",
+      "book_transliteration": "hum laīś",
+      "generated_iso": "huṁ laiś",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "હું હોઇશ",
+      "english": "I shall be",
+      "book_transliteration": "hum hoīś",
+      "generated_iso": "huṁ hoiś",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-004",
+      "field": "example_sentences",
+      "gujarati": "તે પોતાના ગામ જાય છે",
+      "english": "she is going to her own village",
+      "book_transliteration": "te potāna gām jāy che",
+      "generated_iso": "te potānā gām jāy che",
+      "classification": "vowel_length_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "vocabulary",
+      "gujarati": "બૅન્કમાંથી પૈસા ઉપાડવા",
+      "english": "to draw money out of the bank",
+      "book_transliteration": "bemkmāmthī paisā upāđvā",
+      "generated_iso": "bênkmāṁthī paisā upāḍvā",
+      "classification": "candra_vowel_not_marked",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "vocabulary",
+      "gujarati": "માસી અને કાકા",
+      "english": "uncle and aunt",
+      "book_transliteration": "māśī ane kākā",
+      "generated_iso": "māsī ane kākā",
+      "classification": "sibilant_difference",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "vocabulary",
+      "gujarati": "ગામડું",
+      "english": "village",
+      "book_transliteration": "gāmdum",
+      "generated_iso": "gāmḍuṁ",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "vocabulary",
+      "gujarati": "ખેડૂત",
+      "english": "farmer, peasant",
+      "book_transliteration": "khedūt",
+      "generated_iso": "kheḍūt",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "vocabulary",
+      "gujarati": "ઑફિસ",
+      "english": "office",
+      "book_transliteration": "ophis",
+      "generated_iso": "ôphis",
+      "classification": "candra_vowel_not_marked",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "સાંજે લંડનમાં રસ્તા પર ઘણી ગાડીઓ હોય છે",
+      "english": "in the evening, there are many cars on the road in London",
+      "book_transliteration": "sāmje Lamdaņmām rastā par ghaņī gāđīo hoy che",
+      "generated_iso": "sāṁje Laṁḍanmāṁ rastā par ghaṇī gāḍīo hoy che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "ખાંડ વગરની ચા",
+      "english": "sugarless tea",
+      "book_transliteration": "khāmd vagarnī cā",
+      "generated_iso": "khāṁḍ vagarnī cā",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "મારે આ ચોપડી વાંચવી જોઈએ (છે)",
+      "english": "I ought to read this book",
+      "book_transliteration": "māre ā copdī vāmcvī joīe (che)",
+      "generated_iso": "māre ā copḍī vāṁcvī joīe (che)",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "મારે આ ચોપડી વાંચવી છે",
+      "english": "I want to read this book",
+      "book_transliteration": "māre ā copdī vāmcvī che",
+      "generated_iso": "māre ā copḍī vāṁcvī che",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "મારે આ ચોપડી વાંચવી પડે છે",
+      "english": "I have to read this book",
+      "book_transliteration": "māre ā copdī vāmcvī pađe che",
+      "generated_iso": "māre ā copḍī vāṁcvī paḍe che",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "મારે આ ચોપડી વાંચવી નથી",
+      "english": "I don't want to read this book",
+      "book_transliteration": "māre ā copdī vāmcvī nathī",
+      "generated_iso": "māre ā copḍī vāṁcvī nathī",
+      "classification": "book_uses_plain_d_for_retroflex",
+      "assessment": "Generated ISO is derived from the Gujarati script and is considered authoritative; the book's transliteration is internally inconsistent here."
+    },
+    {
+      "lesson_id": "LSN-005",
+      "field": "example_sentences",
+      "gujarati": "મારે આ ચોપડી વાંચવી નથી પડતી",
+      "english": "I don't need to read this book",
+      "book_transliteration": "māre ā copdī vāmcvī nathī pađtī",
+      "generated_iso": "māre ā copḍī vāṁcvī nathī paḍtī",
+      "classification": "unclassified",
+      "assessment": "Requires human check against the printed textbook."
+    }
+  ]
+}

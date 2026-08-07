@@ -1,0 +1,36 @@
+{
+  "phase": "3c",
+  "errors": [],
+  "warnings": [],
+  "info": [],
+  "coverage": {
+    "lessons": 5,
+    "dialogues": 10,
+    "dialogue_lines": 109,
+    "readings": 5,
+    "cultural_notes": 5,
+    "skills": 22,
+    "skills_primary": 9,
+    "skills_granular": 13,
+    "translations_derived": 114,
+    "entities_with_triad": 652,
+    "total_entities": 674,
+    "lesson_estimated_minutes": {
+      "LSN-001": 219,
+      "LSN-002": 284,
+      "LSN-003": 338,
+      "LSN-004": 342,
+      "LSN-005": 384
+    },
+    "dialogue_vocab_links": 232,
+    "reading_vocab_links": 81,
+    "skills_with_grammar": 13,
+    "skills_with_content": 20,
+    "skills_with_no_links": [
+      "SKL-TRANSLATION",
+      "SKL-WRITING"
+    ],
+    "needs_review_total": 55
+  },
+  "status": "PASS"
+}
