@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { Colors } from '@/constants/theme';
+import { hydrateMastery } from '@/course/masteryStore';
 import { hydrateProgress } from '@/data/progressStore';
 
 SplashScreen.preventAutoHideAsync().catch(() => {
@@ -17,7 +18,7 @@ export default function RootLayout() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      await hydrateProgress();
+      await Promise.all([hydrateProgress(), hydrateMastery()]);
       if (!cancelled) {
         setReady(true);
         SplashScreen.hideAsync().catch(() => undefined);

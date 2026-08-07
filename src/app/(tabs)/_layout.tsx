@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppChrome } from '@/components/AppChrome';
 import { Colors, Typography } from '@/constants/theme';
 
-const TAB_BAR_BASE = 56;
+const TAB_BAR_BASE = 58;
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
@@ -40,7 +40,7 @@ export default function TabsLayout() {
         options={{
           title: 'Learn',
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="home" size={size} color={color} />
+            <MaterialIcons name="auto-stories" size={size} color={color} />
           ),
         }}
       />
@@ -67,7 +67,7 @@ export default function TabsLayout() {
         options={{
           title: 'Tutor',
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="chat" size={size} color={color} />
+            <MaterialIcons name="forum" size={size} color={color} />
           ),
         }}
       />

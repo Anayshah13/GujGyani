@@ -9,7 +9,8 @@ export function AppChrome() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.wrap, { paddingTop: insets.top, backgroundColor: Colors.bg }]}>
+    <View style={[styles.wrap, { paddingTop: insets.top }]}>
+      <View style={styles.accentRail} />
       <BrandBar />
     </View>
   );
@@ -17,7 +18,12 @@ export function AppChrome() {
 
 const styles = StyleSheet.create({
   wrap: {
+    backgroundColor: Colors.bgSoft,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: Colors.border,
+  },
+  accentRail: {
+    height: 3,
+    backgroundColor: Colors.kesar,
   },
 });

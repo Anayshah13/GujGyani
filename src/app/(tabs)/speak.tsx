@@ -107,7 +107,7 @@ export default function SpeakScreen() {
             (pressed || isRecording) && styles.micPressed,
             (ttsBusy || isTranscribing) && styles.micDisabled,
           ]}>
-          <Icon ios="mic.fill" android="mic" size={36} color={Colors.white} />
+          <Icon ios="mic.fill" android="mic" size={36} color={Colors.accentDeep} />
           <Text style={styles.micLabel}>
             {isTranscribing ? 'Scoring…' : isRecording ? 'Recording…' : 'Hold to Speak'}
           </Text>
@@ -189,14 +189,14 @@ const styles = StyleSheet.create({
     width: 148,
     height: 148,
     borderRadius: 74,
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.kesar,
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.xs,
     ...Shadows.soft,
   },
   micPressed: {
-    backgroundColor: Colors.accentDeep,
+    backgroundColor: Colors.kesarDeep,
     transform: [{ scale: 0.97 }],
   },
   micDisabled: {
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   micLabel: {
     ...Typography.caption,
-    color: Colors.white,
+    color: Colors.accentDeep,
     fontWeight: '700',
     fontSize: 13,
   },
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
   },
   tipLabel: {
     ...Typography.label,
-    color: Colors.amber,
+    color: Colors.kesarDeep,
   },
   tip: {
     ...Typography.body,

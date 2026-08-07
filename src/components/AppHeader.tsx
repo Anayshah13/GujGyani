@@ -55,8 +55,9 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...Typography.body,
-    color: Colors.textSecondary,
+    color: Colors.accentMid,
     fontSize: 14,
+    fontWeight: '600',
   },
   title: {
     ...Typography.hero,

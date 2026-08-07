@@ -34,7 +34,7 @@ export default function PracticeScreen() {
         description: `Focus on ${SKILL_LABELS[weakest]} (score ${skills[weakest]})`,
         meta: '5 QUESTIONS · ADAPTIVE',
         icon: 'weak',
-        accent: '#C62828',
+        accent: Colors.error,
       },
       {
         id: 'revision',
@@ -42,7 +42,7 @@ export default function PracticeScreen() {
         description: 'Mixed drills from levels you have unlocked',
         meta: '5 QUESTIONS · SPACED MIX',
         icon: 'revision',
-        accent: '#D87D4A',
+        accent: Colors.accentMid,
       },
       {
         id: 'alphabet',
@@ -50,7 +50,7 @@ export default function PracticeScreen() {
         description: 'Browse ક ખ ગ ઘ and more',
         meta: 'KAKKO · TAP TO EXPLORE',
         icon: 'alphabet',
-        accent: '#C4A35A',
+        accent: Colors.kesarDeep,
       },
     ],
     [weakest, skills]
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   },
   bannerEyebrow: {
     ...Typography.label,
-    color: Colors.amber,
+    color: Colors.kesarDeep,
   },
   bannerTitle: {
     ...Typography.subtitle,

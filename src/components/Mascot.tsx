@@ -31,10 +31,10 @@ const SIZES: Record<MascotSize, number> = {
   hero: 200,
 };
 
-const FACE = require('../../assets/images/mascot-face.png');
+const FACE = require('../../assets/images/brand-mark.png');
 const HERO = require('../../assets/images/mascot-hero.png');
 
-/** Brand lion mascot — circular face for chrome, standing hero for placement. */
+/** Brand presence — ગ mark for chrome, standing hero for placement. */
 export function Mascot({
   size = 'md',
   variant,
@@ -107,7 +107,7 @@ export function Mascot({
         style,
       ]}
       accessibilityRole="image"
-      accessibilityLabel="GujGyani lion mascot">
+      accessibilityLabel="GujGyani mascot">
       {isHero ? <Animated.View pointerEvents="none" style={[styles.glow, glowStyle]} /> : null}
       <View
         style={[
@@ -117,7 +117,7 @@ export function Mascot({
         <Image
           source={isHero ? HERO : FACE}
           style={isHero ? styles.heroImage : styles.faceImage}
-          contentFit={isHero ? 'contain' : 'cover'}
+          contentFit={isHero ? 'contain' : 'contain'}
           transition={200}
         />
       </View>
@@ -136,14 +136,15 @@ const styles = StyleSheet.create({
     height: '55%',
     bottom: '6%',
     borderRadius: Radii.full,
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.kesar,
     ...Shadows.soft,
   },
   faceFrame: {
     overflow: 'hidden',
-    backgroundColor: Colors.accentSoft,
-    borderWidth: 1.5,
-    borderColor: Colors.borderStrong,
+    backgroundColor: Colors.accent,
+    borderWidth: 2,
+    borderColor: Colors.kesar,
+    padding: 6,
   },
   faceImage: {
     width: '100%',

@@ -40,7 +40,7 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     description: 'Practice your lowest skill scores',
     meta: '5 QUESTIONS',
     icon: 'weak',
-    accent: '#C62828',
+    accent: '#C53B3B',
   },
   {
     id: 'revision',
@@ -48,7 +48,7 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     description: 'Short spaced review drills',
     meta: '5 QUESTIONS',
     icon: 'revision',
-    accent: '#D87D4A',
+    accent: '#14707A',
   },
   {
     id: 'alphabet',
@@ -56,7 +56,7 @@ export const PRACTICE_ITEMS: PracticeItem[] = [
     description: 'Browse ક ખ ગ ઘ and more',
     meta: 'KAKKO · TAP TO EXPLORE',
     icon: 'alphabet',
-    accent: '#C4A35A',
+    accent: '#C4840A',
   },
 ];
 

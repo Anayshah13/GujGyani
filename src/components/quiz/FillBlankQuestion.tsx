@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { SpeakButton } from '@/components/SpeakButton';
 import type { BlanksQuestion } from '@/data/types';
+import { useTts } from '@/hooks/useTts';
 import { AnswerOption } from './AnswerOption';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 
@@ -25,6 +27,14 @@ function shuffleOptions(question: BlanksQuestion): string[] {
 export function FillBlankRenderer({ question, selectedIndex, revealed, onSelect }: Props) {
   const shuffled = useMemo(() => shuffleOptions(question), [question]);
   const shuffledCorrectIdx = shuffled.indexOf(question.answer);
+  const { speak, status: ttsStatus, error: ttsError } = useTts();
+
+  const listenText = question.gujaratiText?.trim() || question.sentenceWithBlank;
+
+  const handleListen = useCallback(() => {
+    if (!listenText) return;
+    void speak(listenText, 'gu');
+  }, [listenText, speak]);
 
   return (
     <View style={styles.container}>
@@ -32,7 +42,16 @@ export function FillBlankRenderer({ question, selectedIndex, revealed, onSelect 
 
       <View style={styles.sentenceBox}>
         <Text style={styles.sentence}>{question.sentenceWithBlank}</Text>
+        <SpeakButton
+          onPress={handleListen}
+          loading={ttsStatus === 'loading'}
+          playing={ttsStatus === 'playing'}
+          label="Hear"
+          style={styles.listenBtn}
+        />
       </View>
+
+      {ttsError ? <Text style={styles.error}>{ttsError}</Text> : null}
 
       <View style={styles.options}>
         {shuffled.map((option, i) => (
@@ -67,11 +86,20 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.lg,
     borderWidth: 1,
     borderColor: Colors.border,
+    gap: Spacing.md,
+    alignItems: 'center',
   },
   sentence: {
     ...Typography.gujarati,
     fontSize: 22,
     textAlign: 'center',
+  },
+  listenBtn: {
+    alignSelf: 'center',
+  },
+  error: {
+    ...Typography.caption,
+    color: Colors.error,
   },
   options: {
     gap: Spacing.sm,

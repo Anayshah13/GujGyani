@@ -1,7 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { SpeakButton } from '@/components/SpeakButton';
 import type { SentenceQuestion } from '@/data/types';
+import { useTts } from '@/hooks/useTts';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type Props = {
@@ -17,6 +19,8 @@ export function SentenceOrderRenderer({
   revealed,
   onTapWord,
 }: Props) {
+  const { speak, status: ttsStatus, error: ttsError } = useTts();
+
   const availableWords = useMemo(() => {
     const used = [...selectedWords];
     return question.wordBlocks.filter((w) => {
@@ -43,6 +47,12 @@ export function SentenceOrderRenderer({
     [revealed, onTapWord]
   );
 
+  const handleListen = useCallback(() => {
+    const text = question.gujaratiText?.trim() || question.correctOrder.join(' ');
+    if (!text) return;
+    void speak(text, 'gu');
+  }, [question.correctOrder, question.gujaratiText, speak]);
+
   return (
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
@@ -50,6 +60,14 @@ export function SentenceOrderRenderer({
       {question.spokenText ? (
         <Text style={styles.meaning}>{question.spokenText}</Text>
       ) : null}
+
+      <SpeakButton
+        onPress={handleListen}
+        loading={ttsStatus === 'loading'}
+        playing={ttsStatus === 'playing'}
+        label="Hear sentence"
+      />
+      {ttsError ? <Text style={styles.error}>{ttsError}</Text> : null}
 
       <View style={styles.selectedArea}>
         {selectedWords.length === 0 ? (
@@ -118,6 +136,10 @@ const styles = StyleSheet.create({
   meaning: {
     ...Typography.body,
     fontStyle: 'italic',
+  },
+  error: {
+    ...Typography.caption,
+    color: Colors.error,
   },
   selectedArea: {
     minHeight: TouchTarget + 20,

@@ -147,10 +147,10 @@ export const calculatePretestLevel = (
 };
 
 export const getBand = (level: number): { num: number; label: string; color: string } => {
-  if (level <= 10) return { num: 1, label: 'Beginner', color: '#E8A04A' };
-  if (level <= 20) return { num: 2, label: 'Elementary', color: '#D97706' };
-  if (level <= 30) return { num: 3, label: 'Intermediate', color: '#D87D4A' };
-  return { num: 4, label: 'Advanced', color: '#C86F35' };
+  if (level <= 10) return { num: 1, label: 'Beginner', color: '#1A8F9C' };
+  if (level <= 20) return { num: 2, label: 'Elementary', color: '#0C4A52' };
+  if (level <= 30) return { num: 3, label: 'Intermediate', color: '#E8A317' };
+  return { num: 4, label: 'Advanced', color: '#C4840A' };
 };
 
 export interface ScriptFade {

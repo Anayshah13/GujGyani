@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Typography.title,
-    color: Colors.accent,
+    color: Colors.accentDeep,
     textAlign: 'center',
   },
   body: {

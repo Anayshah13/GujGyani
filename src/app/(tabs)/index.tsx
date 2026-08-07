@@ -12,19 +12,27 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { AppHeader } from '@/components/AppHeader';
+import { BrandMark } from '@/components/BrandMark';
 import { LessonNode } from '@/components/LessonNode';
 import { Mascot } from '@/components/Mascot';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { MOCK_USER } from '@/constants/mockData';
-import { COURSE_SECTIONS, LEVELS, getLevelMeta } from '@/data/course';
 import {
-  getCurrentLevel,
-  getCompletedCount,
+  CORE_COURSE,
+  getNextPlayableLesson,
+  isLessonUnlocked,
+} from '@/course/coreCourse';
+import {
+  ALL_CONTEXT_PATHS,
+  getCompletedCoreLessons,
+  subscribeMastery,
+} from '@/course';
+import type { CourseLesson } from '@/course/types';
+import type { LevelStatus } from '@/data/progressStore';
+import {
   getDailyGoal,
-  getLearnerBand,
-  getLevelStatus,
   getStreak,
   getTotalXP,
   getXPTitle,
@@ -33,7 +41,21 @@ import {
   subscribe,
 } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+import { Brand, Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
+
+function lessonStatus(
+  lesson: CourseLesson,
+  completed: Set<string>,
+  currentId: string | undefined
+): LevelStatus {
+  if (lesson.activities.length === 0 || lesson.contentStatus === 'planned') {
+    return 'locked';
+  }
+  if (completed.has(lesson.id)) return 'completed';
+  if (!isLessonUnlocked(lesson, completed)) return 'locked';
+  if (lesson.id === currentId) return 'current';
+  return 'available';
+}
 
 export default function LearnScreen() {
   const router = useRouter();
@@ -42,7 +64,12 @@ export default function LearnScreen() {
   const cardEnter = useSharedValue(0);
 
   useEffect(() => {
-    return subscribe(() => forceUpdate((n) => n + 1));
+    const unsubProgress = subscribe(() => forceUpdate((n) => n + 1));
+    const unsubMastery = subscribeMastery(() => forceUpdate((n) => n + 1));
+    return () => {
+      unsubProgress();
+      unsubMastery();
+    };
   }, []);
 
   useEffect(() => {
@@ -58,17 +85,16 @@ export default function LearnScreen() {
   }));
 
   const pretestDone = hasCompletedPretest();
-  const currentLevel = getCurrentLevel();
   const totalXP = getTotalXP();
   const streak = getStreak();
-  const completedCount = getCompletedCount();
   const xpTitle = getXPTitle();
-  const band = getLearnerBand();
-  const currentMeta = getLevelMeta(currentLevel);
   const dailyGoal = getDailyGoal();
+  const completed = getCompletedCoreLessons();
+  const nextLesson = getNextPlayableLesson(completed);
+  const completedCount = completed.size;
 
-  const startLevel = useCallback(
-    (level: number) => {
+  const startLesson = useCallback(
+    (lessonId: string) => {
       if (!hasHearts()) {
         Alert.alert(
           'Out of hearts',
@@ -76,14 +102,14 @@ export default function LearnScreen() {
         );
         return;
       }
-      router.push(`/lesson/${level}` as Href);
+      router.push(`/lesson/${lessonId}` as Href);
     },
     [router]
   );
 
   const handleContinue = useCallback(() => {
-    startLevel(currentLevel);
-  }, [startLevel, currentLevel]);
+    if (nextLesson) startLesson(nextLesson.id);
+  }, [startLesson, nextLesson]);
 
   const handlePretest = useCallback(() => {
     router.push('/pretest' as Href);
@@ -93,10 +119,14 @@ export default function LearnScreen() {
     return (
       <Screen>
         <Animated.View entering={FadeInDown.duration(420).springify()}>
-          <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title="Welcome to GujGyani" />
+          <AppHeader greeting={`નમસ્તે, ${MOCK_USER.name}!`} title={`Welcome to ${Brand.name}`} />
         </Animated.View>
 
         <Animated.View style={[styles.welcomeCard, isCompact && styles.welcomeCardCompact, cardStyle]}>
+          <View style={styles.brandStamp}>
+            <BrandMark size="md" />
+            <Text style={styles.brandTagline}>{Brand.tagline}</Text>
+          </View>
           <View style={styles.heroGlow}>
             <Mascot size={isCompact ? 'lg' : 'hero'} variant="hero" />
           </View>
@@ -133,15 +163,15 @@ export default function LearnScreen() {
       <Animated.View style={[styles.levelCard, isCompact && styles.levelCardCompact, cardStyle]}>
         <View style={styles.levelTop}>
           <View style={styles.levelCopy}>
-            <Text style={styles.bandLabel}>{band.label}</Text>
+            <Text style={styles.bandLabel}>Core Gujarati</Text>
             <Text
               style={[styles.levelName, isCompact && styles.levelNameCompact]}
               numberOfLines={2}>
-              Level {currentLevel}
-              {currentMeta ? ` — ${currentMeta.title}` : ''}
+              {nextLesson ? nextLesson.title : 'Path complete'}
+              {nextLesson ? ` — ${nextLesson.gujarati}` : ''}
             </Text>
             <Text style={styles.levelMeta} numberOfLines={2}>
-              {completedCount} levels completed · {xpTitle.label}
+              {completedCount} lessons completed · {xpTitle.label}
             </Text>
           </View>
           <Mascot size={isCompact ? 'sm' : 'md'} variant="face" />
@@ -159,73 +189,89 @@ export default function LearnScreen() {
             progress={dailyGoal.progress}
             label={`${dailyGoal.count} / ${dailyGoal.target} questions`}
             showPercent
-            color={dailyGoal.done ? Colors.success : Colors.accent}
+            color={dailyGoal.done ? Colors.success : Colors.kesar}
           />
         </View>
       </Animated.View>
 
-      <Animated.View entering={FadeInUp.delay(180).duration(420)}>
-        <PrimaryButton
-          label={
-            dailyGoal.done
-              ? isCompact
-                ? `Keep going · L${currentLevel}`
-                : `Keep going: Level ${currentLevel}`
-              : isCompact
-                ? `Continue · L${currentLevel}`
-                : `Continue: Level ${currentLevel}${currentMeta ? ` — ${currentMeta.title}` : ''}`
-          }
-          style={styles.cta}
-          onPress={handleContinue}
-        />
+      {nextLesson ? (
+        <Animated.View entering={FadeInUp.delay(180).duration(420)}>
+          <PrimaryButton
+            label={
+              dailyGoal.done
+                ? `Keep going · ${nextLesson.title}`
+                : `Continue · ${nextLesson.title}`
+            }
+            style={styles.cta}
+            onPress={handleContinue}
+          />
+        </Animated.View>
+      ) : null}
+
+      {CORE_COURSE.stages.map((stage, stageIndex) => (
+        <Animated.View
+          key={stage.id}
+          entering={FadeInUp.delay(220 + stageIndex * 80).duration(450)}
+          style={styles.unitSection}>
+          <View style={styles.sectionHeader}>
+            <View style={styles.rail}>
+                <View style={[styles.sectionDot, { backgroundColor: Colors.kesar }]} />
+              <View style={styles.railLine} />
+            </View>
+            <View style={styles.sectionCopy}>
+              <Text style={styles.unitTitle}>{stage.title.toUpperCase()}</Text>
+              <Text style={styles.unitDesc}>{stage.subtitle}</Text>
+            </View>
+          </View>
+
+          {stage.units.map((unit) => (
+            <View key={unit.id} style={styles.unitBlock}>
+              <Text style={styles.unitName}>
+                {unit.title}
+                {unit.contentStatus === 'planned' ? ' · planned' : ''}
+              </Text>
+              <View style={styles.path}>
+                <View style={styles.pathRail}>
+                  <View style={styles.pathLine} />
+                </View>
+                <View style={styles.pathNodes}>
+                  {unit.lessons.map((lesson, idx) => {
+                    const status = lessonStatus(lesson, completed, nextLesson?.id);
+                    return (
+                      <LessonNode
+                        key={lesson.id}
+                        level={{
+                          level: idx + 1,
+                          title: lesson.title,
+                          gujarati: lesson.gujarati,
+                          status,
+                        }}
+                        isLast={idx === unit.lessons.length - 1}
+                        onPress={() => {
+                          if (status !== 'locked') startLesson(lesson.id);
+                        }}
+                      />
+                    );
+                  })}
+                </View>
+              </View>
+            </View>
+          ))}
+        </Animated.View>
+      ))}
+
+      <Animated.View entering={FadeInUp.delay(500).duration(420)} style={styles.goalsCard}>
+        <Text style={styles.goalsTitle}>Learning goals</Text>
+        <Text style={styles.goalsBody}>
+          Same Core Gujarati model, specialized later for real-world roles.
+        </Text>
+        {ALL_CONTEXT_PATHS.filter((p) => p.goal !== 'general').map((path) => (
+          <View key={path.id} style={styles.goalRow}>
+            <Text style={styles.goalName}>{path.title}</Text>
+            <Text style={styles.goalStatus}>Architecture ready · content planned</Text>
+          </View>
+        ))}
       </Animated.View>
-
-      {COURSE_SECTIONS.map((section, sectionIndex) => {
-        const sectionLevels = LEVELS.filter((l) => l.sectionId === section.id);
-        return (
-          <Animated.View
-            key={section.id}
-            entering={FadeInUp.delay(220 + sectionIndex * 80).duration(450)}
-            style={styles.unitSection}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.rail}>
-                <View style={[styles.sectionDot, { backgroundColor: Colors.accent }]} />
-                <View style={styles.railLine} />
-              </View>
-              <View style={styles.sectionCopy}>
-                <Text style={styles.unitTitle}>{section.title.toUpperCase()}</Text>
-                <Text style={styles.unitDesc}>{section.subtitle}</Text>
-              </View>
-            </View>
-
-            <View style={styles.path}>
-              <View style={styles.pathRail}>
-                <View style={styles.pathLine} />
-              </View>
-              <View style={styles.pathNodes}>
-                {sectionLevels.map((level, idx) => {
-                  const status = getLevelStatus(level.level);
-                  return (
-                    <LessonNode
-                      key={level.level}
-                      level={{
-                        level: level.level,
-                        title: level.title,
-                        gujarati: level.gujarati,
-                        status,
-                      }}
-                      isLast={idx === sectionLevels.length - 1}
-                      onPress={() => {
-                        if (status !== 'locked') startLevel(level.level);
-                      }}
-                    />
-                  );
-                })}
-              </View>
-            </View>
-          </Animated.View>
-        );
-      })}
     </Screen>
   );
 }
@@ -240,11 +286,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xxl,
     gap: Spacing.md,
     alignItems: 'center',
+    overflow: 'hidden',
     ...Shadows.card,
   },
   welcomeCardCompact: {
     paddingVertical: Spacing.xxl,
     paddingHorizontal: Spacing.lg,
+  },
+  brandStamp: {
+    alignItems: 'center',
+    gap: Spacing.sm,
+    marginBottom: Spacing.xs,
+  },
+  brandTagline: {
+    ...Typography.caption,
+    color: Colors.accentMid,
+    fontWeight: '600',
   },
   heroGlow: {
     marginBottom: Spacing.sm,
@@ -252,7 +309,7 @@ const styles = StyleSheet.create({
   welcomeTitle: {
     ...Typography.title,
     textAlign: 'center',
-    color: Colors.accent,
+    color: Colors.accentDeep,
     fontSize: 24,
     marginTop: Spacing.sm,
   },
@@ -278,6 +335,8 @@ const styles = StyleSheet.create({
     borderRadius: Radii.xxl,
     borderWidth: 1,
     borderColor: Colors.border,
+    borderLeftWidth: 4,
+    borderLeftColor: Colors.kesar,
     padding: Spacing.xl,
     gap: Spacing.lg,
     marginBottom: Spacing.md,
@@ -304,7 +363,7 @@ const styles = StyleSheet.create({
   },
   levelName: {
     ...Typography.title,
-    color: Colors.accent,
+    color: Colors.accentDeep,
     fontSize: 22,
   },
   levelNameCompact: {
@@ -319,7 +378,7 @@ const styles = StyleSheet.create({
   },
   dailyLabel: {
     ...Typography.label,
-    color: Colors.amber,
+    color: Colors.kesarDeep,
   },
   cta: {
     marginBottom: Spacing.xl,
@@ -363,6 +422,16 @@ const styles = StyleSheet.create({
     ...Typography.subtitle,
     fontSize: 18,
   },
+  unitBlock: {
+    marginBottom: Spacing.lg,
+    gap: Spacing.sm,
+  },
+  unitName: {
+    ...Typography.label,
+    color: Colors.textSecondary,
+    marginLeft: Spacing.xl,
+    marginBottom: 4,
+  },
   path: {
     flexDirection: 'row',
     gap: Spacing.sm,
@@ -382,5 +451,37 @@ const styles = StyleSheet.create({
   pathNodes: {
     flex: 1,
     minWidth: 0,
+  },
+  goalsCard: {
+    backgroundColor: Colors.card,
+    borderRadius: Radii.xxl,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: Spacing.xl,
+    gap: Spacing.sm,
+    marginBottom: Spacing.huge,
+    ...Shadows.soft,
+  },
+  goalsTitle: {
+    ...Typography.subtitle,
+    fontSize: 18,
+  },
+  goalsBody: {
+    ...Typography.caption,
+    marginBottom: Spacing.sm,
+  },
+  goalRow: {
+    paddingVertical: Spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+    gap: 2,
+  },
+  goalName: {
+    ...Typography.body,
+    fontWeight: '700',
+  },
+  goalStatus: {
+    ...Typography.caption,
+    color: Colors.muted,
   },
 });

@@ -42,7 +42,6 @@ export function PrimaryButton({
       { translateY: press.value * 3 },
       { scale: 1 - press.value * 0.015 },
     ],
-    // Hard 3D lip shrinks when pressed
     marginBottom: variant === 'primary' ? 4 - press.value * 3 : 0,
   }));
 
@@ -70,7 +69,7 @@ export function PrimaryButton({
         {...rest}>
         <View style={styles.inner}>
           {showStar && variant === 'primary' ? (
-            <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.white} />
+            <Icon ios="sparkles" android="auto_awesome" size={18} color={Colors.accentDeep} />
           ) : null}
           <Text
             style={[
@@ -92,7 +91,7 @@ export function PrimaryButton({
 const styles = StyleSheet.create({
   shadowLip: {
     borderRadius: Radii.xl,
-    backgroundColor: Colors.accentDeep,
+    backgroundColor: Colors.kesarDeep,
     paddingBottom: 4,
   },
   base: {
@@ -104,7 +103,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   primary: {
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.kesar,
   },
   secondary: {
     backgroundColor: Colors.card,
@@ -124,9 +123,9 @@ const styles = StyleSheet.create({
   },
   label: {
     ...Typography.subtitle,
-    color: Colors.white,
+    color: Colors.accentDeep,
     fontSize: 15,
-    letterSpacing: 0.6,
+    letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
   secondaryLabel: {
@@ -135,7 +134,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
   },
   ghostLabel: {
-    color: Colors.accent,
+    color: Colors.accentMid,
     textTransform: 'none',
     letterSpacing: 0,
   },

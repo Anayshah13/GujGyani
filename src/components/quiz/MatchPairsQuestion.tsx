@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Icon } from '@/components/Icon';
 import type { TranslationPair, TranslationQuestion } from '@/data/types';
+import { useTts } from '@/hooks/useTts';
 import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type Props = {
@@ -24,6 +26,7 @@ function seededShuffle<T>(items: T[], seed: number): T[] {
 }
 
 export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
+  const { speak, status: ttsStatus, isBusy: ttsBusy } = useTts();
   const seed = useMemo(
     () => question.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0),
     [question.id]
@@ -110,10 +113,18 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
     [correctMap, matched, revealed, selectedEnglish, tryMatch, wrongPair]
   );
 
+  const hearGujarati = useCallback(
+    (gu: string) => {
+      if (ttsBusy) return;
+      void speak(gu, 'gu');
+    },
+    [speak, ttsBusy]
+  );
+
   return (
     <View style={styles.container}>
       <Text style={styles.prompt}>{question.question}</Text>
-      <Text style={styles.hint}>Tap a word on each side to match</Text>
+      <Text style={styles.hint}>Tap to match · long-press Gujarati to hear</Text>
 
       <View style={styles.columns}>
         <View style={styles.column}>
@@ -161,8 +172,11 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
                 key={`gu-${gu}`}
                 disabled={revealed || isMatched}
                 onPress={() => selectGujarati(gu)}
+                onLongPress={() => hearGujarati(gu)}
+                delayLongPress={280}
                 style={({ pressed }) => [
                   styles.chip,
+                  styles.chipGu,
                   isMatched && styles.chipMatched,
                   isSelected && styles.chipSelected,
                   isWrong && styles.chipWrong,
@@ -179,6 +193,12 @@ export function MatchPairsRenderer({ question, revealed, onComplete }: Props) {
                   minimumFontScale={0.75}>
                   {gu}
                 </Text>
+                <Icon
+                  ios="speaker.wave.2"
+                  android="volume-up"
+                  size={14}
+                  color={ttsStatus === 'playing' ? Colors.accent : Colors.muted}
+                />
               </Pressable>
             );
           })}
@@ -226,6 +246,11 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     justifyContent: 'center',
   },
+  chipGu: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.xs,
+  },
   chipSelected: {
     borderColor: Colors.accent,
     backgroundColor: Colors.accentSoft,
@@ -253,6 +278,7 @@ const styles = StyleSheet.create({
     ...Typography.gujarati,
     fontSize: 16,
     textAlign: 'center',
+    flex: 1,
   },
   chipTextMatched: {
     color: Colors.success,

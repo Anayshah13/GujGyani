@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { BrandMark } from '@/components/BrandMark';
 import { Icon } from '@/components/Icon';
-import { Mascot } from '@/components/Mascot';
 import { MOCK_USER } from '@/constants/mockData';
 import { getGems, getHearts, getStreak, subscribe } from '@/data/progressStore';
 import { useLayout } from '@/hooks/useLayout';
-import { Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
+import { Brand, Colors, Radii, Spacing, TouchTarget, Typography } from '@/constants/theme';
 
 type BrandBarProps = {
   showStats?: boolean;
@@ -27,10 +27,10 @@ export function BrandBar({ showStats = true }: BrandBarProps) {
   return (
     <View style={[styles.row, isCompact && styles.rowCompact]}>
       <View style={styles.brand}>
-        <Mascot size="sm" variant="face" animated={false} />
+        <BrandMark size={isCompact ? 'xs' : 'sm'} />
         {!isNarrow ? (
           <Text style={[styles.brandName, isCompact && styles.brandNameCompact]} numberOfLines={1}>
-            GujGyani
+            {Brand.name}
           </Text>
         ) : null}
       </View>
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.sm,
-    minHeight: 48,
+    minHeight: 52,
   },
   rowCompact: {
     paddingHorizontal: Spacing.md,
@@ -109,9 +109,8 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   brandName: {
-    ...Typography.title,
+    ...Typography.brand,
     fontSize: 20,
-    color: Colors.accentDeep,
   },
   brandNameCompact: {
     fontSize: 17,
@@ -163,7 +162,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.accent,
+    backgroundColor: Colors.kesar,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -173,7 +172,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
   },
   avatarLetter: {
-    color: Colors.white,
+    color: Colors.accentDeep,
     fontWeight: '800',
     fontSize: 16,
   },

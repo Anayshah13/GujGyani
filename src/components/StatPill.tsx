@@ -48,12 +48,12 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   gold: {
-    backgroundColor: Colors.accentSoft,
-    borderColor: '#EBD5BC',
+    backgroundColor: Colors.kesarSoft,
+    borderColor: '#E8D4A0',
   },
   accent: {
     backgroundColor: Colors.accentSoft,
-    borderColor: '#EBD5BC',
+    borderColor: '#B5D8D4',
   },
   icon: {
     fontSize: 16,

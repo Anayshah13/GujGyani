@@ -1,8 +1,13 @@
+import { useCallback } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
+import { SpeakButton } from '@/components/SpeakButton';
 import type { AnswerResult } from '@/data/quizEngine';
+import { useTts } from '@/hooks/useTts';
 import { Colors, Radii, Spacing, Typography } from '@/constants/theme';
+
+const GUJARATI_RE = /[\u0A80-\u0AFF]/
 
 type QuizFeedbackProps = {
   result: AnswerResult;
@@ -10,6 +15,13 @@ type QuizFeedbackProps = {
 
 export function QuizFeedback({ result }: QuizFeedbackProps) {
   const { correct, xpEarned, correctAnswer, explanation } = result;
+  const { speak, status: ttsStatus } = useTts();
+  const canSpeakAnswer = GUJARATI_RE.test(correctAnswer);
+
+  const handleListen = useCallback(() => {
+    if (!canSpeakAnswer) return;
+    void speak(correctAnswer, 'gu');
+  }, [canSpeakAnswer, correctAnswer, speak]);
 
   return (
     <View style={[styles.container, correct ? styles.correctBg : styles.wrongBg]}>
@@ -36,12 +48,19 @@ export function QuizFeedback({ result }: QuizFeedbackProps) {
         <View style={styles.answerRow}>
           <Text style={styles.answerLabel}>Correct answer</Text>
           <Text style={styles.answerValue}>{correctAnswer}</Text>
+          {canSpeakAnswer ? (
+            <SpeakButton
+              onPress={handleListen}
+              loading={ttsStatus === 'loading'}
+              playing={ttsStatus === 'playing'}
+              label="Hear answer"
+              style={styles.listenBtn}
+            />
+          ) : null}
         </View>
       ) : null}
 
       <Text style={styles.explanation}>{explanation}</Text>
-
-      {/* Placeholder for future Gemini explanations */}
     </View>
   );
 }
@@ -100,7 +119,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   answerRow: {
-    gap: 2,
+    gap: Spacing.sm,
   },
   answerLabel: {
     ...Typography.label,
@@ -109,6 +128,9 @@ const styles = StyleSheet.create({
   answerValue: {
     ...Typography.subtitle,
     color: Colors.text,
+  },
+  listenBtn: {
+    alignSelf: 'flex-start',
   },
   explanation: {
     ...Typography.body,

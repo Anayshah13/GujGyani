@@ -113,16 +113,16 @@ const styles = StyleSheet.create({
     minHeight: 40,
   },
   tabActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.accent,
     ...Shadows.card,
   },
   label: {
     ...Typography.subtitle,
     fontSize: 14,
-    color: Colors.text,
+    color: Colors.textSecondary,
   },
   labelActive: {
-    color: Colors.accent,
+    color: Colors.white,
     fontWeight: '800',
   },
   pressed: {
