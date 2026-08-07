@@ -1,0 +1,76 @@
+{
+  "phase": "3a",
+  "errors": [],
+  "warnings": [],
+  "info": [
+    {
+      "check": "homograph_pair",
+      "file": "vocabulary",
+      "gujarati": "બસ",
+      "ids": [
+        "VOC-0038",
+        "VOC-0184"
+      ],
+      "senses": [
+        "OK",
+        "bus"
+      ]
+    }
+  ],
+  "coverage": {
+    "vocabulary_total": 188,
+    "phrases_total": 77,
+    "examples_total": 322,
+    "vocabulary_with_examples": 69,
+    "vocabulary_without_examples": 119,
+    "examples_with_vocab_links": 172,
+    "examples_without_vocab_links": 150,
+    "vocabulary_with_modern_examples": 83,
+    "ipa_confidence": {
+      "medium": 109,
+      "high": 77,
+      "low": 2
+    },
+    "part_of_speech": {
+      "interjection": 8,
+      "adverb": 16,
+      "particle": 4,
+      "verb": 17,
+      "noun": 94,
+      "adjective": 35,
+      "conjunction": 3,
+      "numeral": 3,
+      "pronoun": 6,
+      "postposition": 2
+    },
+    "gender": {
+      "None": 73,
+      "m": 38,
+      "n": 43,
+      "f": 34
+    },
+    "by_unit_vocab": {
+      "1": 37,
+      "2": 33,
+      "3": 38,
+      "4": 43,
+      "5": 37
+    },
+    "phrase_types": {
+      "greeting": 3,
+      "social_formula": 10,
+      "kinship": 6,
+      "collocation": 10,
+      "time_expression": 9,
+      "verb_form": 1,
+      "adverbial": 8,
+      "compound_verb": 13,
+      "place_name": 1,
+      "idiomatic_frame": 12,
+      "connective": 1,
+      "compound_noun": 3
+    },
+    "needs_review": 5
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,243 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gujarati-its/schema/phrases.schema.json",
+  "title": "phrases",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset",
+    "count",
+    "phrases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "generated_for": {
+      "type": "string"
+    },
+    "source_curriculum": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "phrases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "entity_type",
+          "gujarati",
+          "english",
+          "transliteration_iso",
+          "transliteration_textbook",
+          "difficulty",
+          "retrieval_summary_short",
+          "retrieval_summary_long",
+          "search_keywords",
+          "aliases",
+          "source",
+          "source_reference",
+          "confidence",
+          "needs_review",
+          "phrase_id",
+          "phrase_type",
+          "topic"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "entity_type": {
+            "type": "string"
+          },
+          "gujarati": {
+            "type": "string"
+          },
+          "english": {
+            "type": "string"
+          },
+          "english_primary": {
+            "type": "string"
+          },
+          "transliteration_iso": {
+            "type": "string"
+          },
+          "transliteration_textbook": {
+            "type": "string"
+          },
+          "ipa": {
+            "type": "string"
+          },
+          "ipa_confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "topic": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "cefr_estimate": {
+            "type": "string"
+          },
+          "recommended_age": {
+            "type": "string"
+          },
+          "estimated_learning_time_minutes": {
+            "type": "integer"
+          },
+          "estimated_revision_time_minutes": {
+            "type": "integer"
+          },
+          "first_introduced_lesson_id": {
+            "type": "string",
+            "pattern": "^LSN-[0-9]{3}$"
+          },
+          "lesson_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^LSN-[0-9]{3}$"
+            }
+          },
+          "grammar_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^GRM-[0-9]{4}$"
+            }
+          },
+          "example_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EXS-[0-9]{4}$"
+            }
+          },
+          "related_entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "learning_dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forward_references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "common_mistakes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pronunciation_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retrieval_summary_short": {
+            "type": "string",
+            "maxLength": 260
+          },
+          "retrieval_summary_long": {
+            "type": "string",
+            "maxLength": 900
+          },
+          "search_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "enum": [
+              "textbook",
+              "derived",
+              "hybrid"
+            ]
+          },
+          "source_reference": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "needs_review": {
+            "type": "boolean"
+          },
+          "review_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phrase_id": {
+            "type": "string",
+            "pattern": "^PHR-[0-9]{4}$"
+          },
+          "phrase_type": {
+            "type": "string"
+          },
+          "is_fixed_expression": {
+            "type": "boolean"
+          },
+          "literal_gloss": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "register": {
+            "type": "string"
+          },
+          "component_vocabulary_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^VOC-[0-9]{4}$"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
