@@ -62,8 +62,13 @@ function buildContextBlock(hits: RetrievalHit[], chunks: RagChunk[]): string {
   return lines.join('\n');
 }
 
+const DEVANAGARI_RE = /[\u0900-\u097F]/;
+
 export function validateGeneratedMcq(raw: unknown): GeneratedMcqQuestion | null {
-  if (!raw || typeof raw !== 'object') return null;
+  if (!raw || typeof raw !== 'object') {
+    console.log('[GEMMA][Validate] Rejected: raw is not an object');
+    return null;
+  }
   const obj = raw as Record<string, unknown>;
 
   const question = typeof obj.question === 'string' ? obj.question.trim() : '';
@@ -74,16 +79,66 @@ export function validateGeneratedMcq(raw: unknown): GeneratedMcqQuestion | null 
   const topic = typeof obj.topic === 'string' ? obj.topic.trim() : '';
   const difficulty = obj.difficulty;
 
-  if (!question || !correctAnswer || !explanation || !topic) return null;
-  if (difficulty !== 'easy' && difficulty !== 'medium' && difficulty !== 'hard') {
+  if (!question) {
+    console.log('[GEMMA][Validate] Rejected: missing/empty question');
     return null;
   }
-  if (!Array.isArray(obj.options) || obj.options.length !== 4) return null;
+  if (!correctAnswer) {
+    console.log('[GEMMA][Validate] Rejected: missing/empty correctAnswer');
+    return null;
+  }
+  if (!explanation) {
+    console.log('[GEMMA][Validate] Rejected: missing/empty explanation');
+    return null;
+  }
+  if (!topic) {
+    console.log('[GEMMA][Validate] Rejected: missing/empty topic');
+    return null;
+  }
+  if (DEVANAGARI_RE.test(question)) {
+    console.log('[GEMMA][Validate] Rejected: question contains Devanagari/Hindi');
+    return null;
+  }
+  if (DEVANAGARI_RE.test(correctAnswer)) {
+    console.log('[GEMMA][Validate] Rejected: correctAnswer contains Devanagari/Hindi');
+    return null;
+  }
+  if (DEVANAGARI_RE.test(explanation)) {
+    console.log('[GEMMA][Validate] Rejected: explanation contains Devanagari/Hindi');
+    return null;
+  }
+  if (difficulty !== 'easy' && difficulty !== 'medium' && difficulty !== 'hard') {
+    console.log(`[GEMMA][Validate] Rejected: invalid difficulty (${String(difficulty)})`);
+    return null;
+  }
+  if (!Array.isArray(obj.options) || obj.options.length !== 4) {
+    console.log(
+      `[GEMMA][Validate] Rejected: options must be array of 4 (got ${
+        Array.isArray(obj.options) ? obj.options.length : typeof obj.options
+      })`
+    );
+    return null;
+  }
 
   const options = obj.options.map((o) => (typeof o === 'string' ? o.trim() : ''));
-  if (options.some((o) => !o)) return null;
-  if (new Set(options).size !== 4) return null;
-  if (!options.includes(correctAnswer)) return null;
+  if (options.some((o) => !o)) {
+    console.log('[GEMMA][Validate] Rejected: one or more options are empty');
+    return null;
+  }
+  if (options.some((o) => DEVANAGARI_RE.test(o))) {
+    console.log('[GEMMA][Validate] Rejected: one or more options contain Devanagari/Hindi');
+    return null;
+  }
+  if (new Set(options).size !== 4) {
+    console.log('[GEMMA][Validate] Rejected: duplicate options found');
+    return null;
+  }
+  if (!options.includes(correctAnswer)) {
+    console.log(
+      `[GEMMA][Validate] Rejected: correctAnswer "${correctAnswer}" not in options ${JSON.stringify(options)}`
+    );
+    return null;
+  }
 
   return {
     question,
@@ -138,29 +193,38 @@ export async function generateGujaratiQuestionFromContext(params: {
   );
 
   const systemPrompt =
-    'You are a Gujarati language tutor. Generate exactly ONE multiple-choice question strictly grounded in the provided Gujarati learning context. Respond with valid JSON only, no markdown.';
+    'You are a Gujarati (ગુજરાતી) language tutor. Generate exactly ONE multiple-choice question strictly grounded in the provided Gujarati learning context. Use natural Gujarati (ગુજરાતી script, NOT Hindi/Devanagari) for the question, options, and explanation. Respond with valid JSON only, no markdown.';
 
   const userPrompt = `Context:\n${contextBlock}\n\nTarget difficulty: ${difficultyLabel}${
     topicHint ? `\nTopic: ${topicHint}` : ''
-  }\n\nReturn JSON with keys: question (string), options (array of 4 distinct strings), correctAnswer (must exactly match one of options), explanation (string), difficulty ("easy"|"medium"|"hard"), topic (string).`;
+  }\n\nReturn compact valid JSON with keys: question (string in Gujarati), options (array of 4 distinct strings in Gujarati), correctAnswer (must exactly match one of options), explanation (concise string in Gujarati), difficulty ("easy"|"medium"|"hard"), topic (string).`;
 
   const startMs = Date.now();
-  console.log('[GEMMA] Sending prompt to Gemma...');
+  console.log('[GEMMA] Sending prompt to Gemma (n_predict=384)...');
   const result = await ctx.completion({
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
     ],
-    n_predict: 256,
+    n_predict: 384,
     temperature: 0.3,
     top_p: 0.9,
   });
   const elapsedMs = Date.now() - startMs;
+  const rawText = result.text ?? '';
+  console.log(
+    `[GEMMA] Completion done in ${elapsedMs}ms (tokens_predicted=${result.tokens_predicted ?? '?'}, tokens_evaluated=${result.tokens_evaluated ?? '?'}, stopped_eos=${result.stopped_eos}, stopped_limit=${result.stopped_limit}, stopped_word=${result.stopped_word})`
+  );
+  console.log(`[GEMMA] Raw output (${rawText.length} chars): ${rawText.slice(0, 400)}`);
 
-  const parsed = extractJsonObject(result.text ?? '');
+  const parsed = extractJsonObject(rawText);
+  if (!parsed) {
+    console.log(`[GEMMA] JSON parse failed (no valid JSON object) after ${elapsedMs}ms`);
+    return null;
+  }
   const validated = validateGeneratedMcq(parsed);
   if (!validated) {
-    console.log(`[GEMMA] Generation failed JSON validation after ${elapsedMs}ms`);
+    console.log(`[GEMMA] Generation failed MCQ schema validation after ${elapsedMs}ms: ${JSON.stringify(parsed).slice(0, 300)}`);
     return null;
   }
 

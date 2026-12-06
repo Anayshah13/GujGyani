@@ -11,11 +11,11 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { initLlama, type LlamaContext } from 'llama.rn';
 import type { GemmaModelStatus, GemmaStatusSnapshot } from './types';
 
-export const GEMMA_MODEL_ID = 'unsloth/gemma-4-E2B-it-GGUF';
-export const GEMMA_MODEL_FILENAME = 'gemma-4-E2B-it-Q4_K_M.gguf';
+export const GEMMA_MODEL_ID = 'ggml-org/gemma-3-1b-it-GGUF';
+export const GEMMA_MODEL_FILENAME = 'gemma-3-1b-it-Q4_K_M.gguf';
 export const GEMMA_MODEL_URL =
-  'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf';
-export const GEMMA_APPROX_SIZE_BYTES = 3_430_000_000;
+  'https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf';
+export const GEMMA_APPROX_SIZE_BYTES = 806_000_000;
 
 const MODEL_DIR = `${FileSystem.documentDirectory ?? ''}models/`;
 const MODEL_PATH = `${MODEL_DIR}${GEMMA_MODEL_FILENAME}`;
@@ -139,6 +139,8 @@ export async function loadGemmaModel(): Promise<LlamaContext> {
     emit();
 
     // Optimized for mid-range Android phones
+    console.log(`[GEMMA] initLlama starting (model=${MODEL_PATH}, size=${modelSizeBytes ?? 'unknown'})`);
+    const initStart = Date.now();
     context = await initLlama({
       model: MODEL_PATH,
       n_ctx: 1024,
@@ -146,6 +148,7 @@ export async function loadGemmaModel(): Promise<LlamaContext> {
       n_gpu_layers: 0,
       use_mlock: false,
     });
+    console.log(`[GEMMA] initLlama finished in ${Date.now() - initStart}ms`);
 
     status = 'loaded';
     emit();

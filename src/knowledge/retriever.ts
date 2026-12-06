@@ -267,6 +267,21 @@ export class StructuredKnowledgeRetriever implements KnowledgeRetriever {
         continue;
       }
 
+      const hasScoringCriteria = Boolean(
+        query.entityId ||
+          query.gujaratiExact ||
+          query.englishExact ||
+          query.alias ||
+          query.keyword ||
+          query.topic ||
+          query.skillOrConcept ||
+          query.grammarId
+      );
+      if (!hasScoringCriteria && score === 0) {
+        score = 0.1;
+        reasons.push('filterMatch');
+      }
+
       if (score > 0) {
         const existing = hits.find((h) => h.entity.id === entity.id);
         if (existing) {
@@ -284,6 +299,24 @@ export class StructuredKnowledgeRetriever implements KnowledgeRetriever {
 
   getChunkByEntityId(entityId: string): RagChunk | undefined {
     return this.chunksByEntity.get(entityId);
+  }
+
+  getStats(): {
+    totalChunks: number;
+    totalIndexRows: number;
+    difficultyDistribution: Record<string, number>;
+  } {
+    const difficultyDistribution: Record<string, number> = {};
+    for (const row of this.index) {
+      const diff = row.difficulty;
+      const key = diff != null ? String(diff) : 'none';
+      difficultyDistribution[key] = (difficultyDistribution[key] ?? 0) + 1;
+    }
+    return {
+      totalChunks: this.chunksByEntity.size,
+      totalIndexRows: this.index.length,
+      difficultyDistribution,
+    };
   }
 
   explainGrounding(entityIds: string[]) {
@@ -324,6 +357,10 @@ export class HybridKnowledgeRetriever implements KnowledgeRetriever {
 
   getChunkByEntityId(entityId: string): RagChunk | undefined {
     return this.structured.getChunkByEntityId(entityId);
+  }
+
+  getStats() {
+    return this.structured.getStats();
   }
 
   explainGrounding(entityIds: string[]) {

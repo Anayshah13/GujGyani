@@ -39,6 +39,7 @@ import { Colors, Radii, Shadows, Spacing, Typography } from '@/constants/theme';
 import {
   checkGemmaModelExists,
   downloadGemmaModel,
+  generateGujaratiQuestionFromContext,
   getGemmaStatus,
   getLoadedGemmaContext,
   loadGemmaModel,
@@ -46,6 +47,9 @@ import {
   unloadGemmaModel,
   type GemmaStatusSnapshot,
 } from '@/services/gemma';
+import { getKnowledgeRetriever } from '@/knowledge/retriever';
+
+let inferenceInFlight: Promise<unknown> | null = null;
 
 async function resetAllLearnerData() {
   // Clear both stores — lesson checkmarks live in mastery, XP/placement in progress.
@@ -61,9 +65,16 @@ export default function ProfileScreen() {
   const [testError, setTestError] = useState<string | null>(null);
   const [testElapsedMs, setTestElapsedMs] = useState<number | null>(null);
   const [testResult, setTestResult] = useState<{
-    question: string;
-    options: string[];
-    answer: string;
+    tests: Array<{
+      name: string;
+      prompt: string;
+      nPredict: number;
+      promptTokens: number | null;
+      outputTokens: number | null;
+      elapsedMs: number;
+      text: string | null;
+      error: string | null;
+    }>;
   } | null>(null);
 
   const handleTestGemma = async () => {
@@ -76,57 +87,200 @@ export default function ProfileScreen() {
       setTestError('Gemma model is not loaded. Tap Load Gemma first.');
       return;
     }
+    if (inferenceInFlight) {
+      setTestError(
+        'Previous native inference is still running in the background. Wait for it to finish before testing again.'
+      );
+      return;
+    }
+
+    const specs = [
+      { name: 'Test A', prompt: 'Reply with exactly: HELLO', nPredict: 16 },
+      { name: 'Test B', prompt: 'ગુજરાતીમાં નમસ્તે લખો.', nPredict: 16 },
+      {
+        name: 'Test C',
+        prompt: 'ગુજરાતી અભિવાદન વિશે એક પ્રશ્ન બનાવો.',
+        nPredict: 32,
+      },
+    ];
 
     setTestingGemma(true);
-    const startMs = Date.now();
+    const totalStart = Date.now();
+    const results: NonNullable<typeof testResult>['tests'] = [];
+
     try {
-      const res = await ctx.completion({
-        messages: [
-          {
-            role: 'user',
-            content:
-              'Generate one beginner-level Gujarati multiple-choice question about Gujarati greetings. Return valid JSON with question, options (exactly 4), and answer.',
-          },
-        ],
-        n_predict: 256,
-        temperature: 0.3,
-      });
-      const elapsed = Date.now() - startMs;
-      setTestElapsedMs(elapsed);
+      for (const spec of specs) {
+        let promptTokens: number | null = null;
+        try {
+          const tok = await ctx.tokenize(spec.prompt);
+          promptTokens = tok.tokens?.length ?? null;
+        } catch {
+          promptTokens = null;
+        }
 
-      const raw = res.text ?? '';
-      const start = raw.indexOf('{');
-      const end = raw.lastIndexOf('}');
-      if (start === -1 || end <= start) {
-        setTestError(`Gemma returned non-JSON output: ${raw.slice(0, 120)}`);
-        return;
+        console.log(
+          `[GEMMA] ${spec.name} starting (n_predict=${spec.nPredict}, promptTokens=${promptTokens ?? 'unknown'})`
+        );
+        const startMs = Date.now();
+        let timedOut = false;
+
+        const completionPromise = ctx.completion({
+          messages: [{ role: 'user', content: spec.prompt }],
+          n_predict: spec.nPredict,
+          temperature: 0.2,
+        });
+
+        inferenceInFlight = completionPromise.finally(() => {
+          inferenceInFlight = null;
+        });
+
+        try {
+          const timeoutPromise = new Promise<never>((_, reject) => {
+            setTimeout(() => {
+              timedOut = true;
+              reject(
+                new Error(
+                  `${spec.name} timed out after 60s — native inference is still running in the background.`
+                )
+              );
+            }, 60_000);
+          });
+
+          const res = await Promise.race([completionPromise, timeoutPromise]);
+          const elapsedMs = Date.now() - startMs;
+          const outputTokens = res.tokens_predicted ?? null;
+          console.log(
+            `[GEMMA] ${spec.name} result:`,
+            JSON.stringify({
+              elapsedMs,
+              text: res.text,
+              content: res.content,
+              reasoning_content: res.reasoning_content,
+              tokens_predicted: res.tokens_predicted,
+              tokens_evaluated: res.tokens_evaluated,
+              timings: res.timings,
+            })
+          );
+          results.push({
+            name: spec.name,
+            prompt: spec.prompt,
+            nPredict: spec.nPredict,
+            promptTokens,
+            outputTokens,
+            elapsedMs,
+            text:
+              (res.text ?? res.content ?? '').trim() ||
+              (res.reasoning_content ? `[reasoning] ${res.reasoning_content.trim()}` : '(empty)'),
+            error: null,
+          });
+        } catch (err) {
+          const elapsedMs = Date.now() - startMs;
+          const msg = err instanceof Error ? err.message : String(err);
+          console.log(`[GEMMA] ${spec.name} failed in ${elapsedMs}ms: ${msg}`);
+          results.push({
+            name: spec.name,
+            prompt: spec.prompt,
+            nPredict: spec.nPredict,
+            promptTokens,
+            outputTokens: null,
+            elapsedMs,
+            text: null,
+            error: msg,
+          });
+          if (timedOut) {
+            setTestError(
+              'A timed-out native inference is still running. Stopping remaining tests to avoid "Context is busy".'
+            );
+            break;
+          }
+        }
       }
-
-      const parsed = JSON.parse(raw.slice(start, end + 1)) as {
-        question?: unknown;
-        options?: unknown;
-        answer?: unknown;
-      };
-      if (
-        typeof parsed.question !== 'string' ||
-        !Array.isArray(parsed.options) ||
-        parsed.options.length !== 4 ||
-        typeof parsed.answer !== 'string'
-      ) {
-        setTestError('Gemma JSON missing question, 4 options, or answer.');
-        return;
-      }
-
-      setTestResult({
-        question: parsed.question,
-        options: parsed.options.map((o) => String(o)),
-        answer: parsed.answer,
-      });
-    } catch (err) {
-      setTestElapsedMs(Date.now() - startMs);
-      setTestError(err instanceof Error ? err.message : String(err));
+      setTestElapsedMs(Date.now() - totalStart);
+      setTestResult({ tests: results });
     } finally {
       setTestingGemma(false);
+    }
+  };
+
+  const [ragTestRunning, setRagTestRunning] = useState(false);
+  const [ragTestError, setRagTestError] = useState<string | null>(null);
+  const [ragTestResult, setRagTestResult] = useState<{
+    hitsCount: number;
+    chunksCount: number;
+    question: string;
+    options: string[];
+    answer: string;
+    elapsedMs: number;
+  } | null>(null);
+
+  const handleTestRagMcq = async () => {
+    setRagTestError(null);
+    setRagTestResult(null);
+
+    const ctx = getLoadedGemmaContext();
+    if (!ctx) {
+      setRagTestError('Gemma model is not loaded. Tap Load Gemma first.');
+      return;
+    }
+    if (inferenceInFlight) {
+      setRagTestError(
+        'Previous native inference is still running. Wait for it to finish before testing again.'
+      );
+      return;
+    }
+
+    setRagTestRunning(true);
+    const startMs = Date.now();
+    try {
+      const retriever = getKnowledgeRetriever();
+      const stats = retriever.getStats();
+      const distStr = Object.entries(stats.difficultyDistribution)
+        .map(([k, v]) => `d${k}:${v}`)
+        .join(', ');
+      const hits = retriever.retrieve({ difficultyMax: 1, limit: 4 });
+      const chunks = hits
+        .map((h) => retriever.getChunkByEntityId(h.entity.id))
+        .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+      if (hits.length === 0) {
+        setRagTestError(
+          `RAG retriever returned 0 hits for difficultyMax=1. (Total chunks: ${stats.totalChunks}, distribution: ${distStr})`
+        );
+        return;
+      }
+
+      const genPromise = generateGujaratiQuestionFromContext({
+        hits,
+        chunks,
+        level: 1,
+        topicHint: 'beginner Gujarati',
+      });
+      inferenceInFlight = genPromise.finally(() => {
+        inferenceInFlight = null;
+      });
+
+      const generated = await genPromise;
+      const elapsedMs = Date.now() - startMs;
+
+      if (!generated) {
+        setRagTestError(
+          `Gemma returned null or invalid JSON (retrieved ${hits.length} hits, ${chunks.length} chunks). Static fallback was NOT used.`
+        );
+        return;
+      }
+
+      setRagTestResult({
+        hitsCount: hits.length,
+        chunksCount: chunks.length,
+        question: generated.question,
+        options: generated.options,
+        answer: generated.answer,
+        elapsedMs,
+      });
+    } catch (err) {
+      setRagTestError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setRagTestRunning(false);
     }
   };
 
@@ -242,7 +396,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={[styles.card, { marginTop: Spacing.lg }]}>
-        <Text style={styles.cardTitle}>Offline AI (Gemma 4 E2B)</Text>
+        <Text style={styles.cardTitle}>Offline AI (Gemma 3 1B Instruct (Q4_K_M))</Text>
         <Text style={styles.avgSkill}>
           Status: {gemma.status.replace('_', ' ')}
           {gemma.status === 'downloading'
@@ -303,13 +457,30 @@ export default function ProfileScreen() {
           ) : null}
 
           <Pressable
-            style={[styles.gemmaBtn, testingGemma && styles.gemmaBtnDisabled]}
-            disabled={testingGemma}
+            style={[
+              styles.gemmaBtn,
+              (testingGemma || ragTestRunning) && styles.gemmaBtnDisabled,
+            ]}
+            disabled={testingGemma || ragTestRunning}
             onPress={() => {
               void handleTestGemma();
             }}>
             <Text style={styles.gemmaBtnText}>
               {testingGemma ? 'Testing…' : 'Test Gemma'}
+            </Text>
+          </Pressable>
+
+          <Pressable
+            style={[
+              styles.gemmaBtn,
+              (testingGemma || ragTestRunning) && styles.gemmaBtnDisabled,
+            ]}
+            disabled={testingGemma || ragTestRunning}
+            onPress={() => {
+              void handleTestRagMcq();
+            }}>
+            <Text style={styles.gemmaBtnText}>
+              {ragTestRunning ? 'Generating…' : 'Test RAG + MCQ'}
             </Text>
           </Pressable>
         </View>
@@ -326,15 +497,55 @@ export default function ProfileScreen() {
         ) : null}
 
         {testResult ? (
-          <View style={{ gap: Spacing.xs }}>
+          <View style={{ gap: Spacing.sm }}>
             {testElapsedMs !== null ? (
-              <Text style={styles.avgSkill}>Generated in {testElapsedMs} ms</Text>
+              <Text style={styles.avgSkill}>Total time: {testElapsedMs} ms</Text>
             ) : null}
-            <Text style={styles.cardTitle}>{testResult.question}</Text>
-            {testResult.options.map((opt, idx) => (
+            {testResult.tests.map((t) => (
+              <View key={t.name} style={{ gap: 2 }}>
+                <Text style={styles.cardTitle}>
+                  {t.name} ({t.elapsedMs} ms, max {t.nPredict} tok)
+                </Text>
+                <Text style={styles.avgSkill}>
+                  Prompt tokens: {t.promptTokens ?? '?'} | Output tokens:{' '}
+                  {t.outputTokens ?? '?'}
+                </Text>
+                {t.error ? (
+                  <Text style={[styles.avgSkill, { color: Colors.error }]}>
+                    Error: {t.error}
+                  </Text>
+                ) : (
+                  <Text style={styles.avgSkill}>Output: {t.text}</Text>
+                )}
+              </View>
+            ))}
+          </View>
+        ) : null}
+
+        {ragTestRunning ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
+            <ActivityIndicator size="small" color={Colors.accent} />
+            <Text style={styles.avgSkill}>Retrieving RAG context & generating MCQ…</Text>
+          </View>
+        ) : null}
+
+        {ragTestError ? (
+          <Text style={[styles.avgSkill, { color: Colors.error }]}>{ragTestError}</Text>
+        ) : null}
+
+        {ragTestResult ? (
+          <View style={{ gap: Spacing.xs }}>
+            <Text style={styles.avgSkill}>
+              Source: Gemma 3 1B (Live Generation) · {ragTestResult.elapsedMs} ms
+            </Text>
+            <Text style={styles.avgSkill}>
+              Retrieved: {ragTestResult.hitsCount} hits, {ragTestResult.chunksCount} chunks
+            </Text>
+            <Text style={styles.cardTitle}>{ragTestResult.question}</Text>
+            {ragTestResult.options.map((opt, idx) => (
               <Text key={idx} style={styles.avgSkill}>
                 {idx + 1}. {opt}
-                {opt === testResult.answer ? ' (Answer)' : ''}
+                {opt === ragTestResult.answer ? ' (Answer)' : ''}
               </Text>
             ))}
           </View>
