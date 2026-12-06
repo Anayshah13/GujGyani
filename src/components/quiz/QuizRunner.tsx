@@ -30,6 +30,7 @@ import {
   createCareerSession,
   createLevelSession,
   createPracticeSession,
+  pickQuestionWithGemmaFallback,
   submitAnswer,
 } from '@/data/quizEngine';
 import type { GovernmentTrackId } from '@/data/governmentJobs';
@@ -217,7 +218,21 @@ export function QuizRunner({ config }: Props) {
       return;
     }
 
-    setSession((s) => (s ? advanceToNextQuestion(s) : s));
+    const next = advanceToNextQuestion(session);
+    setSession(next);
+
+    if (!next.practiceMode && !next.careerTrack && next.currentQuestion?.type === 'theory') {
+      void pickQuestionWithGemmaFallback(next.level, 'theory', next.askedIds).then(
+        (gemmaQ) => {
+          if (!gemmaQ) return;
+          setSession((curr) =>
+            curr && curr.phase === 'answering' && curr.level === next.level
+              ? { ...curr, currentQuestion: gemmaQ }
+              : curr
+          );
+        }
+      );
+    }
   }, [session, resetAnswerState, questionTarget]);
 
   const handleSentenceWordTap = useCallback((word: string, fromSelected: boolean) => {

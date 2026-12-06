@@ -13,12 +13,17 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.gujgyani.app",
       "adaptiveIcon": {
         "backgroundColor": "#FFF8F0",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -27,6 +32,7 @@
     },
     "plugins": [
       "expo-router",
+      "llama.rn",
       [
         "expo-splash-screen",
         {
@@ -41,10 +47,17 @@
           "microphonePermission": "Allow GujGyani to use the microphone for speaking practice."
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "6c71124a-f370-4ecc-8ccb-94763c7d10f2"
+      }
     }
   }
 }

@@ -23,6 +23,11 @@ import {
 } from './questions';
 import type { Question } from './types';
 import { toLearnerTip } from '@/utils/learnerCopy';
+import { getKnowledgeRetriever } from '@/knowledge/retriever';
+import {
+  generateGujaratiQuestionFromContext,
+  getGemmaStatus,
+} from '@/services/gemma';
 
 export const QUESTIONS_PER_SESSION = 5;
 export const CAREER_QUESTIONS_PER_SESSION = 10;
@@ -392,4 +397,60 @@ export function advanceToNextQuestion(session: LevelSessionState): LevelSessionS
         ? rescueLabel(session.levelState.rescueSkill)
         : null,
   };
+}
+
+/**
+ * Async helper for quiz screens that want to use offline Gemma 4 E2B
+ * for `theory` questions when the model is loaded, falling back to
+ * static questions if Gemma is unavailable, has no RAG hits, or fails validation.
+ */
+export async function pickQuestionWithGemmaFallback(
+  level: number,
+  type: SkillKey,
+  excludeIds: string[]
+): Promise<Question | undefined> {
+  console.log(`[GEMMA] pickQuestionWithGemmaFallback called (level=${level}, type=${type})`);
+  if (type === 'theory') {
+    const gemmaStatus = getGemmaStatus().status;
+    console.log(`[GEMMA] Theory question requested (level=${level}, status=${gemmaStatus})`);
+    if (gemmaStatus !== 'loaded') {
+      console.log(`[GEMMA] Using static fallback: model not loaded (status=${gemmaStatus})`);
+    } else {
+      try {
+        const retriever = getKnowledgeRetriever();
+        const difficultyMax = Math.max(1, Math.min(4, Math.ceil(level / 10)));
+        const hits = retriever.retrieve({ difficultyMax, limit: 4 });
+        console.log(`[GEMMA] RAG retriever returned ${hits.length} hits (difficultyMax=${difficultyMax})`);
+        if (hits.length > 0) {
+          const chunks = hits
+            .map((h) => retriever.getChunkByEntityId(h.entity.id))
+            .filter((c): c is NonNullable<typeof c> => Boolean(c));
+          console.log(`[GEMMA] RAG matched ${chunks.length} chunks`);
+          const generated = await generateGujaratiQuestionFromContext({
+            hits,
+            chunks,
+            level,
+            cacheKey: `L${level}_theory`,
+          });
+          if (generated && !excludeIds.includes(generated.id)) {
+            return generated;
+          }
+          console.log(
+            `[GEMMA] Using static fallback: ${
+              generated ? 'generated question already in excludeIds' : 'generation returned null'
+            }`
+          );
+        } else {
+          console.log('[GEMMA] Using static fallback: RAG retriever returned 0 hits');
+        }
+      } catch (err) {
+        console.log(
+          `[GEMMA] Using static fallback: error during generation (${
+            err instanceof Error ? err.message : String(err)
+          })`
+        );
+      }
+    }
+  }
+  return pickQuestion(level, type, excludeIds);
 }
