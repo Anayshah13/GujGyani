@@ -1,12 +1,8 @@
-/**
- * Provider-based speech abstraction.
- * Lessons say "speak this phrase"; providers decide HOW.
- * Sarvam TTS/STT are the online default.
- */
-
 import {
   generateSpeech,
   getSarvamApiKey,
+  hasBundledDemoTts,
+  BUNDLED_DEMO_TTS_COUNT,
   transcribeAudio,
   type SpeechLang,
   type SttMode,
@@ -64,15 +60,20 @@ export class SarvamSttProvider implements SpeechToTextProvider {
   }
 }
 
-/** Placeholder for future on-device TTS — not implemented. */
+/** Bundled Sarvam WAVs for demo units — works fully offline. */
 export class LocalTtsProvider implements TextToSpeechProvider {
-  readonly id = 'local-tts';
+  readonly id = 'bundled-demo-tts';
   readonly mode = 'offline' as const;
+
   isAvailable(): boolean {
-    return false;
+    return BUNDLED_DEMO_TTS_COUNT > 0;
   }
-  async speak(): Promise<TtsResult> {
-    throw new Error('Local TTS is not available yet.');
+
+  async speak(text: string, lang: SpeechLang = 'gu'): Promise<TtsResult> {
+    if (!hasBundledDemoTts(text, { lang })) {
+      throw new Error('Phrase not in bundled demo TTS cache.');
+    }
+    return generateSpeech(text, { lang });
   }
 }
 
@@ -90,12 +91,27 @@ export class LocalSttProvider implements SpeechToTextProvider {
 
 const defaultTts: TextToSpeechProvider = new SarvamTtsProvider();
 const defaultStt: SpeechToTextProvider = new SarvamSttProvider();
+const bundledTts = new LocalTtsProvider();
 
 let ttsProvider: TextToSpeechProvider = defaultTts;
 let sttProvider: SpeechToTextProvider = defaultStt;
 
+/** Prefer bundled offline clip when available, else configured provider / Sarvam. */
 export function getTtsProvider(): TextToSpeechProvider {
-  return ttsProvider;
+  if (ttsProvider !== defaultTts) return ttsProvider;
+  return {
+    id: 'auto-tts',
+    mode: getSarvamApiKey() ? 'online' : 'offline',
+    isAvailable() {
+      return bundledTts.isAvailable() || defaultTts.isAvailable();
+    },
+    async speak(text: string, lang?: SpeechLang) {
+      if (hasBundledDemoTts(text, { lang })) {
+        return bundledTts.speak(text, lang);
+      }
+      return defaultTts.speak(text, lang);
+    },
+  };
 }
 
 export function getSttProvider(): SpeechToTextProvider {

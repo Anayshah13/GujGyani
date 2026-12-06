@@ -28,6 +28,53 @@ export async function stopPlayback() {
   activePlayer = null;
 }
 
+async function playWithPlayer(player: AudioPlayer): Promise<void> {
+  activePlayer = player;
+
+  await new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      sub.remove();
+      clearTimeout(timeout);
+      if (activePlayer === player) {
+        try {
+          player.remove();
+        } catch {
+          // ignore
+        }
+        activePlayer = null;
+      }
+      resolve();
+    };
+
+    const sub = player.addListener('playbackStatusUpdate', (status) => {
+      if (!status.isLoaded) return;
+      if (status.didJustFinish) finish();
+    });
+
+    const timeout = setTimeout(finish, 30_000);
+
+    try {
+      player.play();
+    } catch (e) {
+      settled = true;
+      sub.remove();
+      clearTimeout(timeout);
+      reject(e);
+    }
+  });
+}
+
+/** Play a Metro-bundled audio asset (offline TTS / SFX-style). */
+export async function playAudioAsset(moduleId: number): Promise<void> {
+  await ensurePlaybackMode();
+  await stopPlayback();
+  const player = createAudioPlayer(moduleId);
+  await playWithPlayer(player);
+}
+
 /** Write WAV bytes to cache and play them with expo-audio. */
 export async function playWavBytes(wavBytes: Uint8Array): Promise<void> {
   await ensurePlaybackMode();
@@ -38,7 +85,6 @@ export async function playWavBytes(wavBytes: Uint8Array): Promise<void> {
   file.write(wavBytes);
 
   const player = createAudioPlayer({ uri: file.uri });
-  activePlayer = player;
 
   await new Promise<void>((resolve, reject) => {
     let settled = false;
@@ -62,6 +108,8 @@ export async function playWavBytes(wavBytes: Uint8Array): Promise<void> {
       }
       resolve();
     };
+
+    activePlayer = player;
 
     const sub = player.addListener('playbackStatusUpdate', (status) => {
       if (!status.isLoaded) return;

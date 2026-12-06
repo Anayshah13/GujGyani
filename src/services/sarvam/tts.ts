@@ -1,4 +1,8 @@
-import { base64ToBytes } from './base64';
+import {
+  getBundledDemoAssetModule,
+  hasBundledDemoTts,
+  resolveBundledDemoSpeech,
+} from './bundledDemoTts';
 import {
   SARVAM_TTS_VOICES,
   SarvamConfigError,
@@ -9,6 +13,7 @@ import {
   type SpeechLang,
 } from './config';
 import { buildTtsCacheKey, getOrLoadTts, hashKey } from './ttsCache';
+import { base64ToBytes } from './base64';
 
 export type VoiceGender = 'male' | 'female';
 
@@ -18,6 +23,8 @@ export type TtsResult = {
   model: string;
   voice: string;
   gender: VoiceGender;
+  /** Metro asset module when served from bundled demo cache. */
+  assetModule?: number;
 };
 
 type TtsResponse = {
@@ -84,21 +91,43 @@ async function fetchSpeechFromApi(
   };
 }
 
-/** Generate speech audio (WAV bytes) via Sarvam bulbul TTS, with local caching. */
+/**
+ * Generate speech audio via bundled demo cache → disk cache → Sarvam API.
+ * Bundled hits work fully offline (no API key required).
+ */
 export async function generateSpeech(
   text: string,
   opts?: { lang?: SpeechLang; preferredGender?: VoiceGender }
 ): Promise<TtsResult> {
-  const apiKey = getSarvamApiKey();
-  if (!apiKey) throw new SarvamConfigError();
-
   const cleanText = text.trim();
   if (!cleanText) throw new Error('Nothing to speak');
 
   const lang = opts?.lang ?? 'gu';
+  const preferredGender = opts?.preferredGender;
+
+  const bundledModule = getBundledDemoAssetModule(cleanText, {
+    lang,
+    preferredGender,
+  });
+  if (bundledModule != null) {
+    const bundled = resolveBundledDemoSpeech(cleanText, {
+      lang,
+      preferredGender,
+    });
+    if (bundled) return bundled;
+  }
+
+  const apiKey = getSarvamApiKey();
+  if (!apiKey) {
+    if (hasBundledDemoTts(cleanText, { lang, preferredGender })) {
+      throw new Error('Bundled TTS failed to load');
+    }
+    throw new SarvamConfigError();
+  }
+
   const model = getTtsModel();
-  const { gender, voice } = pickVoice(cleanText, opts?.preferredGender);
-  const genderKey = opts?.preferredGender ?? 'auto';
+  const { gender, voice } = pickVoice(cleanText, preferredGender);
+  const genderKey = preferredGender ?? 'auto';
   const cacheKey = buildTtsCacheKey({
     text: cleanText,
     lang,

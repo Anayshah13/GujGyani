@@ -44,7 +44,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "build:sqlite": "python scripts/convert_to_sqlite.py",
-    "build:question-bank": "python scripts/generate_assessment_bank.py"
+    "build:question-bank": "python scripts/generate_assessment_bank.py",
+    "build:demo-tts": "python scripts/cache_demo_tts.py"
   },
   "private": true
 }

@@ -1,0 +1,709 @@
+{
+  "model": "bulbul:v3",
+  "lang": "gu",
+  "genderKey": "auto",
+  "units": [
+    "Meet Someone",
+    "Me & My World",
+    "Describe People, Places & Things"
+  ],
+  "count": 87,
+  "clips": [
+    {
+      "text": "-ો / -ી / -ું",
+      "hash": "a03b26fc",
+      "cacheKey": "bulbul:v3|gu|auto|-ો / -ી / -ું",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "અત્યારે તે ઘેર હોય છે",
+      "hash": "f41090a0",
+      "cacheKey": "bulbul:v3|gu|auto|અત્યારે તે ઘેર હોય છે",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "અમે અંગ્રેજ છીએ",
+      "hash": "36d10551",
+      "cacheKey": "bulbul:v3|gu|auto|અમે અંગ્રેજ છીએ",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આ કોણ છે?",
+      "hash": "ea3f1e67",
+      "cacheKey": "bulbul:v3|gu|auto|આ કોણ છે?",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આ નીલા છે",
+      "hash": "a9304cff",
+      "cacheKey": "bulbul:v3|gu|auto|આ નીલા છે",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આ શું છે?",
+      "hash": "e8b392b7",
+      "cacheKey": "bulbul:v3|gu|auto|આ શું છે?",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આજે બહુ ઠંડી છે ને?",
+      "hash": "6b0b65d3",
+      "cacheKey": "bulbul:v3|gu|auto|આજે બહુ ઠંડી છે ને?",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આપણે ગુજરાતી છીએ",
+      "hash": "1ac597b1",
+      "cacheKey": "bulbul:v3|gu|auto|આપણે ગુજરાતી છીએ",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આપણે ભારતીય છીએ",
+      "hash": "37065057",
+      "cacheKey": "bulbul:v3|gu|auto|આપણે ભારતીય છીએ",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "આવજો",
+      "hash": "086e1a59",
+      "cacheKey": "bulbul:v3|gu|auto|આવજો",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "એ લોકો ભારતીય છે?",
+      "hash": "b861b986",
+      "cacheKey": "bulbul:v3|gu|auto|એ લોકો ભારતીય છે?",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કરશે",
+      "hash": "f9310d5f",
+      "cacheKey": "bulbul:v3|gu|auto|કરશે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કરશો",
+      "hash": "fd3113ab",
+      "cacheKey": "bulbul:v3|gu|auto|કરશો",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કરીશ",
+      "hash": "e72b3f02",
+      "cacheKey": "bulbul:v3|gu|auto|કરીશ",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કારણ કે",
+      "hash": "f3c16905",
+      "cacheKey": "bulbul:v3|gu|auto|કારણ કે",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કેટલા બધા લોકો અહીં છે!",
+      "hash": "f6b76c53",
+      "cacheKey": "bulbul:v3|gu|auto|કેટલા બધા લોકો અહીં છે!",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કેમ છે?",
+      "hash": "bad7c7f6",
+      "cacheKey": "bulbul:v3|gu|auto|કેમ છે?",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કેમ છો?",
+      "hash": "bab9b2e2",
+      "cacheKey": "bulbul:v3|gu|auto|કેમ છો?",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "કોણ હતું?",
+      "hash": "d1360945",
+      "cacheKey": "bulbul:v3|gu|auto|કોણ હતું?",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "ખુરશી",
+      "hash": "969d641e",
+      "cacheKey": "bulbul:v3|gu|auto|ખુરશી",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "ખુશ",
+      "hash": "aeae2c8a",
+      "cacheKey": "bulbul:v3|gu|auto|ખુશ",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છીએ",
+      "hash": "a43c4553",
+      "cacheKey": "bulbul:v3|gu|auto|છીએ",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છું",
+      "hash": "d95fe659",
+      "cacheKey": "bulbul:v3|gu|auto|છું",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છે",
+      "hash": "e37c1487",
+      "cacheKey": "bulbul:v3|gu|auto|છે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છો",
+      "hash": "d77c01a3",
+      "cacheKey": "bulbul:v3|gu|auto|છો",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છોકરી મોટી છે",
+      "hash": "f4ac8384",
+      "cacheKey": "bulbul:v3|gu|auto|છોકરી મોટી છે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છોકરું મોટું છે",
+      "hash": "732783d8",
+      "cacheKey": "bulbul:v3|gu|auto|છોકરું મોટું છે",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "છોકરો મોટો છે",
+      "hash": "0015b1ea",
+      "cacheKey": "bulbul:v3|gu|auto|છોકરો મોટો છે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "જશે",
+      "hash": "326af230",
+      "cacheKey": "bulbul:v3|gu|auto|જશે",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "જી હા",
+      "hash": "4d7f4300",
+      "cacheKey": "bulbul:v3|gu|auto|જી હા",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "જોઈએ",
+      "hash": "893f9225",
+      "cacheKey": "bulbul:v3|gu|auto|જોઈએ",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "જોઈતું",
+      "hash": "c8fef1c7",
+      "cacheKey": "bulbul:v3|gu|auto|જોઈતું",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તમારું",
+      "hash": "5a59edd6",
+      "cacheKey": "bulbul:v3|gu|auto|તમારું",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તમે કેમ છો?",
+      "hash": "67248621",
+      "cacheKey": "bulbul:v3|gu|auto|તમે કેમ છો?",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તમે નીલાબેન છો?",
+      "hash": "8ccdadc8",
+      "cacheKey": "bulbul:v3|gu|auto|તમે નીલાબેન છો?",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તું ક્યાં હતો?",
+      "hash": "ca1d453e",
+      "cacheKey": "bulbul:v3|gu|auto|તું ક્યાં હતો?",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તું ભારતીય છે",
+      "hash": "1b735148",
+      "cacheKey": "bulbul:v3|gu|auto|તું ભારતીય છે",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તું ભારતીય છે?",
+      "hash": "ad893e55",
+      "cacheKey": "bulbul:v3|gu|auto|તું ભારતીય છે?",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તે પાકિસ્તાની છે",
+      "hash": "26c9ad9d",
+      "cacheKey": "bulbul:v3|gu|auto|તે પાકિસ્તાની છે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "તેઓ ગાંધીજીનો આશ્રમ જોવા માટે અમદાવાદ જશે",
+      "hash": "ee5c3be2",
+      "cacheKey": "bulbul:v3|gu|auto|તેઓ ગાંધીજીનો આશ્રમ જોવા માટે અમદાવાદ જશે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "ત્રણ",
+      "hash": "44229fc7",
+      "cacheKey": "bulbul:v3|gu|auto|ત્રણ",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નમસ્તે",
+      "hash": "ba71a5bd",
+      "cacheKey": "bulbul:v3|gu|auto|નમસ્તે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નમસ્તે!",
+      "hash": "1ce7b494",
+      "cacheKey": "bulbul:v3|gu|auto|નમસ્તે!",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "ના, તેઓ ભારતીય નથી",
+      "hash": "65c2a60e",
+      "cacheKey": "bulbul:v3|gu|auto|ના, તેઓ ભારતીય નથી",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નાની",
+      "hash": "95f8a91b",
+      "cacheKey": "bulbul:v3|gu|auto|નાની",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નાનું",
+      "hash": "8d7866be",
+      "cacheKey": "bulbul:v3|gu|auto|નાનું",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નાનો",
+      "hash": "8ef89e16",
+      "cacheKey": "bulbul:v3|gu|auto|નાનો",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નાનો / નાની / નાનું",
+      "hash": "19ad9307",
+      "cacheKey": "bulbul:v3|gu|auto|નાનો / નાની / નાનું",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નાનો ભાઈ",
+      "hash": "291b61e3",
+      "cacheKey": "bulbul:v3|gu|auto|નાનો ભાઈ",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નીલાની બહેન આવે છે",
+      "hash": "656ad9a1",
+      "cacheKey": "bulbul:v3|gu|auto|નીલાની બહેન આવે છે",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "નીલાનો",
+      "hash": "c5d6ab20",
+      "cacheKey": "bulbul:v3|gu|auto|નીલાનો",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "પડશે",
+      "hash": "52687a53",
+      "cacheKey": "bulbul:v3|gu|auto|પડશે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "પડે",
+      "hash": "905463a9",
+      "cacheKey": "bulbul:v3|gu|auto|પડે",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "પરિવાર",
+      "hash": "76fedd61",
+      "cacheKey": "bulbul:v3|gu|auto|પરિવાર",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "પેલી લાંબી છોકરી",
+      "hash": "c82f1e1f",
+      "cacheKey": "bulbul:v3|gu|auto|પેલી લાંબી છોકરી",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "ભાઈ",
+      "hash": "4268650e",
+      "cacheKey": "bulbul:v3|gu|auto|ભાઈ",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મને ગમે છે",
+      "hash": "3cad89bc",
+      "cacheKey": "bulbul:v3|gu|auto|મને ગમે છે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મને મળે છે",
+      "hash": "5689cbfa",
+      "cacheKey": "bulbul:v3|gu|auto|મને મળે છે",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મને લાગે છે",
+      "hash": "b69d1ce0",
+      "cacheKey": "bulbul:v3|gu|auto|મને લાગે છે",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મને સારું લાગે છે",
+      "hash": "5f78d3e1",
+      "cacheKey": "bulbul:v3|gu|auto|મને સારું લાગે છે",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મા / પત્ની",
+      "hash": "0cce46e1",
+      "cacheKey": "bulbul:v3|gu|auto|મા / પત્ની",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારી બહેનો માંદી છે",
+      "hash": "bef14c1a",
+      "cacheKey": "bulbul:v3|gu|auto|મારી બહેનો માંદી છે",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારું",
+      "hash": "26722320",
+      "cacheKey": "bulbul:v3|gu|auto|મારું",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે ઘણું કામ કરવું પડશે",
+      "hash": "58fe9d6c",
+      "cacheKey": "bulbul:v3|gu|auto|મારે ઘણું કામ કરવું પડશે",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે ઘેર જવું જોઈએ",
+      "hash": "dcca581b",
+      "cacheKey": "bulbul:v3|gu|auto|મારે ઘેર જવું જોઈએ",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે જોઈતી ચીજો",
+      "hash": "01b66aca",
+      "cacheKey": "bulbul:v3|gu|auto|મારે જોઈતી ચીજો",
+      "voice": "rahul",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે નવાં કપડાં જોઈએ છે",
+      "hash": "9bd3e16f",
+      "cacheKey": "bulbul:v3|gu|auto|મારે નવાં કપડાં જોઈએ છે",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે વહેલું ઊઠવું પડશે",
+      "hash": "06b79e34",
+      "cacheKey": "bulbul:v3|gu|auto|મારે વહેલું ઊઠવું પડશે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મારે … છે",
+      "hash": "74bb5480",
+      "cacheKey": "bulbul:v3|gu|auto|મારે … છે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મોટા ભાઈ",
+      "hash": "4ea7c76e",
+      "cacheKey": "bulbul:v3|gu|auto|મોટા ભાઈ",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મોટા ભાઈ / નાનો ભાઈ",
+      "hash": "91d1733b",
+      "cacheKey": "bulbul:v3|gu|auto|મોટા ભાઈ / નાનો ભાઈ",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મોટી બહેન",
+      "hash": "21304f43",
+      "cacheKey": "bulbul:v3|gu|auto|મોટી બહેન",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "મોટો / મોટી / મોટું",
+      "hash": "45e0a415",
+      "cacheKey": "bulbul:v3|gu|auto|મોટો / મોટી / મોટું",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "લાલ",
+      "hash": "427f98f9",
+      "cacheKey": "bulbul:v3|gu|auto|લાલ",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "વર્ણન",
+      "hash": "4f88ea1c",
+      "cacheKey": "bulbul:v3|gu|auto|વર્ણન",
+      "voice": "aditya",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "સાફ",
+      "hash": "1b4f6ef0",
+      "cacheKey": "bulbul:v3|gu|auto|સાફ",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "સારું છે",
+      "hash": "42fdc1f4",
+      "cacheKey": "bulbul:v3|gu|auto|સારું છે",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હતું",
+      "hash": "845c1433",
+      "cacheKey": "bulbul:v3|gu|auto|હતું",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું / તમે",
+      "hash": "0276bab1",
+      "cacheKey": "bulbul:v3|gu|auto|હું / તમે",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું અમેરિકન છું",
+      "hash": "fd741ead",
+      "cacheKey": "bulbul:v3|gu|auto|હું અમેરિકન છું",
+      "voice": "priya",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું ગુજરાતી છું",
+      "hash": "ae4f203b",
+      "cacheKey": "bulbul:v3|gu|auto|હું ગુજરાતી છું",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું ઘેર હતો",
+      "hash": "d13ce672",
+      "cacheKey": "bulbul:v3|gu|auto|હું ઘેર હતો",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું જગદીશભાઈને સાંભળું છું",
+      "hash": "ed8d14e9",
+      "cacheKey": "bulbul:v3|gu|auto|હું જગદીશભાઈને સાંભળું છું",
+      "voice": "ishita",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું દીપક છું",
+      "hash": "4f184b40",
+      "cacheKey": "bulbul:v3|gu|auto|હું દીપક છું",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું ભાઈને ચોપડી આપું છું",
+      "hash": "30950dc6",
+      "cacheKey": "bulbul:v3|gu|auto|હું ભાઈને ચોપડી આપું છું",
+      "voice": "shubh",
+      "gender": "male",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું મજામાં છું.",
+      "hash": "932076c1",
+      "cacheKey": "bulbul:v3|gu|auto|હું મજામાં છું.",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    },
+    {
+      "text": "હું … છું",
+      "hash": "cc79be33",
+      "cacheKey": "bulbul:v3|gu|auto|હું … છું",
+      "voice": "neha",
+      "gender": "female",
+      "model": "bulbul:v3"
+    }
+  ]
+}

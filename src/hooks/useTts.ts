@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { playWavBytes, stopPlayback } from '@/services/audio/playback';
+import { playAudioAsset, playWavBytes, stopPlayback } from '@/services/audio/playback';
 import {
+  BUNDLED_DEMO_TTS_COUNT,
   SarvamConfigError,
   generateSpeech,
   getSarvamApiKey,
+  hasBundledDemoTts,
   type SpeechLang,
 } from '@/services/sarvam';
 
@@ -28,7 +30,9 @@ export function useTts() {
     const requestId = ++seq.current;
     setError(null);
 
-    if (!getSarvamApiKey()) {
+    const clean = text.trim();
+    const canUseBundled = hasBundledDemoTts(clean, { lang });
+    if (!getSarvamApiKey() && !canUseBundled) {
       setStatus('error');
       setError(new SarvamConfigError().message);
       return;
@@ -36,10 +40,14 @@ export function useTts() {
 
     setStatus('loading');
     try {
-      const audio = await generateSpeech(text, { lang });
+      const audio = await generateSpeech(clean, { lang });
       if (!mounted.current || requestId !== seq.current) return;
       setStatus('playing');
-      await playWavBytes(audio.wavBytes);
+      if (audio.assetModule != null) {
+        await playAudioAsset(audio.assetModule);
+      } else {
+        await playWavBytes(audio.wavBytes);
+      }
       if (!mounted.current || requestId !== seq.current) return;
       setStatus('idle');
     } catch (e) {
@@ -63,6 +71,6 @@ export function useTts() {
     status,
     error,
     isBusy: status === 'loading' || status === 'playing',
-    isConfigured: Boolean(getSarvamApiKey()),
+    isConfigured: Boolean(getSarvamApiKey()) || BUNDLED_DEMO_TTS_COUNT > 0,
   };
 }
