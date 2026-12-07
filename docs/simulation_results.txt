@@ -1,0 +1,35 @@
+Simulated learners: 1000, seed 42, budget 600 questions each
+┌─────────┬───────────────────┬────────────────┬─────────────────┬────────────────────┬────────────┬───────────────┬───────────────────┐
+│ (index) │ policy            │ finishedCourse │ medianQToFinish │ prematureBandExits │ knownAtEnd │ knownAtFinish │ kcsLearnedPer100Q │
+├─────────┼───────────────────┼────────────────┼─────────────────┼────────────────────┼────────────┼───────────────┼───────────────────┤
+│ 0       │ 'BKT 5/5'         │ '91.9%'        │ 280             │ '0.0%'             │ '95.8%'    │ '95.9%'       │ 2.73              │
+│ 1       │ 'BKT 4/5'         │ '99.5%'        │ 205             │ '0.0%'             │ '96.2%'    │ '96.1%'       │ 4.07              │
+│ 2       │ 'BKT 3/5'         │ '100.0%'       │ 170             │ '0.9%'             │ '96.0%'    │ '96.0%'       │ 4.8               │
+│ 3       │ 'BKT paper (0/5)' │ '100.0%'       │ 147.5           │ '5.3%'             │ '95.2%'    │ '95.2%'       │ 6.24              │
+│ 4       │ 'Points'          │ '89.5%'        │ 280             │ '0.0%'             │ '95.3%'    │ '95.6%'       │ 2.63              │
+│ 5       │ 'Fixed'           │ '100.0%'       │ 100             │ '36.6%'            │ '88.1%'    │ '88.1%'       │ 5.94              │
+└─────────┴───────────────────┴────────────────┴─────────────────┴────────────────────┴────────────┴───────────────┴───────────────────┘
+finishedCourse      = passed level 40 within the budget
+medianQToFinish     = questions used by those who finished
+prematureBandExits  = band exits where >=1 KC of that band was still truly unknown
+knownAtEnd          = share of the 16 KCs truly known when the run stopped (all learners)
+knownAtFinish       = same, only for learners who finished the course
+kcsLearnedPer100Q   = KCs that went unknown->known per 100 questions (efficiency)
+
+Simulated learners: 1000, seed 7, budget 600 questions each
+┌─────────┬───────────────────┬────────────────┬─────────────────┬────────────────────┬────────────┬───────────────┬───────────────────┐
+│ (index) │ policy            │ finishedCourse │ medianQToFinish │ prematureBandExits │ knownAtEnd │ knownAtFinish │ kcsLearnedPer100Q │
+├─────────┼───────────────────┼────────────────┼─────────────────┼────────────────────┼────────────┼───────────────┼───────────────────┤
+│ 0       │ 'BKT 5/5'         │ '91.0%'        │ 275             │ '0.0%'             │ '96.0%'    │ '96.2%'       │ 2.72              │
+│ 1       │ 'BKT 4/5'         │ '99.7%'        │ 205             │ '0.1%'             │ '96.5%'    │ '96.5%'       │ 4.06              │
+│ 2       │ 'BKT 3/5'         │ '100.0%'       │ 175             │ '0.5%'             │ '96.5%'    │ '96.5%'       │ 4.82              │
+│ 3       │ 'BKT paper (0/5)' │ '100.0%'       │ 150             │ '4.9%'             │ '95.7%'    │ '95.7%'       │ 6.21              │
+│ 4       │ 'Points'          │ '88.5%'        │ 285             │ '0.0%'             │ '95.6%'    │ '96.0%'       │ 2.61              │
+│ 5       │ 'Fixed'           │ '100.0%'       │ 100             │ '35.1%'            │ '88.5%'    │ '88.5%'       │ 5.96              │
+└─────────┴───────────────────┴────────────────┴─────────────────┴────────────────────┴────────────┴───────────────┴───────────────────┘
+finishedCourse      = passed level 40 within the budget
+medianQToFinish     = questions used by those who finished
+prematureBandExits  = band exits where >=1 KC of that band was still truly unknown
+knownAtEnd          = share of the 16 KCs truly known when the run stopped (all learners)
+knownAtFinish       = same, only for learners who finished the course
+kcsLearnedPer100Q   = KCs that went unknown->known per 100 questions (efficiency)
